@@ -1,0 +1,93 @@
+// Cloudflare Worker that stores vouches in the D1 database bound as DB.
+// People log in with their Artifact account at Keygen; this service never sees a password, only a
+// token, and asks Keygen whose it is.
+const KEYGEN = 'https://api.keygen.sh/v1/accounts/44ac0de7-42af-4b14-9ce9-8bb62f657517';
+const SITE = 'https://dejvic67.github.io';
+const APPS = ['control-panel', 'tweaks'];
+const PAGE = 20;
+const NICKNAME = /^(?=.{3,20}@)([a-z0-9]+(?:[._-][a-z0-9]+)*)@artifact\.invalid$/;
+const LINK = /https?:|www\.|discord\.gg|\b[a-z0-9-]+\.(com|net|org|gg|io|me|ru|xyz|cz|shop|link)\b/i;
+
+const TABLE = `CREATE TABLE IF NOT EXISTS vouches (
+  user_id TEXT NOT NULL, app TEXT NOT NULL, nickname TEXT NOT NULL, stars INTEGER NOT NULL,
+  text TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (user_id, app))`;
+
+const reply = (status, body) => new Response(JSON.stringify(body), {status, headers: {
+  'Content-Type': 'application/json',
+  'Cache-Control': 'no-store',
+  'Access-Control-Allow-Origin': SITE,
+  'Access-Control-Allow-Methods': 'GET, PUT, DELETE',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+  'Access-Control-Max-Age': '86400',
+}});
+
+/** The person a token belongs to, or null. */
+async function whoIs(request) {
+  const token = request.headers.get('Authorization');
+  if (!/^Bearer [\w.-]{20,300}$/.test(token ?? '')) return null;
+  const answer = await fetch(KEYGEN + '/me', {headers: {Authorization: token, Accept: 'application/vnd.api+json'}});
+  if (answer.status >= 500 || answer.status === 429) throw new Error('Keygen ' + answer.status);
+  if (!answer.ok) return null;
+  const {data} = await answer.json();
+  const nickname = NICKNAME.exec(data?.attributes?.email ?? '')?.[1];
+  return data?.type === 'users' && data.attributes.status !== 'BANNED' && nickname ? {id: data.id, nickname} : null;
+}
+
+async function handle(request, db) {
+  const url = new URL(request.url), method = request.method;
+  if (method === 'OPTIONS') return reply(200, {});
+  await db.prepare(TABLE).run();
+
+  if (url.pathname === '/vouches' && method === 'GET') {
+    const page = Math.min(Math.max(parseInt(url.searchParams.get('page')) || 0, 0), 1000);
+    const [list, sum] = await db.batch([
+      db.prepare('SELECT nickname, app, stars, text, created FROM vouches ORDER BY created DESC, user_id, app LIMIT ? OFFSET ?').bind(PAGE + 1, page * PAGE),
+      db.prepare('SELECT COUNT(*) AS total, AVG(stars) AS average FROM vouches'),
+    ]);
+    return reply(200, {vouches: list.results.slice(0, PAGE), more: list.results.length > PAGE, ...sum.results[0]});
+  }
+
+  if (url.pathname !== '/mine') return reply(404, {error: 'NOT_FOUND'});
+  const person = await whoIs(request);
+  if (!person) return reply(401, {error: 'LOGIN'});
+
+  if (method === 'GET') {
+    const mine = await db.prepare('SELECT app, stars, text FROM vouches WHERE user_id = ?').bind(person.id).all();
+    return reply(200, {vouches: mine.results});
+  }
+
+  if (method === 'DELETE') {
+    await db.prepare('DELETE FROM vouches WHERE user_id = ? AND app = ?').bind(person.id, url.searchParams.get('app') ?? '').run();
+    return reply(200, {});
+  }
+
+  if (method === 'PUT') {
+    const body = await request.text();
+    let vouch = null;
+    try { vouch = body.length < 5000 ? JSON.parse(body) : null; } catch { /* answered below */ }
+    if (!vouch || !APPS.includes(vouch.app) || ![1, 2, 3, 4, 5].includes(vouch.stars) || typeof vouch.text !== 'string')
+      return reply(400, {error: 'INVALID'});
+    const text = vouch.text.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim();
+    if (text.length < 10 || text.length > 500) return reply(400, {error: 'LENGTH'});
+    if (LINK.test(text)) return reply(400, {error: 'LINK'});
+    const now = new Date().toISOString();
+    // One vouch per person and app; writing again changes it.
+    await db.prepare(`INSERT INTO vouches (user_id, app, nickname, stars, text, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (user_id, app) DO UPDATE SET nickname = excluded.nickname, stars = excluded.stars, text = excluded.text, updated = excluded.updated`)
+      .bind(person.id, vouch.app, person.nickname, vouch.stars, text, now, now).run();
+    return reply(200, {});
+  }
+
+  return reply(405, {error: 'NOT_FOUND'});
+}
+
+export default {
+  async fetch(request, env) {
+    try {
+      return await handle(request, env.DB);
+    } catch (e) {
+      console.error(e);
+      return reply(503, {error: 'UNAVAILABLE'});
+    }
+  },
+};

@@ -7,29 +7,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/gold.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="page">
 <nav aria-label="Main">
   <a class="home-link keep" href="./">Home</a>
   <a class="keep" href="control-panel.html">Control Panel</a>
   <a class="keep" href="tweaks.html">Tweaks</a>
+  <a class="keep" href="vouches.html">Vouches</a>
+  <a href="account.html">Log in</a>
 </nav>
 <main class="band text">
   <h1>Privacy</h1>
   <h2>What we store</h2>
   <p>To use an Artifact app you create an account with a nickname and a password. We don’t ask for your email or your real name. When you unlock an app, we also store your license key and a code that stands for your PC. The code is a one-way hash, so nobody can read your PC’s name or serial number from it. Our license service also sees your IP address when an app checks its license.</p>
+  <p>When you write a vouch, we store your nickname, the stars, the text, the app and the time. Everyone can read it on this website. You can change or delete it yourself.</p>
+  <p>When you log in here, your browser keeps a login token until you log out or it expires. We use no tracking and no ad cookies.</p>
   <h2>What we use it for</h2>
-  <p>Only to log you in and to check your license. No ads, no selling of data, no tracking of what you do in the apps.</p>
+  <p>Only to log you in, to check your license and to show your vouches. No ads, no selling of data, no tracking of what you do in the apps.</p>
   <h2>Who keeps it</h2>
-  <p>The accounts are kept by Keygen (keygen.sh), the license service we use. We can see your nickname, your keys and how many PCs use them. We can’t see your password, but we can set a new one when you forget it.</p>
+  <p>The accounts are kept by Keygen (keygen.sh), the license service we use. We can see your nickname, your keys and how many PCs use them. We can’t see your password, but we can set a new one when you forget it. Vouches are stored by Cloudflare. The website runs on GitHub Pages and loads its font from Google, so both see your IP address.</p>
   <h2>How long</h2>
   <p>As long as you have an account.</p>
   <h2>Your choice</h2>
-  <p>You can ask us at any time to see, correct or delete your data. When we delete your account, your license keys stop working. You can also complain to your data protection authority.</p>
+  <p>You can ask us at any time to see, correct or delete your data. When we delete your account, your license keys stop working and we delete your vouches too. You can also complain to your data protection authority.</p>
   <h2>Contact</h2>
   <p><a href="mailto:artifactsupport@proton.me">artifactsupport@proton.me</a></p>
 </main>
 <footer><span>Artifact, apps for Windows 10 and 11</span><a href="privacy.html" aria-current="page">Privacy</a><a href="./">Home</a></footer>
+<script src="account.js?v=1"></script>
 </body>
 </html>
