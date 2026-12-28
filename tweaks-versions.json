@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.0.7",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "New Home page with your nickname, first steps and a guide",
+      "Backups: save the settings tweaks change and bring them back later",
+      "Live chart of processor, graphics card and memory use",
+      "Discord, patch notes and reviews one click away"
+    ]
+  },
+  {
     "name": "Version 0.0.6",
     "date": "2026-12-28",
     "size": "70 MB",
