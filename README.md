@@ -1,5 +1,8 @@
 # Artifact
 
-Website of the Artifact app for Windows: https://dejvic67.github.io/artifact/
+Website of Artifact, small apps for Windows: https://dejvic67.github.io/artifact/
 
-The whole page is in `index.html`.
+- `index.html`: home page with the products
+- `control-panel.html` and `download.html`: Artifact Control Panel
+- `tweaks.html`: Artifact Tweaks
+- `versions.json`: list of changes on the download page, newest first
