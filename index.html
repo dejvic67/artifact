@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Artifact pro Windows</title>
+<meta name="claude:search" content="Představovací web aplikace Artifact pro Windows, která mění barvy celé obrazovky, kreslí crosshair a přepíná rozlišení. Návštěvník si posuvníky vyzkouší na obrázku jezera s červenou chatou. Tmavý tyrkysově zelený vzhled se zaoblenými rohy. Landing page, product page.">
+<meta name="description" content="Artifact mění barvy celé obrazovky, kreslí crosshair a přepíná rozlišení. Pro Windows 10 a 11.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%231FB5A2%22/%3E%3Cpath%20d%3D%22M66%20196%20128%2058l62%20138%22%20fill%3D%22none%22%20stroke%3D%22%2304211C%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22160%22%20r%3D%2219%22%20fill%3D%22%2304211C%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04211f;--panel:#083532;--line:#1a5a53;--ink:#e9fbf6;--soft:#a5d3c9;--mint:#1fb5a2;--deep:#04211c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(16px,calc((100vw - 1200px)/2),4vw)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:500}
+a{color:var(--mint)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:16px;background:var(--mint);color:var(--deep);font-weight:700;text-decoration:none}
+.btn:hover{background:#3ccbb8}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px max(16px,calc((100vw - 1200px)/2),4vw)}
+nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}
+nav a:hover{color:var(--mint)}
+nav .logo{font-weight:700;font-size:20px;margin-right:auto}
+.hero{padding-top:24px}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:32px}
+.lead p{color:var(--soft);margin-bottom:18px}
+
+/* Ukázka aplikace */
+.app{display:grid;grid-template-columns:150px minmax(0,300px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:480px}
+.menu{padding:18px 10px;display:flex;flex-direction:column;gap:6px;background:#062b28}
+button{font:inherit;cursor:pointer}
+.menu button{min-height:44px;padding:8px 14px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left}
+.menu button:hover{background:#0d443f}
+.menu button[aria-selected=true]{background:var(--mint);color:var(--deep);font-weight:500}
+.pane{padding:20px}
+.pane h3{margin-bottom:10px}
+.pane p{font-size:14px;color:var(--soft);margin-top:12px}
+.pane[hidden]{display:none}
+.row{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:6px}
+.row input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--mint);cursor:pointer}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--mint)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{min-height:44px;padding:6px 14px;border-radius:14px;border:1px solid var(--line);background:#0b423d;color:var(--ink);font-size:14px}
+.pick button:hover{border-color:var(--mint)}
+.pick button[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+.pick .dot{width:44px;padding:0;border-radius:50%;background:var(--c)}
+.pick .dot[aria-pressed=true]{background:var(--c);border:3px solid #fff}
+.screen{position:relative;min-height:300px}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+.feat{background:var(--mint);color:var(--deep)}
+.feat dl{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.feat dt{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.feat dd{margin:0;max-width:52ch}
+.keys{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.keys li{color:var(--soft)}
+.keys div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+kbd{font:500 20px Lexend,"Segoe UI",sans-serif;color:var(--ink);background:#0d443f;border-radius:12px;padding:10px 14px;box-shadow:0 4px 0 #021513}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px}
+.ask{background:var(--panel)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:56px;padding:14px 0;font-weight:500;font-size:18px}
+details p{padding-bottom:18px;color:var(--soft);max-width:65ch}
+.get ol{margin:0;padding-left:1.4em}
+.get li{margin-bottom:14px;padding-left:6px}
+.get li::marker{color:var(--mint);font-weight:700}
+[hidden]{display:none!important}
+.get>div p{color:var(--soft);margin:14px 0 20px}
+footer{background:#021513;color:var(--soft);font-size:14px;padding:24px max(16px,calc((100vw - 1200px)/2),4vw);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.menu{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;padding:10px}
+}
+@media(max-width:620px){
+.lead,.two,.feat dl,.keys{grid-template-columns:minmax(0,1fr)}
+.app{grid-template-columns:minmax(0,1fr);border-radius:22px}
+.menu{order:1;display:grid;grid-template-columns:1fr 1fr}
+.pane{order:2}
+.screen{min-height:240px}
+nav a:not(.logo){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Hlavní">
+  <a class="logo" href="#uvod"><svg width="36" height="36" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="64" fill="#1FB5A2"/><path d="M66 196 128 58l62 138" fill="none" stroke="#04211C" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="160" r="19" fill="#04211C"/></svg>Artifact</a>
+  <a href="#funkce">Co umí</a>
+  <a href="#otazky">Otázky</a>
+  <a href="#stahnout">Stažení</a>
+</nav>
+
+<main>
+<section class="band hero" id="uvod">
+  <div class="lead">
+    <h1>Nastav si barvy, crosshair a rozlišení na jednom místě</h1>
+    <div>
+      <p>Artifact je aplikace pro Windows 10 a 11. Změny barev uvidíš hned a na celé obrazovce.</p>
+      <a class="btn" id="cta" href="#stahnout">Jak začít</a>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="menu" role="tablist" aria-label="Části aplikace">
+      <button role="tab" id="t-cross" aria-controls="p-cross">Crosshair</button>
+      <button role="tab" id="t-res" aria-controls="p-res">Resolution</button>
+      <button role="tab" id="t-col" aria-controls="p-col">Colors</button>
+      <button role="tab" id="t-set" aria-controls="p-set">Settings</button>
+    </div>
+
+    <div class="pane" id="p-cross" role="tabpanel" aria-labelledby="t-cross" hidden>
+      <h3>Crosshair</h3>
+      <label class="check"><input type="checkbox" id="cross" checked>Zobrazit crosshair</label>
+      <div class="pick" id="shapes" role="group" aria-label="Tvar"></div>
+      <div class="pick" id="inks" role="group" aria-label="Barva"></div>
+      <div id="crossRows"></div>
+    </div>
+    <div class="pane" id="p-res" role="tabpanel" aria-labelledby="t-res" hidden>
+      <h3>Resolution</h3>
+      <div class="pick" id="modes" role="group" aria-label="Rozlišení"></div>
+      <div class="pick" id="rates" role="group" aria-label="Obnovovací frekvence"></div>
+      <p>Tady na webu se nic nepřepne. Aplikace ti nabídne režimy, které umí tvůj monitor. Když nový režim nepotvrdíš do 15 sekund, vrátí ten původní.</p>
+    </div>
+    <div class="pane" id="p-col" role="tabpanel" aria-labelledby="t-col">
+      <h3>Colors</h3>
+      <label class="check"><input type="checkbox" id="on" checked>Měnit barvy obrazovky</label>
+      <div id="colorRows"></div>
+    </div>
+    <div class="pane" id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
+      <h3>Settings</h3>
+      <div class="pick" id="profiles" role="group" aria-label="Profily"></div>
+      <p>Tohle jsou ukázkové profily. V aplikaci si uložíš vlastní a zapneš spouštění s Windows.</p>
+    </div>
+
+    <div class="screen">
+      <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Jezero při západu slunce s červenou chatou, na kterém je vidět zvolené nastavení">
+        <defs>
+          <filter id="fx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix id="mx" type="matrix"/></filter>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3f8fa8"/><stop offset=".6" stop-color="#a9c9b8"/><stop offset="1" stop-color="#f0c79a"/></linearGradient>
+          <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#d9bd98"/><stop offset=".3" stop-color="#5fa3a2"/><stop offset="1" stop-color="#1d5a68"/></linearGradient>
+          <g id="pine"><path d="M-5 0h10v24H-5z" fill="#5a4034"/><path d="M0-130 26-78H15L38-36H22L48 4H-48L-22-36H-38L-15-78H-26Z" fill="#2f6b4c"/><path d="M0-130 26-78H15L38-36H22L48 4H4Z" fill="#4f8d5c"/></g>
+        </defs>
+        <g filter="url(#fx)">
+          <rect width="1000" height="700" fill="url(#sky)"/>
+          <circle cx="720" cy="270" r="58" fill="#fbe3b0"/>
+          <path d="M80 130q40-34 84-8 40-26 74 8 40 0 44 22H50q0-20 30-22M560 110q30-24 62-6 36-14 56 12 26 2 30 16H530q4-20 30-22" fill="#e3e6d6" opacity=".7"/>
+          <path d="M0 330 150 190l90 80 120-130 150 170 110-80 150 110 110-70 120 90v80H0Z" fill="#7ba5ad"/>
+          <path d="m360 140-52 56 34-6 22 22 20-20 34 14ZM150 190l-36 34 30-4 18 14 24-14Z" fill="#eef0e6"/>
+          <path d="M0 380q130-80 280-30t290-20q160-40 430 40v60H0Z" fill="#5c8f7f"/>
+          <rect y="410" width="1000" height="290" fill="url(#lake)"/>
+          <path d="M665 424h110M640 446h160M676 468h92M650 492h140M690 520h64" stroke="#fbe3b0" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+          <path d="M60 480q170-80 400-24 60 14 70 30-240 34-470-6Z" fill="#5f8f56"/>
+          <path d="M60 480q230 40 470 6-30 22-220 24T60 480" fill="#7a6350"/>
+          <use href="#pine" x="130" y="440"/><use href="#pine" transform="translate(196 446) scale(.75)"/><use href="#pine" transform="translate(448 446) scale(.8)"/>
+          <path d="M250 372h84v76h-84z" fill="#a84a3c"/><path d="M334 372h60v76h-60z" fill="#c9614b"/>
+          <path d="m240 374 52-50 52 50Z" fill="#a84a3c"/><path d="m292 324 66 0 48 50h-62Z" fill="#59463f"/>
+          <path d="M278 404h28v44h-28z" fill="#5a3029"/><path d="M350 390h28v24h-28z" fill="#ffd988"/>
+          <path d="M250 520h140l-14 34H262Z" fill="#a84a3c" opacity=".35"/>
+          <path d="m600 560 150 0-24 28H626Z" fill="#d9903f"/><path d="M600 560h150l-6 8H606Z" fill="#f3bd62"/>
+          <path d="M0 640q160-60 330-10t360 10q170-40 310 0v60H0Z" fill="#275447"/>
+          <use href="#pine" transform="translate(900 640) scale(1.9)"/><use href="#pine" transform="translate(60 660) scale(1.4)"/>
+        </g>
+        <g id="aim" transform="translate(500 350)" fill="none"></g>
+      </svg>
+    </div>
+  </div>
+  <p class="note">Ukázku si můžeš vyzkoušet. Mění jen obrázek na webu, ne tvou obrazovku.</p>
+</section>
+
+<section class="band feat" id="funkce">
+  <h2>Čtyři části, které najdeš v menu vlevo</h2>
+  <dl>
+    <div><dt>Crosshair</dt><dd>Zaměřovač uprostřed hlavního monitoru. Vybereš tvar, barvu, velikost, tloušťku, mezeru, průhlednost i obrys.</dd></div>
+    <div><dt>Resolution</dt><dd>Rozlišení a obnovovací frekvence zvlášť pro každý monitor. Bez potvrzení se po 15 sekundách vrátí původní režim.</dd></div>
+    <div><dt>Colors</dt><dd>Vibrance, kontrast, jas a síla červené, zelené a modré. Jedním tlačítkem vrátíš původní hodnoty.</dd></div>
+    <div><dt>Settings</dt><dd>Profily si pamatují barvy a crosshair. Artifact se umí spustit s Windows a běžet v liště vedle hodin.</dd></div>
+  </dl>
+</section>
+
+<section class="band">
+  <h2>Zapínej a vypínej klávesami</h2>
+  <ul class="keys">
+    <li><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd></div>Zapne nebo vypne barvy</li>
+    <li><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>C</kbd></div>Zapne nebo vypne crosshair</li>
+    <li><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>F12</kbd></div>Vypne barvy i crosshair</li>
+  </ul>
+</section>
+
+<section class="band ask two" id="otazky">
+  <h2>Než to zapneš ve hře</h2>
+  <div>
+    <details open><summary>Můžu za crosshair dostat ban?</summary><p>Některé hry takové doplňky zakazují. Než crosshair zapneš, podívej se do pravidel své hry.</p></details>
+    <details><summary>Proč crosshair ve hře nevidím?</summary><p>Přepni hru do okna nebo do okna bez okrajů. Crosshair je obyčejné okno, které leží nad ostatními.</p></details>
+    <details><summary>Jde nastavit každý monitor jinak?</summary><p>Rozlišení a frekvenci ano. Barvy platí vždycky pro celou plochu, tedy pro všechny monitory najednou.</p></details>
+    <details><summary>Zůstanou barvy, když Artifact ukončím?</summary><p>Ne. Barvy a crosshair fungují, jen když aplikace běží. Může ale běžet schovaná v liště vedle hodin.</p></details>
+  </div>
+</section>
+
+<section class="band get two" id="stahnout">
+  <div>
+    <h2>Stáhni si Artifact</h2>
+    <p id="state">Stažení se připravuje. Až bude hotové, objeví se tlačítko přímo tady.</p>
+    <a class="btn" id="dl" hidden>Stáhnout pro Windows</a>
+  </div>
+  <ol>
+    <li><h3>Stáhni soubor</h3>Potřebuješ Windows 10 nebo 11.</li>
+    <li><h3>Spusť ho</h3>Windows může u nové aplikace ukázat varování, protože ještě nezná jejího autora.</li>
+    <li><h3>Otevři Colors a posuň Vibrance</h3>Zaškrtni „Měnit barvy obrazovky“ a změnu hned uvidíš.</li>
+  </ol>
+</section>
+</main>
+<footer><span>Artifact pro Windows 10 a 11</span><a href="#uvod">Zpátky nahoru</a></footer>
+
+<script>
+{
+// Sem patří veřejná adresa souboru ke stažení. Dokud je prázdná, tlačítko zůstane schované.
+const DOWNLOAD_URL = '';
+
+const $ = id => document.getElementById(id);
+if (DOWNLOAD_URL) {
+  $('dl').href = DOWNLOAD_URL;
+  $('dl').hidden = false;
+  $('cta').textContent = 'Stáhnout Artifact';
+  $('state').textContent = 'Pro Windows 10 a 11.';
+}
+
+const sliders = {
+  colorRows: [['vib','Vibrance',-100,100],['con','Kontrast',-50,100],['bri','Jas',-50,50],['red','Červená',50,150,' %'],['gre','Zelená',50,150,' %'],['blu','Modrá',50,150,' %']],
+  crossRows: [['len','Velikost',1,40],['thi','Tloušťka',1,12],['gap','Mezera',0,30]],
+};
+const picks = {
+  shapes: ['Kříž','Kříž s tečkou','Tečka','Kruh'],
+  inks: ['#00FF00','#1FB5A2','#FF3B5C','#FFFFFF'],
+  modes: ['1920 × 1080','1600 × 900','1280 × 960'],
+  rates: ['60 Hz','144 Hz'],
+  profiles: ['Původní','Hra','Večer'],
+};
+const inkNames = ['Zelená','Tyrkysová','Červená','Bílá'];
+const presets = [
+  {vib:0,con:0,bri:0,red:100,gre:100,blu:100},
+  {vib:70,con:15,bri:4,red:100,gre:100,blu:100},
+  {vib:0,con:0,bri:-10,red:105,gre:95,blu:70},
+];
+let s = {tab:'col', on:true, cross:true, shapes:0, inks:0, modes:0, rates:1, profiles:1, len:12, thi:3, gap:5, ...presets[1]};
+
+for (const [box, rows] of Object.entries(sliders))
+  $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
+for (const [box, names] of Object.entries(picks))
+  $(box).innerHTML = names.map((n,i) => box === 'inks'
+    ? `<button class="dot" style="--c:${n}" data-i="${i}" aria-label="${inkNames[i]}"></button>`
+    : `<button data-i="${i}">${n}</button>`).join('');
+
+// Stejný výpočet jako v aplikaci (ColorMatrix.cs), jen zapsaný po řádcích pro SVG.
+function matrix() {
+  if (!s.on) return '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0';
+  const luma = [.2126,.7152,.0722], sat = 1 + s.vib/100, con = 1 + s.con/100;
+  const offset = .5*(1-con) + s.bri/200;
+  const rows = [s.red,s.gre,s.blu].map((gain,out) =>
+    [...luma.map((l,i) => (l*(1-sat) + (i === out ? sat : 0)) * gain/100 * con), 0, offset].join(' '));
+  return rows.join(' ') + ' 0 0 0 1 0';
+}
+
+function aim() {
+  if (!s.cross) return '';
+  const {len,thi,gap} = s, far = gap + len, dot = `<circle r="${thi}" fill="COLOR" stroke="none"/>`;
+  const arms = `<path d="M0 ${-gap}V${-far}M0 ${gap}V${far}M${-gap} 0H${-far}M${gap} 0H${far}"/>`;
+  const shape = [arms, arms + dot, dot, `<circle r="${len}"/>`][s.shapes];
+  const layer = (color,width,grow) => `<g stroke="${color}" stroke-width="${width}" stroke-linecap="square">${shape.replace('COLOR',color).replace(`r="${thi}"`,`r="${thi+grow}"`)}</g>`;
+  return `<g transform="scale(2)">${layer('#000',thi+2,1)}${layer(picks.inks[s.inks],thi,0)}</g>`;
+}
+
+function draw() {
+  $('mx').setAttribute('values', matrix());
+  $('aim').innerHTML = aim();
+  for (const [id,,,,unit=''] of Object.values(sliders).flat()) {
+    $(id).value = s[id];
+    $(id+'-out').textContent = s[id] + unit;
+  }
+  $('on').checked = s.on;
+  $('cross').checked = s.cross;
+  for (const box in picks) [...$(box).children].forEach((b,i) => b.setAttribute('aria-pressed', i === s[box]));
+  for (const tab of ['cross','res','col','set']) {
+    const on = tab === s.tab;
+    $('t-'+tab).setAttribute('aria-selected', on);
+    $('t-'+tab).tabIndex = on ? 0 : -1;
+    $('p-'+tab).hidden = !on;
+  }
+}
+
+document.querySelector('.app').addEventListener('input', e => {
+  const {id,type,checked,value} = e.target;
+  s[id] = type === 'checkbox' ? checked : +value;
+  if (id in presets[0]) s.profiles = -1;
+  draw();
+});
+for (const box in picks) $(box).addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  s[box] = +b.dataset.i;
+  if (box === 'profiles') Object.assign(s, presets[s.profiles], {on:true});
+  draw();
+});
+const tabs = [...document.querySelectorAll('[role=tab]')];
+tabs.forEach((t,i) => {
+  t.addEventListener('click', () => { s.tab = t.id.slice(2); draw(); });
+  t.addEventListener('keydown', e => {
+    const step = {ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(i+step+tabs.length)%tabs.length];
+    next.click(); next.focus();
+  });
+});
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => s);
+const start = d => { s = {...s, ...d}; draw(); };
+draw();
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
