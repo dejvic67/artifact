@@ -7,14 +7,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/gold.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>
 // The logo has fireworks around New Year: 27 December to 6 January.
 { const d = new Date(), day = (d.getMonth() + 1) * 100 + d.getDate();
   if (day >= 1227 || day <= 106) document.documentElement.classList.add('new-year'); }
 </script>
 </head>
-<body>
+<body class="home">
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav aria-label="Main">
   <a class="logo" href="./"><img class="plain" src="img/gold.svg" width="44" height="44" alt=""><img class="party" src="img/gold-new-year.svg" width="44" height="44" alt="">Artifact</a>
@@ -30,25 +30,29 @@
     <p>One sets your colors, crosshair and resolution. The other cleans up your PC and gets it ready for games.</p>
     <a class="btn" href="#products">See the products</a>
   </div>
-  <div class="mark"><img class="plain" src="img/gold.svg" width="360" height="360" alt=""><img class="party" src="img/gold-new-year.svg" width="360" height="360" alt=""></div>
+  <div class="mark"><img class="plain" src="img/gold-mark.svg" width="440" height="440" alt=""><img class="party" src="img/gold-mark-new-year.svg" width="440" height="440" alt=""></div>
 </section>
 
 <section class="band" id="products">
   <h2>Products</h2>
   <div class="products">
-    <article class="product teal">
-      <header><img src="img/control-panel.svg" width="64" height="64" alt=""><h3>Artifact Control Panel</h3></header>
-      <p>Your screen the way you want it, from one small window.</p>
-      <ul><li>Vibrance, contrast, brightness and colors</li><li>Crosshair in the center of the screen</li><li>Resolution and refresh rate</li><li>Profiles you can save and share</li></ul>
-      <div class="go"><a class="btn" href="control-panel.html">Open Control Panel</a><a class="btn ghost" href="download.html">Download</a></div>
-      <a class="shot" href="control-panel.html" tabindex="-1" aria-hidden="true"><img src="img/control-panel.jpg" width="1178" height="760" alt=""></a>
+    <article>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M12 11.9v.2"/></svg>
+        <h3>Artifact Control Panel</h3>
+        <p>Set vibrance, contrast and colors for the whole screen, put a crosshair in the center and switch resolution. Save it all as a profile and share it.</p>
+        <div class="go"><a class="btn" href="control-panel.html">Open Control Panel</a><a class="btn ghost" href="download.html">Download</a></div>
+      </div>
+      <a class="shot" href="control-panel.html"><img src="img/control-panel-gold.jpg" width="1178" height="760" alt="Crosshair section of Artifact Control Panel"></a>
     </article>
-    <article class="product violet">
-      <header><img src="img/tweaks.svg" width="64" height="64" alt=""><h3>Artifact Tweaks</h3></header>
-      <p>A cleaner PC that is ready for games. Tweaks can be switched back.</p>
-      <ul><li>Clean junk files and find big ones</li><li>Choose what starts with Windows</li><li>Get Windows ready for a game in one click</li><li>Eight tweaks for games and Windows</li></ul>
-      <div class="go"><a class="btn" href="tweaks.html">Open Tweaks</a><a class="btn ghost" href="tweaks-download.html">Download</a></div>
-      <a class="shot" href="tweaks.html" tabindex="-1" aria-hidden="true"><img src="img/tweaks.jpg" width="1178" height="760" alt=""></a>
+    <article>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M18 6h3M15 3a3 3 0 1 0 .01 0M3 18h3M12 18h9M9 15a3 3 0 1 0 .01 0"/></svg>
+        <h3>Artifact Tweaks</h3>
+        <p>Delete junk files, choose what starts with Windows and get it ready for a game in one click. Tweaks can be switched back.</p>
+        <div class="go"><a class="btn" href="tweaks.html">Open Tweaks</a><a class="btn ghost" href="tweaks-download.html">Download</a></div>
+      </div>
+      <a class="shot" href="tweaks.html"><img src="img/tweaks-gold.jpg" width="1178" height="760" alt="Games section of Artifact Tweaks"></a>
     </article>
   </div>
 </section>
@@ -57,40 +61,47 @@
 
 <script>
 {
-// A few small gold fireworks behind the logo, only around New Year.
+// Small fireworks around the logo, only around New Year. Drawn like the ones in the logo.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (document.documentElement.classList.contains('new-year') && !calm) {
-  const sky = document.getElementById('sky'), c = sky.getContext('2d');
-  const golds = ['#ffd25a','#ff9d3c','#ffe9b0'];
-  let sparks = [], next = 0, last = 0, w = 0, h = 0;
-  const size = () => { w = sky.width = sky.clientWidth; h = sky.height = sky.clientHeight; };
-  const burst = now => {
-    const x = w * (.45 + Math.random() * .5), y = h * (.12 + Math.random() * .45);
-    const color = golds[Math.floor(Math.random() * golds.length)], n = 30, speed = 130 + Math.random() * 90;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2, v = speed * (i % 2 ? 1 : .6);
-      sparks.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, color});
-    }
-    next = now + 1100 + Math.random() * 1400;
+  const sky = document.getElementById('sky'), c = sky.getContext('2d'), mark = document.querySelector('.mark');
+  // Places around the logo, as parts of its size, away from the text.
+  const spots = [[.02,.1],[.98,.02],[1.06,.5],[.92,.92],[.5,-.02],[.06,.86]];
+  const colors = ['255,210,90','255,157,60','255,232,170'];
+  let shows = [], next = 0, turn = 0, w = 0, h = 0;
+  const size = () => {
+    const d = Math.min(2, devicePixelRatio);
+    w = sky.clientWidth; h = sky.clientHeight;
+    sky.width = w * d; sky.height = h * d;
+    c.setTransform(d, 0, 0, d, 0, 0);
+    c.lineCap = 'round';
+  };
+  const launch = now => {
+    const box = mark.getBoundingClientRect(), side = Math.min(box.width, box.height);
+    const [x,y] = spots[turn * 5 % spots.length];
+    shows.push({t:now, x:box.left + (box.width - side) / 2 + x * side, y:box.top + scrollY + y * side,
+      r:side * (.12 + Math.random() * .1), n:14 + 2 * Math.floor(Math.random() * 3), color:colors[turn % 3]});
+    turn++;
+    next = now + 900 + Math.random() * 900;
   };
   const frame = now => {
     requestAnimationFrame(frame);
-    if (scrollY > h) { last = now; return; }
-    const dt = Math.min(.05, (now - last) / 1000);
-    last = now;
-    if (now > next) burst(now);
+    if (scrollY > h) return;
+    if (now > next) launch(now);
     c.clearRect(0, 0, w, h);
-    c.lineWidth = 2.5;
-    c.lineCap = 'round';
-    for (const p of sparks) {
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      p.vx *= 1 - .9 * dt; p.vy = p.vy * (1 - .9 * dt) + 22 * dt;
-      p.life -= dt * .6;
-      c.globalAlpha = Math.max(0, p.life);
-      c.strokeStyle = p.color;
-      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * .16, p.y - p.vy * .16); c.stroke();
+    shows = shows.filter(s => now - s.t < 1900);
+    for (const s of shows) {
+      const p = (now - s.t) / 1900, out = 1 - (1 - p) ** 4, fade = Math.min(1, (1 - p) * 1.8);
+      c.lineWidth = Math.max(1.5, s.r / 28);
+      for (let i = 0; i < s.n; i++) {
+        const a = i / s.n * Math.PI * 2, far = s.r * out * (i % 2 ? .68 : 1), near = far * (.15 + .75 * p);
+        const cos = Math.cos(a), sin = Math.sin(a), drop = s.r * .25 * p * p;
+        c.strokeStyle = `rgba(${s.color},${fade * .75})`;
+        c.beginPath(); c.moveTo(s.x + cos * near, s.y + sin * near + drop * .6); c.lineTo(s.x + cos * far, s.y + sin * far + drop); c.stroke();
+        c.fillStyle = `rgba(255,246,216,${fade})`;
+        c.beginPath(); c.arc(s.x + cos * far * 1.07, s.y + sin * far * 1.07 + drop, c.lineWidth * .8, 0, 7); c.fill();
+      }
     }
-    sparks = sparks.filter(p => p.life > 0);
   };
   size();
   addEventListener('resize', size);
