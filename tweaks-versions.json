@@ -1,5 +1,15 @@
 [
   {
+    "name": "Version 0.0.8",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "No license key any more, your account is enough",
+      "After this update, enter your password once",
+      "An interrupted update goes on by itself"
+    ]
+  },
+  {
     "name": "Version 0.0.7",
     "date": "2026-12-28",
     "size": "70 MB",
