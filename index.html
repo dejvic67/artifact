@@ -63,16 +63,20 @@ button{font:inherit;cursor:pointer}
 .keys li{color:var(--soft)}
 .keys div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 kbd{font:500 20px Lexend,"Segoe UI",sans-serif;color:var(--ink);background:#0d443f;border-radius:12px;padding:10px 14px;box-shadow:0 4px 0 #021513}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px}
 .ask{background:var(--panel)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;min-height:56px;padding:14px 0;font-weight:500;font-size:18px}
 details p{padding-bottom:18px;color:var(--soft);max-width:65ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.card h3{margin-top:26px}
+.card ul{margin:8px 0 0;padding-left:1.2em;color:var(--soft)}
+.get{align-items:start}
 .get ol{margin:0;padding-left:1.4em}
 .get li{margin-bottom:14px;padding-left:6px}
 .get li::marker{color:var(--mint);font-weight:700}
 [hidden]{display:none!important}
-.get>div p{color:var(--soft);margin:14px 0 20px}
+.card p{color:var(--soft);margin:14px 0 20px}
 footer{background:#021513;color:var(--soft);font-size:14px;padding:24px max(16px,calc((100vw - 1200px)/2),4vw);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
 @media(max-width:900px){
@@ -205,15 +209,19 @@ nav a:not(.logo){display:none}
 </section>
 
 <section class="band get two" id="download">
-  <div>
-    <h2>Download Artifact</h2>
+  <div class="card">
+    <h2>Newest version</h2>
     <p id="state">The download is being prepared. The button will appear right here.</p>
     <a class="btn" id="dl" hidden>Download for Windows</a>
+    <div id="news" hidden>
+      <h3>What’s new</h3>
+      <ul id="notes"></ul>
+    </div>
   </div>
   <ol>
-    <li><h3>Download the file</h3>You need Windows 10 or 11.</li>
-    <li><h3>Run it</h3>Windows may show a warning for a new app because it doesn’t know its author yet.</li>
-    <li><h3>Open Colors and move Vibrance</h3>Turn on “Change screen colors” and you’ll see the difference right away.</li>
+    <li><h3>Download the file</h3>You need Windows 10 or 11. This page always has the newest version.</li>
+    <li><h3>Quit the old version</h3>If Artifact is already running, right-click its icon next to the clock and quit it.</li>
+    <li><h3>Run Artifact.exe</h3>Windows may show a warning for a new app because it doesn’t know its author yet.</li>
   </ol>
 </section>
 </main>
@@ -221,16 +229,19 @@ nav a:not(.logo){display:none}
 
 <script>
 {
-// Public address of the download. While it is empty, the button stays hidden.
-const DOWNLOAD_URL = '';
-
 const $ = id => document.getElementById(id);
-if (DOWNLOAD_URL) {
-  $('dl').href = DOWNLOAD_URL;
+
+// version.json says which build Artifact.exe is. Without it the button stays hidden.
+fetch('version.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(v => {
+  if (!v) return;
+  const day = new Date(v.date + 'T12:00').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  $('state').textContent = `Version ${v.version}, ${day}, ${v.size}`;
+  $('dl').href = 'Artifact.exe?v=' + encodeURIComponent(v.version);
   $('dl').hidden = false;
   $('cta').textContent = 'Download Artifact';
-  $('state').textContent = 'For Windows 10 and 11.';
-}
+  $('notes').replaceChildren(...(v.notes ?? []).map(n => Object.assign(document.createElement('li'), {textContent:n})));
+  $('news').hidden = !v.notes?.length;
+}).catch(() => {});
 
 const sliders = {
   colorRows: [['vib','Vibrance',-100,100],['con','Contrast',-50,100],['bri','Brightness',-50,50],['red','Red',50,150,' %'],['gre','Green',50,150,' %'],['blu','Blue',50,150,' %']],
