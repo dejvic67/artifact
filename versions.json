@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.3.11",
+    "date": "2026-12-28",
+    "size": "81 MB",
+    "notes": [
+      "New look: the menu is at the top, almost black with a turquoise glow",
+      "New Home page with first steps, a guide, help on Discord and a live CPU, GPU and RAM chart",
+      "Create your own resolution (NVIDIA graphics cards)",
+      "An own resolution goes back by itself after 15 seconds unless you keep it"
+    ]
+  },
+  {
     "name": "Version 0.3.10",
     "date": "2026-12-28",
     "size": "81 MB",
