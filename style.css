@@ -136,7 +136,7 @@ footer{background:#050b0a;color:var(--soft);font-size:14px;padding:24px max(16px
 .named{display:flex;align-items:center;gap:20px}
 .named img{flex:none}
 
-/* Home, all in gold */
+/* Home, gold and black with neutral grey product cards */
 body.home{background:radial-gradient(760px 620px at calc(50% + min(25vw,340px)) 330px,#4a350c,transparent),var(--bg);background-repeat:no-repeat}
 #sky{position:absolute;inset:0;width:100%;height:820px;pointer-events:none}
 .gold nav,.gold main{position:relative}
@@ -147,15 +147,15 @@ body.home{background:radial-gradient(760px 620px at calc(50% + min(25vw,340px)) 
 .mark img{width:min(100%,440px);height:auto}
 #products{padding-top:32px}
 .products{display:grid;gap:28px;margin-top:28px}
-.products article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:28px 56px;align-items:center;padding:48px 0 0 48px;border:1px solid #e6b93f38;border-radius:32px;background:linear-gradient(120deg,#1d1609,#120d05);overflow:hidden}
+.products article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:28px 56px;align-items:center;padding:48px 0 0 48px;border:1px solid #ffffff2e;border-radius:32px;background:linear-gradient(120deg,#2b2b2f,#1f1f22);box-shadow:0 20px 50px #0009;overflow:hidden}
 .products article>div{padding-bottom:48px}
 .products svg{width:44px;height:44px;fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.products h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;margin:18px 0 12px;text-wrap:balance}
-.products p{color:var(--soft);max-width:44ch}
+.products h3{color:#fff;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;margin:18px 0 12px;text-wrap:balance}
+.products p{color:#c9c9cf;max-width:44ch}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.ghost{background:none;border:1px solid #e6b93f80;color:var(--ink)}
+.ghost{background:none;border:1px solid #ffffff59;color:#fff}
 .ghost:hover{color:var(--deep)}
-.shot{display:block;align-self:end;height:clamp(260px,32vw,420px);overflow:hidden;border:solid #e6b93f45;border-width:1px 0 0 1px;border-radius:22px 0 0}
+.shot{display:block;align-self:end;height:clamp(260px,32vw,420px);overflow:hidden;border:solid #ffffff38;border-width:1px 0 0 1px;border-radius:22px 0 0}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 
 /* Tweaks demo, drawn like the real window */
