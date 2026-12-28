@@ -123,6 +123,9 @@ details p{padding-bottom:18px;color:var(--gray);max-width:65ch}
 .card img{display:block;width:112px;height:112px;margin-bottom:24px}
 .card p{color:var(--gray);margin:14px 0 24px}
 .card .small{font-size:14px;margin:24px 0 0;max-width:60ch}
+.card .key{color:var(--ink);font-weight:500;margin:16px 0}
+.text h2{font-size:22px;margin:32px 0 8px}
+.text p{max-width:68ch;color:var(--gray)}
 .log h2{font-size:24px;margin-bottom:8px}
 .log article{padding:18px 0;border-bottom:1px solid var(--line)}
 .log article:last-child{border:0}
@@ -132,6 +135,7 @@ details p{padding-bottom:18px;color:var(--gray);max-width:65ch}
 .page{min-height:100vh;display:flex;flex-direction:column}
 .page main{flex:1}
 footer{background:#080501;color:var(--soft);font-size:14px;padding:24px max(16px,calc((100vw - 1200px)/2),4vw);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer span{margin-right:auto}
 
 .named{display:flex;align-items:center;gap:20px}
 .named img{flex:none}

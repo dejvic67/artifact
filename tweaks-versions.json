@@ -1,5 +1,17 @@
 [
   {
+    "name": "Version 0.0.5",
+    "date": "2026-12-28",
+    "size": "67 MB",
+    "notes": [
+      "Log in with a nickname and a password; one account works for all Artifact apps",
+      "The app now needs its own license key",
+      "Optional automatic login",
+      "Newer versions can be installed right in the app",
+      "With automatic login on, works up to 30 days without internet"
+    ]
+  },
+  {
     "name": "Version 0.0.1",
     "date": "2026-12-28",
     "size": "67 MB",
