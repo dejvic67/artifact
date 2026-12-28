@@ -8,98 +8,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22256%22%20y2%3D%22256%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230F5C52%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23062F2A%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23021412%22%20stop-opacity%3D%221%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22l%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22130%22%20y1%3D%2244%22%20x2%3D%2250%22%20y2%3D%22212%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23B6FFF0%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%2335D6BF%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23128778%22%20stop-opacity%3D%221%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22140%22%20y1%3D%2260%22%20x2%3D%22210%22%20y2%3D%22212%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232CCDB7%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230C6A5F%22%20stop-opacity%3D%221%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22c%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22165%22%20y1%3D%2214%22%20x2%3D%2276%22%20y2%3D%22242%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.2%22/%3E%3Cstop%20offset%3D%220.25%22%20stop-color%3D%22%23E9FFFA%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%220.75%22%20stop-color%3D%22%237DF5DF%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237DF5DF%22%20stop-opacity%3D%220.2%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22163%22%20y1%3D%2220%22%20x2%3D%2278%22%20y2%3D%22236%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234FF0D8%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%234FF0D8%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%220.7%22%20stop-color%3D%22%234FF0D8%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234FF0D8%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22k%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23k%29%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20fill%3D%22url%28%23b%29%22/%3E%3Cpath%20d%3D%22M104%2044H142L78%20212H40Z%22%20fill%3D%22url%28%23l%29%22/%3E%3Cpath%20d%3D%22M160%2056%20218%20212H176L164%20178H111L124%20144H152L140%20110Z%22%20fill%3D%22url%28%23r%29%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#04211f;--panel:#083532;--line:#1a5a53;--ink:#e9fbf6;--soft:#a5d3c9;--mint:#1fb5a2;--deep:#04211c}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,6vw,80px) max(16px,calc((100vw - 1200px)/2),4vw)}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:700;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:700;text-wrap:balance}
-h3{font-size:20px;line-height:1.3;font-weight:500}
-a{color:var(--mint)}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:16px;background:var(--mint);color:var(--deep);font-weight:700;text-decoration:none}
-.btn:hover{background:#3ccbb8}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px max(16px,calc((100vw - 1200px)/2),4vw)}
-nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}
-nav a:hover{color:var(--mint)}
-nav .logo{font-weight:700;font-size:20px;margin-right:auto}
-.hero{padding-top:24px}
-.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:32px}
-.lead p{color:var(--soft);margin-bottom:18px}
-
-/* App demo */
-.app{display:grid;grid-template-columns:150px minmax(0,300px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:480px}
-.menu{padding:18px 10px;display:flex;flex-direction:column;gap:6px;background:#062b28}
-button{font:inherit;cursor:pointer}
-.menu button{min-height:44px;padding:8px 14px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left}
-.menu button:hover{background:#0d443f}
-.menu button[aria-selected=true]{background:var(--mint);color:var(--deep);font-weight:500}
-.pane{padding:20px}
-.pane h3{margin-bottom:10px}
-.pane p{font-size:14px;color:var(--soft);margin-top:12px}
-.pane[hidden]{display:none}
-.row{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:6px}
-.row input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--mint);cursor:pointer}
-.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--mint)}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pick button{min-height:44px;padding:6px 14px;border-radius:14px;border:1px solid var(--line);background:#0b423d;color:var(--ink);font-size:14px}
-.pick button:hover{border-color:var(--mint)}
-.pick button[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
-.pick .dot{width:44px;padding:0;border-radius:50%;background:var(--c)}
-.pick .dot[aria-pressed=true]{background:var(--c);border:3px solid #fff}
-.screen{position:relative;min-height:300px}
-.screen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-
-.feat{background:var(--mint);color:var(--deep)}
-.feat dl{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
-.feat dt{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
-.feat dd{margin:0;max-width:52ch}
-.keys{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.keys li{color:var(--soft)}
-.keys div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-kbd{font:500 20px Lexend,"Segoe UI",sans-serif;color:var(--ink);background:#0d443f;border-radius:12px;padding:10px 14px;box-shadow:0 4px 0 #021513}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px}
-.ask{background:var(--panel)}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;min-height:56px;padding:14px 0;font-weight:500;font-size:18px}
-details p{padding-bottom:18px;color:var(--soft);max-width:65ch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px)}
-.card h3{margin-top:26px}
-.card ul{margin:8px 0 0;padding-left:1.2em;color:var(--soft)}
-.get{align-items:start}
-.get ol{margin:0;padding-left:1.4em}
-.get li{margin-bottom:14px;padding-left:6px}
-.get li::marker{color:var(--mint);font-weight:700}
-[hidden]{display:none!important}
-.card p{color:var(--soft);margin:14px 0 20px}
-footer{background:#021513;color:var(--soft);font-size:14px;padding:24px max(16px,calc((100vw - 1200px)/2),4vw);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-
-@media(max-width:900px){
-.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
-.menu{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;padding:10px}
-}
-@media(max-width:620px){
-.lead,.two,.feat dl,.keys{grid-template-columns:minmax(0,1fr)}
-.app{grid-template-columns:minmax(0,1fr);border-radius:22px}
-.menu{order:1;display:grid;grid-template-columns:1fr 1fr}
-.pane{order:2}
-.screen{min-height:240px}
-nav a:not(.logo){display:none}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav aria-label="Main">
   <a class="logo" href="#top"><svg width="44" height="44" aria-hidden="true" viewBox="0 0 256 256"><defs><linearGradient id="logo-b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256"><stop offset="0" stop-color="#0F5C52" stop-opacity="1"/><stop offset="0.55" stop-color="#062F2A" stop-opacity="1"/><stop offset="1" stop-color="#021412" stop-opacity="1"/></linearGradient><linearGradient id="logo-l" gradientUnits="userSpaceOnUse" x1="130" y1="44" x2="50" y2="212"><stop offset="0" stop-color="#B6FFF0" stop-opacity="1"/><stop offset="0.45" stop-color="#35D6BF" stop-opacity="1"/><stop offset="1" stop-color="#128778" stop-opacity="1"/></linearGradient><linearGradient id="logo-r" gradientUnits="userSpaceOnUse" x1="140" y1="60" x2="210" y2="212"><stop offset="0" stop-color="#2CCDB7" stop-opacity="1"/><stop offset="1" stop-color="#0C6A5F" stop-opacity="1"/></linearGradient><linearGradient id="logo-c" gradientUnits="userSpaceOnUse" x1="165" y1="14" x2="76" y2="242"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.25" stop-color="#E9FFFA" stop-opacity="1"/><stop offset="0.75" stop-color="#7DF5DF" stop-opacity="1"/><stop offset="1" stop-color="#7DF5DF" stop-opacity="0.2"/></linearGradient><linearGradient id="logo-g" gradientUnits="userSpaceOnUse" x1="163" y1="20" x2="78" y2="236"><stop offset="0" stop-color="#4FF0D8" stop-opacity="0"/><stop offset="0.3" stop-color="#4FF0D8" stop-opacity="1"/><stop offset="0.7" stop-color="#4FF0D8" stop-opacity="1"/><stop offset="1" stop-color="#4FF0D8" stop-opacity="0"/></linearGradient><clipPath id="logo-k"><rect width="256" height="256" rx="64"/></clipPath></defs><g clip-path="url(#logo-k)"><rect width="256" height="256" fill="url(#logo-b)"/><path d="M170 0H256V256H72Z" fill="#fff" opacity=".045"/><path d="M104 44H142L78 212H40ZM160 56 218 212H176L164 178H111L124 144H152L140 110Z" fill="#010B0A" opacity=".45" transform="translate(7 9)"/><path d="M104 44H142L78 212H40Z" fill="url(#logo-l)"/><path d="M160 56 218 212H176L164 178H111L124 144H152L140 110Z" fill="url(#logo-r)"/><path d="M160 56 218 212H198L150 83Z" fill="#8FF7E4" opacity=".35"/><path d="M111 178 124 144H152L157 158H126L118 178Z" fill="#8FF7E4" opacity=".3"/><path d="M163 20 78 236" stroke="url(#logo-g)" stroke-width="18" opacity="0.16"/><path d="M163 20 78 236" stroke="url(#logo-g)" stroke-width="13" opacity="0.2"/><path d="M163 20 78 236" stroke="url(#logo-g)" stroke-width="9" opacity="0.3"/><path d="M165 14 122.500 129 76 242 118.500 127Z" fill="url(#logo-c)"/></g><rect x="2" y="2" width="252" height="252" rx="62" fill="none" stroke="#5CE6D0" stroke-opacity=".35" stroke-width="4"/></svg>Artifact</a>
   <a href="#features">Features</a>
   <a href="#questions">Questions</a>
-  <a href="#download">Download</a>
+  <a class="keep" href="download.html">Download</a>
 </nav>
 
 <main>
@@ -108,7 +24,7 @@ nav a:not(.logo){display:none}
     <h1>Set your colors, crosshair and resolution in one place</h1>
     <div>
       <p>Artifact is an app for Windows 10 and 11. Color changes show right away, across the whole screen.</p>
-      <a class="btn" id="cta" href="#download">Get started</a>
+      <a class="btn" href="download.html">Download Artifact</a>
     </div>
   </div>
 
@@ -208,21 +124,9 @@ nav a:not(.logo){display:none}
   </div>
 </section>
 
-<section class="band get two" id="download">
-  <div class="card">
-    <h2>Newest version</h2>
-    <p id="state">The download is being prepared. The button will appear right here.</p>
-    <a class="btn" id="dl" hidden>Download for Windows</a>
-    <div id="news" hidden>
-      <h3>What’s new</h3>
-      <ul id="notes"></ul>
-    </div>
-  </div>
-  <ol>
-    <li><h3>Download the file</h3>You need Windows 10 or 11. This page always has the newest version.</li>
-    <li><h3>Quit the old version</h3>If Artifact is already running, right-click its icon next to the clock and quit it.</li>
-    <li><h3>Run Artifact.exe</h3>Windows may show a warning for a new app because it doesn’t know its author yet.</li>
-  </ol>
+<section class="band end">
+  <h2>Try it on your own screen</h2>
+  <a class="btn" href="download.html">Download Artifact</a>
 </section>
 </main>
 <footer><span>Artifact for Windows 10 and 11</span><a href="#top">Back to top</a></footer>
@@ -230,18 +134,6 @@ nav a:not(.logo){display:none}
 <script>
 {
 const $ = id => document.getElementById(id);
-
-// version.json says which build Artifact.exe is. Without it the button stays hidden.
-fetch('version.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(v => {
-  if (!v) return;
-  const day = new Date(v.date + 'T12:00').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
-  $('state').textContent = `Version ${v.version}, ${day}, ${v.size}`;
-  $('dl').href = 'Artifact.exe?v=' + encodeURIComponent(v.version);
-  $('dl').hidden = false;
-  $('cta').textContent = 'Download Artifact';
-  $('notes').replaceChildren(...(v.notes ?? []).map(n => Object.assign(document.createElement('li'), {textContent:n})));
-  $('news').hidden = !v.notes?.length;
-}).catch(() => {});
 
 const sliders = {
   colorRows: [['vib','Vibrance',-100,100],['con','Contrast',-50,100],['bri','Brightness',-50,50],['red','Red',50,150,' %'],['gre','Green',50,150,' %'],['blu','Blue',50,150,' %']],

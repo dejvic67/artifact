@@ -1,0 +1,12 @@
+[
+  {
+    "name": "New name and look",
+    "date": "2026-12-28",
+    "notes": ["The app is now called Artifact", "Dark turquoise theme with rounded corners", "New icon"]
+  },
+  {
+    "name": "First version",
+    "date": "2026-12-28",
+    "notes": ["Colors for the whole screen", "Crosshair in the center of the main monitor", "Resolution and refresh rate", "Profiles and keyboard shortcuts"]
+  }
+]
