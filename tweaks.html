@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/tweaks.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <nav aria-label="Main">
@@ -36,7 +36,7 @@
 </section>
 
 <section class="band feat">
-  <h2>Four sections, one small app</h2>
+  <h2>Everything in one small app</h2>
   <dl class="four" id="feat"></dl>
 </section>
 
@@ -56,6 +56,7 @@
 const $ = id => document.getElementById(id);
 const icon = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
 const tabs = [
+  ['home','Home','M3,9.5L10,3L17,9.5M5,8V17H8.5V12H11.5V17H15V8','Shows how busy your PC is and what to do first. Backups save the settings that tweaks change and bring them back later.'],
   ['clean','Clean','M11.5,2L8.5,9M5,9H13L15,18H3ZM7,18V14M11,18V14','Finds temporary files, browser cache and other leftovers, and shows them before it deletes anything. It also finds your biggest files.'],
   ['startup','Startup','M10,2V9M5.5,5A7,7 0 1 0 14.5,5','Lists the programs that start with Windows. Turn off what you don’t need. The programs stay installed.'],
   ['games','Games','M6,5.5H14C17.5,5.5 18.5,14.5 16.5,15.5C14.8,16.3 13.6,12.8 12.5,12.8H7.5C6.4,12.8 5.2,16.3 3.5,15.5C1.5,14.5 2.5,5.5 6,5.5ZM6.8,7.7V10.7M5.3,9.2H8.3M13,8.2V8.3M14.6,10V10.1','Pick a game and press Optimize. Windows gets ready for it, and next to it you see what to set in the game. Undo puts it back.'],
@@ -160,7 +161,7 @@ const tweaks = {
 };
 const allTweaks = Object.entries(tweaks).flatMap(([category,list]) => list.map(t => [category,...t]));
 
-const s = {tab:'clean', junk:[1,1,1,1,1,0], cleaned:[0,0,0,0,0,0], big:[0,0], gone:[0,0],
+const s = {tab:'home', backup:null, usage:'CPU', seen:0, junk:[1,1,1,1,1,0], cleaned:[0,0,0,0,0,0], big:[0,0], gone:[0,0],
   start:[1,1,1,1], game:0, prep:[1,1,1,1], done:[0,0,0,0], tweak:allTweaks.map((t,i) => i ? 0 : 1), category:'Performance', find:''};
 const size = mb => mb >= 1000 ? (mb/1000).toFixed(1) + ' GB' : mb + ' MB';
 const total = (list, on) => list.reduce((sum, v, i) => sum + (on[i] ? v : 0), 0);
@@ -170,7 +171,39 @@ const line = (group, i, [name, text], on, type, end = '', locked = false) =>
 const act = (id, name, main, off) => `<button id="${id}"${main ? ' class="main"' : ''}${off ? ' disabled' : ''}>${name}</button>`;
 const top = (title, text, buttons) => `<div class="banner"><h2>${title}</h2><p>${text}</p><div class="acts">${buttons}</div></div>`;
 
+// Made-up numbers for the chart: name, text and one value in % for every two seconds.
+const wave = (base, swing) => Array.from({length:31}, (_,i) => Math.round(base + swing * (Math.sin(i*.9) + Math.sin(i*.37+1) + Math.sin(i*2.1)*.5) / 2.5));
+const usage = {
+  CPU:['Processor', wave(24,16), v => `${v} % busy`],
+  GPU:['Graphics card', wave(46,26), v => `${v} % busy`],
+  RAM:['Memory', wave(52,3), v => `${(v*.16).toFixed(1)} of 16.0 GB in use`],
+};
+const card = (title, text, buttons) => `<div class="card"><div class="acts">${buttons}</div><h3>${title}</h3><p>${text}</p></div>`;
+const link = (href, name) => `<a href="${href}">${name}</a>`;
+
 const pages = {
+  home() {
+    const [name, values, text] = usage[s.usage];
+    const steps = [
+      ['home','Create a backup','Saves your settings for a rainy day.',s.backup],
+      ['clean','Clean junk files','Frees space on your drive.',s.cleaned.some(Boolean)],
+      ['startup','Check startup programs','See what opens with Windows.',s.seen],
+      ['games','Optimize a game','One click sets Windows for it.',s.done.some(Boolean)],
+      ['tweaks','Turn on a tweak','Pick what suits you.',s.tweak.some(Boolean)],
+    ];
+    const at = (v,i) => `${40 + i*12},${170 - v*1.6}`;
+    return `<div class="banner"><h2>Welcome back!</h2><p>Here is how your PC is doing and what to do next.</p></div>
+      <div class="cards">${card(s.backup ? '1 backup' : 'No backup yet', s.backup ? 'Last one just now.' : 'Saves the settings that tweaks change.', act('restore','Restore',false,!s.backup) + act('doBackup','Create backup'))}
+      ${card('Need help?','Ask us on our Discord server.',link('https://discord.gg/44qBZnQBjP','Open Discord'))}
+      ${card('How to use it','Every section explained in a minute.',link('#feat','Open guide'))}</div>
+      <div class="cards wide"><div class="card"><div class="use"><div><h3>${name}</h3><p>${text(values[30])}</p></div><div class="cats">${Object.keys(usage).map(u => `<button data-usage="${u}" id="u-${u}" aria-pressed="${u === s.usage}">${u}</button>`).join('')}</div></div>
+        <svg class="chart" viewBox="0 0 410 192" role="img" aria-label="${name}, the last 60 seconds">${[0,25,50,75,100].map(v => `<path class="grid" d="M40,${170-v*1.6}H400"/><text x="34" y="${174-v*1.6}" text-anchor="end">${v}%</text>`).join('')}${['60 s','45 s','30 s','15 s','now'].map((x,i) => `<text x="${40+i*90}" y="188" text-anchor="${i === 4 ? 'end' : 'middle'}">${x}</text>`).join('')}<polyline points="${values.map(at).join(' ')}"/><circle cx="400" cy="${170 - values[30]*1.6}" r="4"/></svg></div>
+      <div class="card"><h3>First steps: ${steps.filter(x => x[3]).length} of 5</h3>${steps.map(([to,title,hint,done]) => `<button class="step" data-to="${to}"><i${done ? ' class="on"' : ''}>${done ? '<span class="sr">Done: </span>' : ''}</i><span>${title}<small>${hint}</small></span></button>`).join('')}</div></div>
+      <h3>Updates</h3>
+      <div class="cards">${card('Newest version','New versions are offered here by themselves.',link('tweaks-download.html','Download'))}
+      ${card('Patch Notes','All versions and what changed in them.',link('tweaks-download.html','Read'))}
+      ${card('Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div>`;
+  },
   clean() {
     const left = junk.map(([,,mb], i) => s.cleaned[i] ? 0 : mb), sum = total(left, s.junk);
     return top(sum ? `${size(sum)} to clean` : 'Nothing to clean', 'Tick what you want to delete.', act('doClean','Clean',true,!sum)) +
@@ -204,6 +237,10 @@ const pages = {
 $('tabs').innerHTML = tabs.map(([id,name,d]) => `<button role="tab" id="t-${id}" aria-controls="panel">${icon(d)}${name}</button>`).join('');
 $('feat').innerHTML = tabs.map(([,name,d,text]) => `<div><dt>${icon(d)}${name}</dt><dd>${text}</dd></div>`).join('');
 
+function open(tab) {
+  s.tab = tab;
+  if (tab === 'startup') s.seen = 1;
+}
 function draw() {
   const focus = document.activeElement?.id;
   $('tw').dataset.tab = s.tab;
@@ -217,6 +254,8 @@ function draw() {
   if (focus) $(focus)?.focus({preventScroll:true});
 }
 const actions = {
+  doBackup() { s.backup = [...s.tweak]; },
+  restore() { s.tweak = [...s.backup]; },
   doClean() { s.junk.forEach((on,i) => { if (on) s.cleaned[i] = 1; }); },
   doBin() { s.big.forEach((on,i) => { if (on) { s.gone[i] = 1; s.big[i] = 0; } }); },
   doGame() { s.done[s.game] = 1; },
@@ -241,20 +280,23 @@ $('panel').addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.game) s.game = +b.dataset.game;
   if (b.dataset.category) { s.category = b.dataset.category; s.find = ''; }
+  if (b.dataset.usage) s.usage = b.dataset.usage;
+  if (b.dataset.to) open(b.dataset.to);
   actions[b.id]?.();
   draw();
+  if (b.dataset.to) $('t-'+s.tab).focus({preventScroll:true});
   if (b.dataset.game) $('panel').querySelector(`[data-game="${s.game}"]`).focus({preventScroll:true});
 });
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (b) { s.tab = b.id.slice(2); draw(); }
+  if (b) { open(b.id.slice(2)); draw(); }
 });
 $('tabs').addEventListener('keydown', e => {
   const step = {ArrowRight:1,ArrowLeft:-1}[e.key];
   if (!step) return;
   e.preventDefault();
   const i = tabs.findIndex(([id]) => id === s.tab);
-  s.tab = tabs[(i+step+tabs.length)%tabs.length][0];
+  open(tabs[(i+step+tabs.length)%tabs.length][0]);
   draw();
   $('t-'+s.tab).focus();
 });
