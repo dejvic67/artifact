@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/tweaks.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <nav aria-label="Main">
@@ -30,7 +30,7 @@
     <div class="bar"><img src="img/tweaks.svg" width="44" height="44" alt=""><div role="tablist" aria-label="App sections" id="tabs"></div></div>
     <div role="tabpanel" id="panel"></div>
   </div>
-  <p class="more"><b>This is only a preview, not the full version.</b> The files, sizes and programs in it are made up, and nothing changes on your PC.</p>
+  <p class="more"><b>This is only a preview, not the full version.</b> The files, sizes and programs in it are made up, and nothing changes on your PC. It has 55 of the app’s about 150 tweaks.</p>
 </section>
 
 <section class="band feat">
@@ -41,7 +41,7 @@
 <section class="band ask two">
   <h2>Before you change anything</h2>
   <div>
-    <details open><summary>Can I undo the changes?</summary><p>Yes, tweaks and game settings switch back. Deleted junk files don’t come back, so look at Show files first. Big files go to the Recycle Bin.</p></details>
+    <details open><summary>Can I undo the changes?</summary><p>Yes, tweaks and game settings switch back. Tweaks marked Careful can stop something from working, and their description says what. Deleted junk files don’t come back, so look at Show files first. Big files go to the Recycle Bin.</p></details>
     <details><summary>Does it turn off Windows protection?</summary><p>No. Windows protection and updates stay on.</p></details>
     <details><summary>Does it change my games?</summary><p>No. Optimize only changes Windows. The app shows which settings to choose inside the game, and you set them yourself.</p></details>
     <details><summary>Which games does it know?</summary><p>Fortnite, Valorant, Rainbow Six Siege and Counter-Strike 2. This is an early version and the Games section hasn’t been tested with real games yet.</p></details>
@@ -57,7 +57,7 @@ const tabs = [
   ['clean','Clean','M11.5,2L8.5,9M5,9H13L15,18H3ZM7,18V14M11,18V14','Finds temporary files, browser cache and other leftovers, and shows them before it deletes anything. It also finds your biggest files.'],
   ['startup','Startup','M10,2V9M5.5,5A7,7 0 1 0 14.5,5','Lists the programs that start with Windows. Turn off what you don’t need. The programs stay installed.'],
   ['games','Games','M6,5.5H14C17.5,5.5 18.5,14.5 16.5,15.5C14.8,16.3 13.6,12.8 12.5,12.8H7.5C6.4,12.8 5.2,16.3 3.5,15.5C1.5,14.5 2.5,5.5 6,5.5ZM6.8,7.7V10.7M5.3,9.2H8.3M13,8.2V8.3M14.6,10V10.1','Pick a game and press Optimize. Windows gets ready for it, and next to it you see what to set in the game. Undo puts it back.'],
-  ['tweaks','Tweaks','M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5','Eight switches for games and Windows, from Game Mode to no mouse acceleration. Every switch works both ways.'],
+  ['tweaks','Tweaks','M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5','About 150 switches in eight categories, from performance to privacy. Search finds any of them, and every switch works both ways.'],
 ];
 // Made-up sizes in MB for the demo.
 const junk = [
@@ -82,23 +82,84 @@ const games = [
   ['Rainbow Six Siege','R6','#1f4a62,#3b8fb5',{'Texture quality':'Medium','LOD quality':'Very High','Shading quality':'Low','Shadow quality':'Medium','Reflections and VFX':'Low','Ambient occlusion':'Off','Lens effects, depth of field':'Off'}],
   ['Counter-Strike 2','CS','#5c4320,#c98a38',{'Display mode':'Fullscreen','Boost player contrast':'Enabled','V-Sync':'Disabled','Global shadow quality':'High','Model / texture detail':'Low','Shader and particle detail':'Low','Ambient occlusion':'Disabled'}],
 ];
-const tweaks = [
-  ['Games', [
-    ['Game Mode','Windows puts the game first and holds back updates while you play.'],
-    ['No game recording','Turns off clips and recording in Xbox Game Bar.'],
-    ['Smoother windowed games','Less delay in DirectX 10 and 11 games that run in a window or borderless.'],
-    ['Hardware GPU scheduling','A small gain in some games. Works after you restart the PC.'],
-    ['No mouse acceleration','The pointer moves the same distance however fast you move the mouse.'],
-  ]],
-  ['Windows', [
-    ['No animations','Windows and menus open at once.'],
-    ['No transparency','Solid taskbar and menus. Helps on slower graphics cards.'],
-    ['No tips and suggested apps','No tip notifications and no new apps installed by themselves.'],
-  ]],
-];
+// Some of the tweaks: category, then name, what it does, remark.
+const tweaks = {
+  Performance: [
+    ['Game Mode','Windows puts the game first and holds back updates while you play.',''],
+    ['No game recording','Turns off clips and recording in Xbox Game Bar.',''],
+    ['Smoother windowed games','Less delay in DirectX 10 and 11 games that run in a window or borderless.',''],
+    ['Hardware GPU scheduling','A small gain in some games. Turn it off if a game stutters.','After restart'],
+    ['No mouse acceleration','The pointer moves the same distance however fast you move the mouse.',''],
+    ['No Xbox Game Bar','Win + G and the Xbox button no longer open it.',''],
+    ['No fullscreen optimizations','Helps some older games. Newer ones can switch windows more slowly.','Careful'],
+    ['No power throttling','Windows doesn’t slow down programs in the background. Uses more battery.','After restart'],
+  ],
+  Look: [
+    ['No animations','Windows and menus open at once.',''],
+    ['No transparency','Solid taskbar and menus. Helps on slower graphics cards.',''],
+    ['Fewer visual effects','No fading menus, smooth scrolling lists and desktop peek.','After signing in again'],
+    ['Dark mode','Dark windows, taskbar and apps.',''],
+    ['No icon shadows','Plain names under the icons on the desktop.','After signing in again'],
+    ['Scroll bars always visible','They don’t shrink when you move away.','After signing in again'],
+    ['Sharp sign-in picture','No blur behind the password box.',''],
+    ['Taskbar on the left','Start and icons are in the corner, as in Windows 10.',''],
+  ],
+  Everyday: [
+    ['Show file extensions','You see that a picture is really an .exe.',''],
+    ['Classic right-click menu','All choices at once, without Show more options.','After signing in again'],
+    ['No search on the taskbar','Start still searches when you type.',''],
+    ['Seconds in the clock','The clock on the taskbar shows seconds.',''],
+    ['End task on the taskbar','Right-click a frozen app to close it.',''],
+    ['Menus open at once','No short wait before submenus.','After signing in again'],
+    ['No key shortcuts for accessibility','Pressing Shift five times in a game doesn’t open a window.','After signing in again'],
+    ['Shorter wait at shutdown','Frozen apps get 2 seconds. Slow ones may not save in time.','Careful  ·  After restart'],
+  ],
+  Privacy: [
+    ['Only required diagnostics','Windows sends Microsoft the least it can.',''],
+    ['No error reports','Crashed programs don’t send reports to Microsoft.','After restart'],
+    ['No activity history','Windows doesn’t keep a list of what you opened.',''],
+    ['No advertising ID','Apps can’t use it to pick ads for you.',''],
+    ['No ads in File Explorer','No OneDrive and Microsoft 365 offers.',''],
+    ['No web results in Start','Start searches only this PC, not Bing.','After signing in again'],
+    ['Paint without AI','Turns off Cocreator, Image Creator and generative fill.',''],
+    ['No Find my device','Microsoft doesn’t keep this PC’s location. A lost laptop can’t be found.','Careful'],
+  ],
+  System: [
+    ['No Fast Startup','Shut down really shuts down. Fixes some driver problems, starting takes longer.',''],
+    ['Restore points any time','Windows normally makes at most one in 24 hours.',''],
+    ['Updates only from Microsoft','This PC doesn’t send updates to other PCs.',''],
+    ['No drivers from Windows Update','Windows doesn’t replace your drivers. You update them yourself.','Careful'],
+    ['Browsers really close','Chrome, Edge and Brave don’t stay running. They will say they are managed.',''],
+    ['No notifications','No pop-ups and no notification center.','Careful  ·  After signing in again'],
+  ],
+  Network: [
+    ['Send small data at once','Can lower the delay in older games that use TCP. Most new games use UDP and don’t care.','After restart'],
+    ['No energy saving on the cable','The network card doesn’t doze off. Helps with short dropouts.','After restart'],
+    ['No packet merging','A bit less delay for a bit more processor work.','After restart'],
+    ['Use IPv4 first','Helps when IPv6 from your provider is slow. IPv6 stays on.','After restart'],
+    ['No LLMNR','Turns off an old way to look for PCs by name that attackers misuse.',''],
+    ['Don’t share my files','Other PCs can’t open folders and printers shared from this one.','Careful  ·  After restart'],
+  ],
+  Security: [
+    ['Block unwanted apps','Microsoft Defender also stops adware and bundled junk.',''],
+    ['Nothing runs from USB by itself','Programs on a plugged-in drive don’t start on their own.','After signing in again'],
+    ['No Remote Desktop','Nobody can control this PC through Remote Desktop.',''],
+    ['No remote registry','Other PCs can’t change the settings of this one.','After restart'],
+    ['No SMB 1 sharing','Turns off the old protocol WannaCry spread through.','After restart'],
+    ['Only NTLMv2 on the network','Refuses old, weak sign-ins. A very old NAS can stop working.','Careful  ·  After restart'],
+  ],
+  Advanced: [
+    ['No multiplane overlay','Can fix flickering and black screens. Without such trouble leave it off.','Careful  ·  After restart'],
+    ['No prefetch','Windows doesn’t prepare programs in advance. They usually open slower.','Careful  ·  After restart'],
+    ['Keep drivers in memory','They never move to the drive. Only for PCs with plenty of memory.','Careful  ·  After restart'],
+    ['Fewer service processes','Services share processes. Saves a little memory, but one crash takes down more.','Careful  ·  After restart'],
+    ['No crash workaround','Windows doesn’t slow down programs that crashed before. They can crash again.','Careful  ·  After restart'],
+  ],
+};
+const allTweaks = Object.entries(tweaks).flatMap(([category,list]) => list.map(t => [category,...t]));
 
 const s = {tab:'clean', junk:[1,1,1,1,1,0], cleaned:[0,0,0,0,0,0], big:[0,0], gone:[0,0],
-  start:[1,1,1,1], game:0, prep:[1,1,1,1], done:[0,0,0,0], tweak:[1,0,0,0,0,0,0,0]};
+  start:[1,1,1,1], game:0, prep:[1,1,1,1], done:[0,0,0,0], tweak:allTweaks.map((t,i) => i ? 0 : 1), category:'Performance', find:''};
 const size = mb => mb >= 1000 ? (mb/1000).toFixed(1) + ' GB' : mb + ' MB';
 const total = (list, on) => list.reduce((sum, v, i) => sum + (on[i] ? v : 0), 0);
 
@@ -127,10 +188,14 @@ const pages = {
       <div><h3>Set this in the game</h3><dl>${Object.entries(settings).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>`;
   },
   tweaks() {
-    const n = s.tweak.filter(Boolean).length;
-    let i = 0;
-    return top(`${n} of 8 tweaks on`, 'Every switch works both ways. Windows protection and updates stay on.', act('undoAll','Undo all changes',false,!n)) +
-      `<div class="halves">${tweaks.map(([title,list]) => `<div><h3>${title}</h3>${list.map(t => line('tweak',i,t,s.tweak[i++],'switch')).join('')}</div>`).join('')}</div>`;
+    const n = s.tweak.filter(Boolean).length, words = s.find.toLowerCase().split(' ').filter(Boolean);
+    // A search looks in all categories, as in the app.
+    const found = allTweaks.map((t,i) => [t,i]).filter(([t]) => words.length
+      ? words.every(w => t.slice(0,3).join(' ').toLowerCase().includes(w)) : t[0] === s.category);
+    return `<div class="banner"><h2>${n} of ${allTweaks.length} tweaks on</h2><p>Every switch works both ways. Windows protection and updates stay on.</p>
+      <div class="acts">${act('undoAll','Undo all changes',false,!n)}<input type="search" id="find" placeholder="Search tweaks" aria-label="Search tweaks" autocomplete="off"></div>
+      <div class="cats">${Object.keys(tweaks).map(c => `<button data-category="${c}" id="c-${c}" aria-pressed="${!words.length && c === s.category}">${c}</button>`).join('')}</div></div>
+      <div class="list">${found.map(([[,name,text,remark],i]) => line('tweak',i,[name,text + (remark ? `<em>${remark}</em>` : '')],s.tweak[i],'switch')).join('') || '<p>No tweak has this in its name or description.</p>'}</div>`;
   },
 };
 
@@ -146,6 +211,7 @@ function draw() {
     $('t-'+id).setAttribute('aria-selected', id === s.tab);
     $('t-'+id).tabIndex = id === s.tab ? 0 : -1;
   }
+  if ($('find')) $('find').value = s.find;
   if (focus) $(focus)?.focus({preventScroll:true});
 }
 const actions = {
@@ -161,10 +227,18 @@ $('panel').addEventListener('change', e => {
   s[group][i] = +e.target.checked;
   draw();
 });
+$('panel').addEventListener('input', e => {
+  if (e.target.id !== 'find') return;
+  const caret = e.target.selectionStart;
+  s.find = e.target.value;
+  draw();
+  $('find').setSelectionRange(caret, caret);
+});
 $('panel').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.game) s.game = +b.dataset.game;
+  if (b.dataset.category) { s.category = b.dataset.category; s.find = ''; }
   actions[b.id]?.();
   draw();
   if (b.dataset.game) $('panel').querySelector(`[data-game="${s.game}"]`).focus({preventScroll:true});
