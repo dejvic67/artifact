@@ -1,8 +1,15 @@
 [
   {
-    "name": "Version 0.3.0",
+    "name": "Version 0.3.1",
     "date": "2026-12-28",
     "size": "81 MB",
+    "notes": [
+      "New picture behind the crosshair preview: a foggy base at night"
+    ]
+  },
+  {
+    "name": "Version 0.3.0",
+    "date": "2026-12-28",
     "notes": [
       "A completely new look with an icon rail and cards",
       "Save, import and export crosshairs and profiles as small files",
