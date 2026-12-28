@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.0.6",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "About 150 tweaks in eight categories, from performance to privacy",
+      "Search finds any tweak by name or description",
+      "Every tweak can be undone, and Careful marks those that can stop something from working",
+      "Security tweaks only add protection"
+    ]
+  },
+  {
     "name": "Version 0.0.5",
     "date": "2026-12-28",
     "size": "67 MB",
