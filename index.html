@@ -30,10 +30,11 @@
 
   <div class="app">
     <div class="menu" role="tablist" aria-label="App sections">
-      <button role="tab" id="t-cross" aria-controls="p-cross">Crosshair</button>
-      <button role="tab" id="t-res" aria-controls="p-res">Resolution</button>
-      <button role="tab" id="t-col" aria-controls="p-col">Colors</button>
-      <button role="tab" id="t-set" aria-controls="p-set">Settings</button>
+      <button role="tab" id="t-cross" aria-controls="p-cross"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19"/></svg>Crosshair</button>
+      <button role="tab" id="t-res" aria-controls="p-res"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</button>
+      <button role="tab" id="t-col" aria-controls="p-col"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</button>
+      <button role="tab" id="t-bg" aria-controls="p-bg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5"/></svg>Background</button>
+      <button role="tab" id="t-set" aria-controls="p-set"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</button>
     </div>
 
     <div class="pane" id="p-cross" role="tabpanel" aria-labelledby="t-cross" hidden>
@@ -54,6 +55,11 @@
       <label class="check"><input type="checkbox" id="on" checked>Change screen colors</label>
       <div id="colorRows"></div>
     </div>
+    <div class="pane" id="p-bg" role="tabpanel" aria-labelledby="t-bg" hidden>
+      <h3>Background</h3>
+      <div class="pick"><button id="wall">Set as wallpaper</button><button id="unwall">Restore my wallpaper</button></div>
+      <p>Here it only changes the picture. In the app it sets the Artifact wallpaper on your Windows desktop, and you can bring your own back.</p>
+    </div>
     <div class="pane" id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
       <h3>Settings</h3>
       <div class="pick" id="profiles" role="group" aria-label="Profiles"></div>
@@ -66,6 +72,7 @@
           <filter id="fx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix id="mx" type="matrix"/></filter>
           <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3f8fa8"/><stop offset=".6" stop-color="#a9c9b8"/><stop offset="1" stop-color="#f0c79a"/></linearGradient>
           <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#d9bd98"/><stop offset=".3" stop-color="#5fa3a2"/><stop offset="1" stop-color="#1d5a68"/></linearGradient>
+          <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="500" cy="350" r="420"><stop stop-color="#1c4a45"/><stop offset="1" stop-color="#0c1917"/></radialGradient>
           <g id="pine"><path d="M-5 0h10v24H-5z" fill="#5a4034"/><path d="M0-130 26-78H15L38-36H22L48 4H-48L-22-36H-38L-15-78H-26Z" fill="#2f6b4c"/><path d="M0-130 26-78H15L38-36H22L48 4H4Z" fill="#4f8d5c"/></g>
         </defs>
         <g filter="url(#fx)">
@@ -87,6 +94,7 @@
           <path d="m600 560 150 0-24 28H626Z" fill="#d9903f"/><path d="M600 560h150l-6 8H606Z" fill="#f3bd62"/>
           <path d="M0 640q160-60 330-10t360 10q170-40 310 0v60H0Z" fill="#275447"/>
           <use href="#pine" transform="translate(900 640) scale(1.9)"/><use href="#pine" transform="translate(60 660) scale(1.4)"/>
+          <g id="paper" style="display:none"><rect width="1000" height="700" fill="#0c1917"/><rect width="1000" height="700" fill="url(#halo)"/><svg x="390" y="240" width="220" height="220" aria-hidden="true" viewBox="0 0 256 256"><defs><linearGradient id="wall-b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256"><stop offset="0" stop-color="#0F5C52" stop-opacity="1"/><stop offset="0.55" stop-color="#062F2A" stop-opacity="1"/><stop offset="1" stop-color="#021412" stop-opacity="1"/></linearGradient><linearGradient id="wall-l" gradientUnits="userSpaceOnUse" x1="130" y1="44" x2="50" y2="212"><stop offset="0" stop-color="#B6FFF0" stop-opacity="1"/><stop offset="0.45" stop-color="#35D6BF" stop-opacity="1"/><stop offset="1" stop-color="#128778" stop-opacity="1"/></linearGradient><linearGradient id="wall-r" gradientUnits="userSpaceOnUse" x1="140" y1="60" x2="210" y2="212"><stop offset="0" stop-color="#2CCDB7" stop-opacity="1"/><stop offset="1" stop-color="#0C6A5F" stop-opacity="1"/></linearGradient><linearGradient id="wall-c" gradientUnits="userSpaceOnUse" x1="165" y1="14" x2="76" y2="242"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.25" stop-color="#E9FFFA" stop-opacity="1"/><stop offset="0.75" stop-color="#7DF5DF" stop-opacity="1"/><stop offset="1" stop-color="#7DF5DF" stop-opacity="0.2"/></linearGradient><linearGradient id="wall-g" gradientUnits="userSpaceOnUse" x1="163" y1="20" x2="78" y2="236"><stop offset="0" stop-color="#4FF0D8" stop-opacity="0"/><stop offset="0.3" stop-color="#4FF0D8" stop-opacity="1"/><stop offset="0.7" stop-color="#4FF0D8" stop-opacity="1"/><stop offset="1" stop-color="#4FF0D8" stop-opacity="0"/></linearGradient><clipPath id="wall-k"><rect width="256" height="256" rx="64"/></clipPath></defs><g clip-path="url(#wall-k)"><rect width="256" height="256" fill="url(#wall-b)"/><path d="M170 0H256V256H72Z" fill="#fff" opacity=".045"/><path d="M104 44H142L78 212H40ZM160 56 218 212H176L164 178H111L124 144H152L140 110Z" fill="#010B0A" opacity=".45" transform="translate(7 9)"/><path d="M104 44H142L78 212H40Z" fill="url(#wall-l)"/><path d="M160 56 218 212H176L164 178H111L124 144H152L140 110Z" fill="url(#wall-r)"/><path d="M160 56 218 212H198L150 83Z" fill="#8FF7E4" opacity=".35"/><path d="M111 178 124 144H152L157 158H126L118 178Z" fill="#8FF7E4" opacity=".3"/><path d="M163 20 78 236" stroke="url(#wall-g)" stroke-width="18" opacity="0.16"/><path d="M163 20 78 236" stroke="url(#wall-g)" stroke-width="13" opacity="0.2"/><path d="M163 20 78 236" stroke="url(#wall-g)" stroke-width="9" opacity="0.3"/><path d="M165 14 122.500 129 76 242 118.500 127Z" fill="url(#wall-c)"/></g><rect x="2" y="2" width="252" height="252" rx="62" fill="none" stroke="#5CE6D0" stroke-opacity=".35" stroke-width="4"/></svg></g>
         </g>
         <g id="aim" transform="translate(500 350)" fill="none"></g>
       </svg>
@@ -101,6 +109,7 @@
     <div><dt>Crosshair</dt><dd>A crosshair in the center of your main monitor. Pick its shape, color, size, thickness, gap, opacity and outline.</dd></div>
     <div><dt>Resolution</dt><dd>Resolution and refresh rate for each monitor separately. Without your confirmation, the old mode comes back after 15 seconds.</dd></div>
     <div><dt>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. One button resets everything.</dd></div>
+    <div><dt>Background</dt><dd>Puts the Artifact wallpaper on your Windows desktop. One button brings your own wallpaper back.</dd></div>
     <div><dt>Settings</dt><dd>Profiles remember your colors and crosshair. Artifact can start with Windows and keep running in the tray next to the clock.</dd></div>
   </dl>
 </section>
@@ -152,7 +161,7 @@ const presets = [
   {vib:70,con:15,bri:4,red:100,gre:100,blu:100},
   {vib:0,con:0,bri:-10,red:105,gre:95,blu:70},
 ];
-let s = {tab:'col', on:true, cross:true, shapes:0, inks:0, modes:0, rates:1, profiles:1, len:12, thi:3, gap:5, ...presets[1]};
+let s = {tab:'col', wall:false, on:true, cross:true, shapes:0, inks:0, modes:0, rates:1, profiles:1, len:12, thi:3, gap:5, ...presets[1]};
 
 for (const [box, rows] of Object.entries(sliders))
   $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
@@ -187,10 +196,12 @@ function draw() {
     $(id).value = s[id];
     $(id+'-out').textContent = s[id] + unit;
   }
+  $('paper').style.display = s.wall ? '' : 'none';
+  $('wall').setAttribute('aria-pressed', s.wall);
   $('on').checked = s.on;
   $('cross').checked = s.cross;
   for (const box in picks) [...$(box).children].forEach((b,i) => b.setAttribute('aria-pressed', i === s[box]));
-  for (const tab of ['cross','res','col','set']) {
+  for (const tab of ['cross','res','col','bg','set']) {
     const on = tab === s.tab;
     $('t-'+tab).setAttribute('aria-selected', on);
     $('t-'+tab).tabIndex = on ? 0 : -1;
@@ -211,6 +222,8 @@ for (const box in picks) $(box).addEventListener('click', e => {
   if (box === 'profiles') Object.assign(s, presets[s.profiles], {on:true});
   draw();
 });
+$('wall').addEventListener('click', () => { s.wall = true; draw(); });
+$('unwall').addEventListener('click', () => { s.wall = false; draw(); });
 const tabs = [...document.querySelectorAll('[role=tab]')];
 tabs.forEach((t,i) => {
   t.addEventListener('click', () => { s.tab = t.id.slice(2); draw(); });

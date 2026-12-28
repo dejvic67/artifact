@@ -1,12 +1,32 @@
 [
   {
+    "name": "Version 0.2.0",
+    "date": "2026-12-28",
+    "size": "81 MB",
+    "notes": [
+      "New menu with icons",
+      "Background: set the Artifact wallpaper and restore your own",
+      "The whole app is in English",
+      "Vibrance, Contrast and Brightness sliders line up at zero"
+    ]
+  },
+  {
     "name": "New name and look",
     "date": "2026-12-28",
-    "notes": ["The app is now called Artifact", "Dark turquoise theme with rounded corners", "New icon"]
+    "notes": [
+      "The app is now called Artifact",
+      "Dark turquoise theme with rounded corners",
+      "New icon"
+    ]
   },
   {
     "name": "First version",
     "date": "2026-12-28",
-    "notes": ["Colors for the whole screen", "Crosshair in the center of the main monitor", "Resolution and refresh rate", "Profiles and keyboard shortcuts"]
+    "notes": [
+      "Colors for the whole screen",
+      "Crosshair in the center of the main monitor",
+      "Resolution and refresh rate",
+      "Profiles and keyboard shortcuts"
+    ]
   }
 ]
