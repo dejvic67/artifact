@@ -1,4 +1,4 @@
-// Cloudflare Worker that stores vouches in the D1 database bound as DB.
+// Cloudflare Worker that stores vouches and account pictures in the D1 database bound as DB.
 // People log in with their Artifact account at Keygen; this service never sees a password, only a
 // token, and asks Keygen whose it is.
 const KEYGEN = 'https://api.keygen.sh/v1/accounts/44ac0de7-42af-4b14-9ce9-8bb62f657517';
@@ -8,9 +8,12 @@ const PAGE = 20;
 const NICKNAME = /^(?=.{3,20}@)([a-z0-9]+(?:[._-][a-z0-9]+)*)@artifact\.invalid$/;
 const LINK = /https?:|www\.|discord\.gg|\b[a-z0-9-]+\.(com|net|org|gg|io|me|ru|xyz|cz|shop|link)\b/i;
 
-const TABLE = `CREATE TABLE IF NOT EXISTS vouches (
+const TABLES = [`CREATE TABLE IF NOT EXISTS vouches (
   user_id TEXT NOT NULL, app TEXT NOT NULL, nickname TEXT NOT NULL, stars INTEGER NOT NULL,
-  text TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (user_id, app))`;
+  text TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (user_id, app))`,
+  // The picture's address uses its own random id, so nobody learns the account's id from it.
+  `CREATE TABLE IF NOT EXISTS pictures (user_id TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, jpeg BLOB NOT NULL)`];
+const PICTURE_BYTES = 60000;
 
 const reply = (status, body) => new Response(JSON.stringify(body), {status, headers: {
   'Content-Type': 'application/json',
@@ -36,20 +39,62 @@ async function whoIs(request) {
 async function handle(request, db) {
   const url = new URL(request.url), method = request.method;
   if (method === 'OPTIONS') return reply(200, {});
-  await db.prepare(TABLE).run();
+  await db.batch(TABLES.map(t => db.prepare(t)));
 
   if (url.pathname === '/vouches' && method === 'GET') {
     const page = Math.min(Math.max(parseInt(url.searchParams.get('page')) || 0, 0), 1000);
     const [list, sum] = await db.batch([
-      db.prepare('SELECT nickname, app, stars, text, created FROM vouches ORDER BY created DESC, user_id, app LIMIT ? OFFSET ?').bind(PAGE + 1, page * PAGE),
+      db.prepare('SELECT nickname, app, stars, text, created, pictures.id AS picture FROM vouches LEFT JOIN pictures USING (user_id) ORDER BY created DESC, user_id, app LIMIT ? OFFSET ?').bind(PAGE + 1, page * PAGE),
       db.prepare('SELECT COUNT(*) AS total, AVG(stars) AS average FROM vouches'),
     ]);
     return reply(200, {vouches: list.results.slice(0, PAGE), more: list.results.length > PAGE, ...sum.results[0]});
   }
 
-  if (url.pathname !== '/mine') return reply(404, {error: 'NOT_FOUND'});
+  const picture = /^\/pictures\/([0-9a-f-]{36})$/.exec(url.pathname)?.[1];
+  if (picture && method === 'GET') {
+    const found = await db.prepare('SELECT jpeg FROM pictures WHERE id = ?').bind(picture).first();
+    return found ? new Response(new Uint8Array(found.jpeg), {headers: {
+      'Content-Type': 'image/jpeg',
+      'Cache-Control': 'public, max-age=3600',
+      'Cross-Origin-Resource-Policy': 'cross-origin',
+      'X-Content-Type-Options': 'nosniff',
+    }}) : reply(404, {error: 'NOT_FOUND'});
+  }
+
+  if (!['/mine', '/me', '/me/picture'].includes(url.pathname)) return reply(404, {error: 'NOT_FOUND'});
   const person = await whoIs(request);
   if (!person) return reply(401, {error: 'LOGIN'});
+
+  if (url.pathname === '/me/picture') {
+    if (method === 'DELETE') {
+      await db.prepare('DELETE FROM pictures WHERE user_id = ?').bind(person.id).run();
+      return reply(200, {picture: null});
+    }
+    if (method !== 'PUT') return reply(405, {error: 'NOT_FOUND'});
+    if (+request.headers.get('Content-Length') > PICTURE_BYTES) return reply(400, {error: 'PICTURE'});
+    const jpeg = new Uint8Array(await request.arrayBuffer());
+    if (jpeg.length > PICTURE_BYTES || jpeg[0] !== 0xff || jpeg[1] !== 0xd8 || jpeg[2] !== 0xff) return reply(400, {error: 'PICTURE'});
+    const id = crypto.randomUUID();
+    await db.prepare('INSERT INTO pictures (user_id, id, jpeg) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET id = excluded.id, jpeg = excluded.jpeg')
+      .bind(person.id, id, jpeg.buffer).run();
+    return reply(200, {picture: id});
+  }
+
+  if (url.pathname === '/me') {
+    // Deletes everything this service keeps about the person.
+    if (method === 'DELETE') {
+      await db.batch(['vouches', 'pictures'].map(t => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(person.id)));
+      return reply(200, {});
+    }
+    // Called after a change of nickname too, so that older vouches show the new one.
+    if (method === 'PUT') {
+      await db.prepare('UPDATE vouches SET nickname = ? WHERE user_id = ?').bind(person.nickname, person.id).run();
+      return reply(200, {});
+    }
+    if (method !== 'GET') return reply(405, {error: 'NOT_FOUND'});
+    const own = await db.prepare('SELECT id FROM pictures WHERE user_id = ?').bind(person.id).first();
+    return reply(200, {nickname: person.nickname, picture: own?.id ?? null});
+  }
 
   if (method === 'GET') {
     const mine = await db.prepare('SELECT app, stars, text FROM vouches WHERE user_id = ?').bind(person.id).all();

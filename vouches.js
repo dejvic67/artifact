@@ -1,6 +1,4 @@
 {
-// Address of the service in service/vouches.js. While it is empty, the page only says that writing opens soon.
-const SERVICE = document.getElementById('list').dataset.service;
 const $ = id => document.getElementById(id);
 const apps = {'control-panel': 'Artifact Control Panel', tweaks: 'Artifact Tweaks'};
 const make = (tag, text = '', name = '') => Object.assign(document.createElement(tag), {textContent: text, className: name});
@@ -19,7 +17,7 @@ const problems = {
 let page = 0, mine = [];
 
 const ask = async (path, method = 'GET', body) => {
-  const answer = await fetch(SERVICE + path, {method, headers: {
+  const answer = await fetch(Account.SERVICE + path, {method, headers: {
     ...(path.startsWith('/mine') && {Authorization: 'Bearer ' + Account.now.token}),
     ...(body && {'Content-Type': 'application/json'}),
   }, body: body && JSON.stringify(body)});
@@ -37,8 +35,9 @@ async function load(next = 0) {
     if (!next) $('list').replaceChildren();
     $('sum').textContent = total ? `${average.toFixed(1)} of 5 stars from ${total} ${total === 1 ? 'vouch' : 'vouches'}` : 'No vouches yet. Write the first one.';
     $('list').append(...vouches.map(v => {
-      const item = make('article'), head = make('header');
-      head.append(make('b', v.nickname), starsOf(v.stars));
+      const item = make('article'), head = make('header'), who = make('b', v.nickname);
+      who.prepend(Account.face(v.picture, v.nickname));
+      head.append(who, starsOf(v.stars));
       const day = new Date(v.created).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
       item.append(head, make('p', v.text), make('small', `${apps[v.app] ?? v.app}, ${day}`));
       return item;
@@ -62,8 +61,7 @@ const count = () => { $('count').textContent = `${form.text.value.length} of 500
 const say = text => { $('said').textContent = text; };
 
 async function person() {
-  form.hidden = !SERVICE || !Account.now;
-  $('soon').hidden = !!SERVICE;
+  form.hidden = !Account.now;
   say('');
   mine = [];
   if (form.hidden) return;
@@ -103,6 +101,5 @@ form.text.oninput = count;
 Account.show($('account'));
 Account.watch(person);
 person();
-if (SERVICE) load();
-else $('sum').textContent = 'No vouches yet.';
+load();
 }

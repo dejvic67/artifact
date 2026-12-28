@@ -147,6 +147,23 @@ details p{padding-bottom:18px;color:var(--gray);max-width:65ch}
 .rate input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
 .rate label:has(:focus-visible){outline:3px solid #fff;border-radius:10px}
 .rate:not(:has(:checked)) span,.rate label:has(:checked)~label span{color:#ffffff40}
+.face{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--mint);color:var(--deep);font-weight:700}
+.card .face img,.face img{width:100%;height:100%;margin:0;object-fit:cover}
+#list header b{display:flex;align-items:center;gap:12px}
+#face .face{width:80px;height:80px;font-size:34px}
+#settings h2{font-size:18px;margin:32px 0 10px}
+#settings>h2:first-child{margin-top:0}
+#settings .small{margin:10px 0 0}
+#settings .wrong{margin:10px 0 0;color:var(--hover);font-weight:500}
+#settings h2 label{margin:0}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.set label{cursor:pointer}
+.set label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.form .set input{flex:1 1 200px;width:auto;margin:0}
+.last{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:28px;border-top:1px solid var(--edge)}
+.btn.danger{background:none;border:1px solid #ff6b63;color:#ff8a83}
+.btn.danger:hover{background:#ff6b6322}
+form#remove{margin-top:24px}
 .sum{font-size:18px;color:var(--soft);margin:14px 0 24px}
 #list article{padding:22px 24px;margin-bottom:14px;border:1px solid var(--edge);border-radius:22px;background:var(--card)}
 #list header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
@@ -250,10 +267,10 @@ body.home{--glow:calc(50% + min(25vw,340px)) 330px}
 .tw dd{margin:0;font-weight:500;text-align:right}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .cards.wide{grid-template-columns:minmax(0,7fr) minmax(0,4fr);margin-bottom:24px}
-.card{padding:18px;border:1px solid #ffffff1c;border-radius:18px;background:#15172a}
+.tw .card{padding:18px;border:1px solid #ffffff1c;border-radius:18px;background:#15172a}
 .cards h3{font-size:18px}
 .cards+h3{margin-bottom:12px}
-.card p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.tw .card p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .card .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-bottom:14px}
 .tw .card .acts button,.card .acts a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #3a4170;border-radius:12px;background:#232846;font-size:14px;color:var(--ink);text-decoration:none}
 .card .acts a:hover{background:#313861}

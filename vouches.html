@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/gold.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="page">
 <nav aria-label="Main">
@@ -21,12 +21,11 @@
   <section>
     <h1>Vouches</h1>
     <p id="sum" class="sum" aria-live="polite">Loading the vouches.</p>
-    <div id="list" data-service="https://artifact-vouches.artifact-apps.workers.dev"></div>
+    <div id="list"></div>
     <button type="button" class="btn ghost" id="more" hidden>Show more</button>
   </section>
   <section class="card">
     <div id="account"></div>
-    <p id="soon" hidden>Writing vouches opens soon. You can already create your account.</p>
     <form class="form" id="write" hidden>
       <h2>Write a vouch</h2>
       <label>App<select name="app"><option value="tweaks">Artifact Tweaks</option><option value="control-panel">Artifact Control Panel</option></select></label>
@@ -35,12 +34,12 @@
       <small id="count"></small>
       <p class="wrong" id="said" role="status"></p>
       <div class="go"><button class="btn" id="send">Send vouch</button><button type="button" class="btn ghost" id="remove" hidden>Delete</button></div>
-      <p class="small">Everyone can read your vouch and nickname.</p>
+      <p class="small">Everyone can read your vouch and see your nickname and picture.</p>
     </form>
   </section>
 </main>
 <footer><span>Artifact, apps for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="./">Home</a></footer>
-<script src="account.js?v=1"></script>
-<script src="vouches.js?v=1"></script>
+<script src="account.js?v=2"></script>
+<script src="vouches.js?v=2"></script>
 </body>
 </html>

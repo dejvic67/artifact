@@ -4,6 +4,7 @@ const Account = (() => {
   const API = 'https://api.keygen.sh/v1/accounts/44ac0de7-42af-4b14-9ce9-8bb62f657517/';
   const TYPE = 'application/vnd.api+json', KEY = 'artifact-account', DAY = 864e5;
   const NICKNAME = /^(?=.{3,20}$)[a-z0-9]+([._-][a-z0-9]+)*$/;
+  const SERVICE = 'https://artifact-vouches.artifact-apps.workers.dev';
   const watchers = [];
 
   const load = () => {
@@ -24,32 +25,45 @@ const Account = (() => {
     watchers.forEach(f => f());
   };
 
-  const send = async (path, authorization, attributes) => {
+  const send = async (path, authorization, body, method = 'POST') => {
     const answer = await fetch(API + path, {
-      method: 'POST',
+      method,
       headers: {Accept: TYPE, 'Content-Type': TYPE, ...(authorization && {Authorization: authorization})},
-      body: JSON.stringify({data: {type: path, attributes}}),
+      body: body && JSON.stringify(body),
     });
     return [answer.status, await answer.json().catch(() => ({}))];
   };
+  const basic = (nickname, password) =>
+    'Basic ' + btoa(String.fromCharCode(...new TextEncoder().encode(`${nickname}@artifact.invalid:${password}`)));
+  const token = expiry => ({data: {type: 'tokens', attributes: {expiry: new Date(expiry).toISOString()}}});
+  const BUSY = 'Too many tries. Wait a minute and try again.', ENDED = 'Your login has ended. Log in again.';
+
+  const nicknameProblem = nickname => NICKNAME.test(nickname) ? '' : 'A nickname has 3 to 20 letters or numbers, with . _ or - only between them.';
+  const passwordProblem = password => password.length < 8 ? 'The password needs at least 8 characters.'
+    : new TextEncoder().encode(password).length > 72 ? 'This password is too long.' : '';
 
   /** Returns what went wrong, or nothing. */
   const logIn = async (nickname, password, keep) => {
-    const bytes = new TextEncoder().encode(`${nickname}@artifact.invalid:${password}`);
     const expiry = Date.now() + (keep ? 30 : 1) * DAY;
-    const [status, answer] = await send('tokens', 'Basic ' + btoa(String.fromCharCode(...bytes)), {expiry: new Date(expiry).toISOString()});
+    const [status, answer] = await send('tokens', basic(nickname, password), token(expiry));
     if (status === 401) return 'Wrong nickname or password.';
-    if (status === 429) return 'Too many tries. Wait a minute and try again.';
+    if (status === 429) return BUSY;
     if (status !== 201) return 'The login didn’t work. Try again later.';
-    now = {nickname, token: answer.data.attributes.token, id: answer.data.id, expiry};
+    now = {nickname, token: answer.data.attributes.token, id: answer.data.id, user: answer.data.relationships.bearer.data.id, expiry};
     (keep ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(now));
     watchers.forEach(f => f());
   };
 
+  const setName = nickname => {
+    now = {...now, nickname};
+    (localStorage.getItem(KEY) ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(now));
+    watchers.forEach(f => f());
+  };
+
   const register = async (nickname, password, keep) => {
-    const [status, answer] = await send('users', null, {email: nickname + '@artifact.invalid', password});
+    const [status, answer] = await send('users', null, {data: {type: 'users', attributes: {email: nickname + '@artifact.invalid', password}}});
     if (status === 201) return logIn(nickname, password, keep);
-    if (status === 429) return 'Too many tries. Wait a minute and try again.';
+    if (status === 429) return BUSY;
     if (answer.errors?.some(e => e.code === 'EMAIL_TAKEN')) return 'This nickname is taken. Pick another one.';
     return 'The account wasn’t created. Try again later.';
   };
@@ -60,13 +74,67 @@ const Account = (() => {
     fetch(API + 'tokens/' + id, {method: 'DELETE', headers: {Accept: TYPE, Authorization: 'Bearer ' + token}}).catch(() => {});
   };
 
+  const own = () => 'users/' + (now.user ?? now.nickname + '@artifact.invalid');
+
+  // The next three return what went wrong, or nothing. The same account opens the apps.
+  const rename = async nickname => {
+    const [status, answer] = await send(own(), 'Bearer ' + now.token,
+      {data: {type: 'users', attributes: {email: nickname + '@artifact.invalid'}}}, 'PATCH');
+    if (status === 401) return forget(), ENDED;
+    if (status === 429) return BUSY;
+    if (answer.errors?.some(e => e.code === 'EMAIL_TAKEN')) return 'This nickname is taken. Pick another one.';
+    if (status !== 200) return 'The nickname wasn’t changed. Try again later.';
+    setName(nickname);
+  };
+
+  /** Keeps this login; Keygen ends all others. */
+  const changePassword = async (old, password) => {
+    const [status, answer] = await send(own() + '/actions/update-password', 'Bearer ' + now.token,
+      {meta: {oldPassword: old, newPassword: password}});
+    if (status === 401 && answer.errors?.[0]?.source?.pointer === '/meta/oldPassword') return 'The current password is wrong.';
+    if (status === 401) return forget(), ENDED;
+    if (status === 429) return BUSY;
+    if (status !== 200) return 'The password wasn’t changed. Try again later.';
+  };
+
+  /**
+   * People can't delete themselves at Keygen, only we can. So this deletes the vouches and the picture and
+   * leaves an account with a random nickname and a random password, which nobody can open.
+   */
+  const remove = async password => {
+    const [status, answer] = await send('tokens', basic(now.nickname, password), token(Date.now() + 6e5));
+    if (status === 401) return 'The password is wrong.';
+    if (status === 429) return BUSY;
+    const FAILED = 'The account wasn’t deleted. Try again later.';
+    if (status !== 201) return FAILED;
+    const fresh = 'Bearer ' + answer.data.attributes.token, person = 'users/' + answer.data.relationships.bearer.data.id;
+    if (!(await fetch(SERVICE + '/me', {method: 'DELETE', headers: {Authorization: fresh}})).ok) return FAILED;
+    const random = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
+    const nickname = 'deleted-' + random(6);
+    const [renamed] = await send(person, fresh, {data: {type: 'users', attributes: {email: nickname + '@artifact.invalid'}}}, 'PATCH');
+    if (renamed !== 200) return 'Your vouches and picture are deleted, but the account isn’t yet. Try again later.';
+    setName(nickname);
+    const [locked] = await send(person + '/actions/update-password', fresh, {meta: {oldPassword: password, newPassword: random(32)}});
+    if (locked !== 200) return 'Your data is deleted, but the account can still be opened. Try again in a minute.';
+    await send('tokens/' + answer.data.id, fresh, null, 'DELETE').catch(() => {});
+    forget();
+  };
+
+  /** A round picture, or the first letter while there is none. */
+  const face = (picture, nickname) => {
+    const round = Object.assign(document.createElement('span'), {className: 'face', textContent: picture ? '' : nickname[0].toUpperCase()});
+    if (picture) round.append(Object.assign(document.createElement('img'), {src: `${SERVICE}/pictures/${picture}`, alt: ''}));
+    else round.setAttribute('aria-hidden', 'true');
+    return round;
+  };
+
   /** Fills an element with the login form, or with who is logged in. */
   const show = place => {
     let creating = false;
     const draw = () => {
       if (now) {
-        place.innerHTML = '<div class="who"><p>Logged in as <b></b></p><button type="button" class="btn ghost">Log out</button></div>';
-        place.querySelector('b').textContent = now.nickname;
+        place.innerHTML = '<div class="who"><p>Logged in as <a href="account.html"></a></p><button type="button" class="btn ghost">Log out</button></div>';
+        place.querySelector('a').textContent = now.nickname;
         place.querySelector('button').onclick = logOut;
         return;
       }
@@ -85,8 +153,7 @@ const Account = (() => {
       form.onsubmit = async e => {
         e.preventDefault();
         const nickname = form.nickname.value.trim().toLowerCase(), password = form.password.value;
-        wrong.textContent = !NICKNAME.test(nickname) ? 'A nickname has 3 to 20 letters or numbers, with . _ or - only between them.'
-          : creating && password.length < 8 ? 'The password needs at least 8 characters.' : '';
+        wrong.textContent = nicknameProblem(nickname) || (creating ? passwordProblem(password) : '');
         if (wrong.textContent) return;
         const button = form.querySelector('.btn');
         button.disabled = true;
@@ -107,5 +174,5 @@ const Account = (() => {
   watchers.push(name);
   name();
 
-  return {show, forget, get now() { return now; }, watch: f => watchers.push(f)};
+  return {SERVICE, face, show, forget, logOut, rename, changePassword, remove, nicknameProblem, passwordProblem, get now() { return now; }, watch: f => watchers.push(f)};
 })();

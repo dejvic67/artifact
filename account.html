@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/gold.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="page">
 <nav aria-label="Main">
@@ -21,12 +21,46 @@
   <section class="card login">
     <h1>Your account</h1>
     <div id="account"></div>
+    <div id="settings" hidden>
+      <h2>Picture</h2>
+      <div class="set"><span id="face"></span><label class="btn ghost" tabindex="-1">Change<input type="file" id="file" accept="image/*" class="sr"></label><button type="button" class="btn ghost" id="noPicture" hidden>Remove</button></div>
+      <p class="small">Everyone can see it next to your vouches.</p>
+      <p class="wrong" id="pictureSaid" role="status"></p>
+
+      <form class="form" id="rename">
+        <h2><label for="nickname">Nickname</label></h2>
+        <div class="set"><input id="nickname" name="nickname" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required><button class="btn">Save</button></div>
+        <p class="small">You log in with it here and in the apps, and your vouches show it.</p>
+        <p class="wrong" role="status"></p>
+      </form>
+
+      <h2>Password</h2>
+      <button type="button" class="btn ghost" id="openPassword" aria-expanded="false" aria-controls="password">Change password</button>
+      <form class="form" id="password" hidden>
+        <input type="text" name="username" autocomplete="username" class="sr" tabindex="-1" aria-hidden="true">
+        <label>Current password<input name="old" type="password" autocomplete="current-password" required></label>
+        <label>New password<input name="fresh" type="password" autocomplete="new-password" required></label>
+        <p class="small">The apps and your other browsers will ask you to log in with the new password.</p>
+        <div class="go"><button class="btn">Save password</button><button type="button" class="btn ghost" data-close>Cancel</button></div>
+      </form>
+      <p class="wrong" id="passwordSaid" role="status"></p>
+
+      <div class="last"><button type="button" class="btn" id="logOut">Log out</button><button type="button" class="btn danger" id="openRemove" aria-expanded="false" aria-controls="remove">Delete account</button></div>
+      <form class="form" id="remove" hidden>
+        <h2>Delete your account?</h2>
+        <p>Your nickname, picture and vouches will be deleted, and this account won’t open the Artifact apps any more. It can’t be undone.</p>
+        <label>Your password<input name="old" type="password" autocomplete="current-password" required></label>
+        <p class="wrong" role="alert"></p>
+        <div class="go"><button class="btn danger">Delete for good</button><button type="button" class="btn ghost" data-close>Keep it</button></div>
+      </form>
+    </div>
+    <p id="gone" role="status" hidden>Your account is deleted.</p>
     <p class="small">Forgot your password? Write to <a href="mailto:artifactsupport@proton.me">artifactsupport@proton.me</a>.</p>
     <p class="small">With an account you can <a href="vouches.html">write a vouch</a> for our apps.</p>
   </section>
 </main>
 <footer><span>Artifact, apps for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="./">Home</a></footer>
-<script src="account.js?v=1"></script>
-<script>Account.show(document.getElementById('account'));</script>
+<script src="account.js?v=2"></script>
+<script src="settings.js?v=1"></script>
 </body>
 </html>
