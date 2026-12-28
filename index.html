@@ -161,7 +161,7 @@ const presets = [
   {vib:70,con:15,bri:4,red:100,gre:100,blu:100},
   {vib:0,con:0,bri:-10,red:105,gre:95,blu:70},
 ];
-let s = {tab:'col', wall:false, on:true, cross:true, shapes:0, inks:0, modes:0, rates:1, profiles:1, len:12, thi:3, gap:5, ...presets[1]};
+let s = {tab:'col', wall:false, on:true, cross:true, shapes:0, inks:0, modes:0, rates:0, profiles:0, len:10, thi:2, gap:4, ...presets[0]};
 
 for (const [box, rows] of Object.entries(sliders))
   $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
