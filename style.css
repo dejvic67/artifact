@@ -22,6 +22,7 @@ nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;
 nav a:hover{color:var(--mint)}
 nav [aria-current]{color:var(--mint)}
 nav .logo{font-weight:700;font-size:20px;margin-right:auto}
+nav .home-link{margin-right:auto}
 .hero{padding-top:24px}
 .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:32px}
 .lead p{color:var(--soft);margin-bottom:18px}
