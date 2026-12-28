@@ -1,5 +1,15 @@
 [
   {
+    "name": "Version 0.0.12",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "New look: black background with a blue glow",
+      "New cards at the top of Home",
+      "If a new version doesn't start, the app tries longer to bring the old one back"
+    ]
+  },
+  {
     "name": "Version 0.0.11",
     "date": "2026-12-28",
     "size": "70 MB",
