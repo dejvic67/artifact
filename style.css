@@ -85,7 +85,9 @@ nav .logo{font-weight:700;font-size:20px;margin-right:auto}
 .now h3{text-align:left}
 .now svg{width:130px;height:130px;stroke-width:.5;color:var(--mint)}
 .now strong{display:block;margin:6px 0 14px;font-weight:500;font-size:18px}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
+.more{margin-top:20px;font-size:18px}
+.more b{font-weight:500}
+.note{font-size:14px;color:var(--soft);margin-top:6px}
 
 .feat{background:linear-gradient(160deg,#10463e,#0b2d2c)}
 .feat dl{margin:32px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
