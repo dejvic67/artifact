@@ -203,7 +203,7 @@ const pages = {
         <svg class="chart" viewBox="0 0 410 192" role="img" aria-label="${name}, the last 60 seconds">${[0,25,50,75,100].map(v => `<path class="grid" d="M40,${170-v*1.6}H400"/><text x="34" y="${174-v*1.6}" text-anchor="end">${v}%</text>`).join('')}${['60 s','45 s','30 s','15 s','now'].map((x,i) => `<text x="${40+i*90}" y="188" text-anchor="${i === 4 ? 'end' : 'middle'}">${x}</text>`).join('')}<polyline points="${values.map(at).join(' ')}"/><circle cx="400" cy="${170 - values[30]*1.6}" r="4"/></svg></div>
       <div class="card"><h3>First steps: ${steps.filter(x => x[3]).length} of 5</h3>${steps.map(([to,title,hint,done]) => `<button class="step" data-to="${to}"><i${done ? ' class="on"' : ''}>${done ? '<span class="sr">Done: </span>' : ''}</i><span>${title}<small>${hint}</small></span></button>`).join('')}</div></div>
       <h3>Updates</h3>
-      <div class="cards">${card('Newest version','New versions are offered here by themselves.',link('tweaks-download.html','Download'))}
+      <div class="cards">${card('Newest version','New versions install by themselves when the app starts.',link('tweaks-download.html','Download'))}
       ${card('Patch Notes','All versions and what changed in them.',link('tweaks-download.html','Read'))}
       ${card('Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div>`;
   },

@@ -1,5 +1,13 @@
 [
   {
+    "name": "Version 0.0.10",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "New versions now install by themselves when the app starts"
+    ]
+  },
+  {
     "name": "Version 0.0.9",
     "date": "2026-12-28",
     "size": "70 MB",
