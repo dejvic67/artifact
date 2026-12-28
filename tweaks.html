@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/tweaks.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <nav aria-label="Main">
@@ -51,6 +51,7 @@
 </section>
 </main>
 <footer><span>Artifact Tweaks for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
+<script src="demo-account.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -61,6 +62,7 @@ const tabs = [
   ['startup','Startup','M10,2V9M5.5,5A7,7 0 1 0 14.5,5','Lists the programs that start with Windows. Turn off what you don’t need. The programs stay installed.'],
   ['games','Games','M6,5.5H14C17.5,5.5 18.5,14.5 16.5,15.5C14.8,16.3 13.6,12.8 12.5,12.8H7.5C6.4,12.8 5.2,16.3 3.5,15.5C1.5,14.5 2.5,5.5 6,5.5ZM6.8,7.7V10.7M5.3,9.2H8.3M13,8.2V8.3M14.6,10V10.1','Pick a game and press Optimize. Windows gets ready for it, and next to it you see what to set in the game. Undo puts it back.'],
   ['tweaks','Tweaks','M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5','About 150 switches in eight categories, from performance to privacy. Search finds any of them, and every switch works both ways.'],
+  ['account','Account','M10,3A3.6,3.6 0 1 0 10.01,3M3,18C3,9.5 17,9.5 17,18','One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.'],
 ];
 // Made-up sizes in MB for the demo.
 const junk = [
@@ -182,6 +184,7 @@ const card = (title, text, buttons) => `<div class="card"><div class="acts">${bu
 const link = (href, name) => `<a href="${href}">${name}</a>`;
 
 const pages = {
+  account: () => '<div class="banner"><h2>Account</h2><p>One account for all Artifact apps and the website.</p></div><div id="acct"></div>',
   home() {
     const [name, values, text] = usage[s.usage];
     const steps = [
@@ -250,6 +253,7 @@ function draw() {
     $('t-'+id).setAttribute('aria-selected', id === s.tab);
     $('t-'+id).tabIndex = id === s.tab ? 0 : -1;
   }
+  if ($('acct')) accountDemo($('acct'));
   if ($('find')) $('find').value = s.find;
   if (focus) $(focus)?.focus({preventScroll:true});
 }
@@ -277,7 +281,7 @@ $('panel').addEventListener('input', e => {
 });
 $('panel').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || s.tab === 'account') return;
   if (b.dataset.game) s.game = +b.dataset.game;
   if (b.dataset.category) { s.category = b.dataset.category; s.find = ''; }
   if (b.dataset.usage) s.usage = b.dataset.usage;

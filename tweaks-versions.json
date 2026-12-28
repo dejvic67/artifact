@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.0.9",
+    "date": "2026-12-28",
+    "size": "70 MB",
+    "notes": [
+      "New Account page: change your nickname, sign out or leave a vouch",
+      "Games asks you to close a running game before Optimize"
+    ]
+  },
+  {
     "name": "Version 0.0.8",
     "date": "2026-12-28",
     "size": "70 MB",

@@ -100,7 +100,6 @@ nav .home-link{margin-right:auto}
 .feat{background:linear-gradient(160deg,#2c1f07,#1a1204)}
 .feat dl{margin:32px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .feat dl div{grid-column:span 2;padding:24px;border:1px solid var(--edge);border-radius:22px;background:var(--card)}
-.feat dl div:nth-child(n+4){grid-column:span 3}
 .feat dt{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:500;margin-bottom:12px}
 .feat dt svg{flex:none;width:48px;height:48px;padding:12px;border-radius:16px;background:var(--mint);fill:none;stroke:var(--deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .feat dd{margin:0;max-width:56ch;color:var(--gray)}
@@ -286,6 +285,26 @@ body.home{--glow:calc(50% + min(25vw,340px)) 330px}
 .step i{position:relative;flex:none;width:22px;height:22px;border:2px solid #4a528a;border-radius:50%}
 .step .on{background:var(--mint);border-color:var(--mint)}
 .step .on::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:9px;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.app{--sky:#0a2a2c,#1f9c89;--moon:#d9fff5;--far:#1c7068;--mid:#0f4a49;--near:#0b2c2f;--line:#2b5a51;--field:#17332e;--box:#ffffff0d}
+.tw{--sky:#1f2158,#7a5cd6;--moon:#f1e8ff;--far:#50479e;--mid:#2c3076;--near:#181b43;--line:#3a4170;--field:#232846;--box:#15172a}
+.tw[data-tab=account]{--spot:#a25ac8}
+.hero-card{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;min-height:220px;padding:28px;border:1px solid #ffffff1c;border-radius:18px;overflow:hidden;background:linear-gradient(100deg,var(--sky))}
+.hero-card>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-card>:not(svg){position:relative}
+.initial{display:grid;place-items:center;width:96px;height:96px;border:3px solid #ffffffe6;border-radius:50%;background:linear-gradient(135deg,var(--hover),var(--mid));font-size:42px;font-weight:700}
+.hero-card strong{display:block;font-size:28px;font-weight:700;overflow-wrap:anywhere}
+.hero-card small{font-size:14px}
+.hero-card>div{flex:1 1 150px}
+#acct button,.acct a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:14px;color:var(--ink);text-decoration:none}
+#acct .hero-card button{align-self:flex-start}
+#acct .main{background:var(--mint);border-color:var(--mint);color:var(--deep);font-weight:700}
+#acct .main:disabled{opacity:.5}
+.acct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.acct>*{padding:18px;border:1px solid #ffffff1c;border-radius:18px;background:var(--box)}
+.acct h3{font-size:18px}
+.acct p{margin:4px 0 14px;font-size:14px;color:var(--soft)}
+.acct input{display:block;width:100%;height:44px;margin-bottom:14px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);font:inherit;font-size:16px;color:var(--ink)}
+.gold{display:block;margin-bottom:12px;font-size:32px;line-height:1.2;letter-spacing:4px;color:#ffc84a}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .feat .four div,.feat .four div:nth-child(n+4){grid-column:span 3}
 .feat .four div:last-child:nth-child(odd){grid-column:1/-1}
@@ -293,11 +312,11 @@ body.home{--glow:calc(50% + min(25vw,340px)) 330px}
 @media(max-width:900px){
 .products article{grid-template-columns:minmax(0,1fr);padding:36px 0 0 36px}
 .products article>div{padding:0 36px 0 0}
-.shot{height:auto}.feat dl div,.feat dl div:nth-child(n+4){grid-column:span 3}.feat dl div:last-child{grid-column:1/-1}.keys li{padding:16px}.keys kbd{font-size:16px;padding:8px 10px}.tiles{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.save{flex-wrap:wrap}.save input{flex:1 1 150px}}
+.shot{height:auto}.feat dl div{grid-column:span 3}.keys li{padding:16px}.keys kbd{font-size:16px;padding:8px 10px}.tiles{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.save{flex-wrap:wrap}.save input{flex:1 1 150px}}
 @media(max-width:620px){
 .feat dl div,.feat dl div:nth-child(n+4){grid-column:1/-1}
 .feat .four div,.feat .four div:nth-child(n+4){grid-column:1/-1}
-.brand,.products article,.halves,.list,.cards,.cards.wide{grid-template-columns:minmax(0,1fr)}
+.brand,.products article,.halves,.list,.cards,.cards.wide,.acct{grid-template-columns:minmax(0,1fr)}
 .mark{order:-1}
 .mark img{width:250px}
 .products article{padding:28px 0 0 24px}
