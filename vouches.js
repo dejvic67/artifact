@@ -12,21 +12,44 @@ const starsOf = n => {
 const problems = {
   LENGTH: 'Write 10 to 500 characters.',
   LINK: 'Links aren’t allowed in a vouch.',
+  HATE: 'Slurs and hate aren’t allowed here.',
+  NICKNAME: 'Your nickname isn’t allowed here. Change it on the Account page first.',
+  ADMIN: 'This link was already used, or your account can’t do this.',
   LOGIN: 'Your login has ended. Log in again.',
 };
-let page = 0, mine = [];
+let page = 0, mine = [], admin = false;
 
 const ask = async (path, method = 'GET', body) => {
+  if (method !== 'GET' && !Account.now) throw new Error(problems.LOGIN);
   const answer = await fetch(Account.SERVICE + path, {method, headers: {
-    ...(path.startsWith('/mine') && {Authorization: 'Bearer ' + Account.now.token}),
-    ...(body && {'Content-Type': 'application/json'}),
-  }, body: body && JSON.stringify(body)});
+    ...((method !== 'GET' || path[1] === 'm') && {Authorization: 'Bearer ' + Account.now.token}),
+    ...(typeof body === 'object' && {'Content-Type': 'application/json'}),
+  }, body: typeof body === 'string' ? body : body && JSON.stringify(body)});
   const data = await answer.json();
   if (answer.ok) return data;
   if (answer.status === 401) Account.forget();
   throw new Error(problems[data.error] ?? 'It didn’t work. Try again later.');
 };
 const wordsOf = e => e instanceof TypeError || e instanceof SyntaxError ? 'No answer from the server. Try again later.' : e.message;
+
+/** Deletes someone's vouch on the second click. Only for us; the service checks it. */
+const eraser = ({app, nickname, created}, item) => {
+  const button = Object.assign(make('button', 'Delete', 'btn danger small-btn'), {type: 'button'});
+  let sure = false;
+  button.onblur = () => { sure = false; button.textContent = 'Delete'; };
+  button.onclick = async () => {
+    if (!sure) { sure = true; button.textContent = 'Really delete?'; return; }
+    button.disabled = true;
+    try {
+      await ask('/vouches?' + new URLSearchParams({app, nickname, created}), 'DELETE');
+      await load();
+    } catch (e) {
+      item.append(make('p', wordsOf(e), 'wrong'));
+      button.disabled = false;
+    }
+  };
+  return button;
+};
 
 async function load(next = 0) {
   try {
@@ -39,6 +62,7 @@ async function load(next = 0) {
       who.prepend(Account.face(v.picture, v.nickname));
       head.append(who, starsOf(v.stars));
       const day = new Date(v.created).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+      if (admin) head.append(eraser(v, item));
       item.append(head, make('p', v.text), make('small', `${apps[v.app] ?? v.app}, ${day}`));
       return item;
     }));
@@ -64,7 +88,26 @@ async function person() {
   form.hidden = !Account.now;
   say('');
   mine = [];
-  if (form.hidden) return;
+  const was = admin;
+  admin = false;
+  if (form.hidden) return was && load();
+  try {
+    const code = /^#claim=([0-9a-f]{32,})$/.exec(location.hash)?.[1];
+    if (code) {
+      history.replaceState(null, '', location.pathname);
+      await ask('/admin', 'PUT', code);
+      $('admin').textContent = 'You can now delete any vouch with the button next to it.';
+      $('admin').hidden = false;
+    }
+  } catch (e) {
+    $('admin').textContent = wordsOf(e);
+    $('admin').hidden = false;
+  }
+  try {
+    admin = Account.now ? (await ask('/me')).admin : false;
+    if (admin !== was) await load();
+  } catch { /* only the buttons are missing */ }
+  if (!Account.now) return;
   try {
     mine = (await ask('/mine')).vouches;
   } catch (e) {
@@ -100,6 +143,7 @@ form.text.oninput = count;
 
 Account.show($('account'));
 Account.watch(person);
+addEventListener('hashchange', person);
 person();
 load();
 }

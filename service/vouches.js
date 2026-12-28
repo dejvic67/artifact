@@ -12,8 +12,21 @@ const TABLES = [`CREATE TABLE IF NOT EXISTS vouches (
   user_id TEXT NOT NULL, app TEXT NOT NULL, nickname TEXT NOT NULL, stars INTEGER NOT NULL,
   text TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (user_id, app))`,
   // The picture's address uses its own random id, so nobody learns the account's id from it.
-  `CREATE TABLE IF NOT EXISTS pictures (user_id TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, jpeg BLOB NOT NULL)`];
+  `CREATE TABLE IF NOT EXISTS pictures (user_id TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, jpeg BLOB NOT NULL)`,
+  // Who may delete any vouch, by account id. A claim is the SHA-256 of a one-time code we give that person.
+  `CREATE TABLE IF NOT EXISTS admins (user_id TEXT PRIMARY KEY)`,
+  `CREATE TABLE IF NOT EXISTS claims (hash TEXT PRIMARY KEY)`];
 const PICTURE_BYTES = 60000;
+
+// Slurs that no word contains by accident are found even when split or written with digits, others only as whole words.
+const HATE = /nigg(er|a|uh|r)|faggot|hitler|whitepower|buzerant/;
+const HATE_WORD = /^(nigers|kikes?|gooks?|spics?|fags?|coons?|wetbacks?|trann(y|ies)|negr(a|u|i|y|um|ech|ove|ovi|em|ak|aci)?|cmoud(a|i|y|u|um|ove)?|buzn(a|y|e|u|o|ou))$/;
+const DIGITS = {0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i'};
+const hateful = text => {
+  const plain = text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[013457@$!]/g, c => DIGITS[c]).replace(/([a-z])\1{2,}/g, '$1$1');
+  return HATE.test(plain.replace(/[^a-z]/g, '').replace(/([a-z])\1{2,}/g, '$1$1')) || plain.split(/[^a-z]+/).some(w => HATE_WORD.test(w));
+};
 
 const reply = (status, body) => new Response(JSON.stringify(body), {status, headers: {
   'Content-Type': 'application/json',
@@ -50,6 +63,10 @@ async function handle(request, db) {
     return reply(200, {vouches: list.results.slice(0, PAGE), more: list.results.length > PAGE, ...sum.results[0]});
   }
 
+  // The website and the apps ask before they create or rename an account.
+  if (url.pathname === '/nickname' && method === 'GET')
+    return reply(200, {allowed: !hateful(url.searchParams.get('name') ?? '')});
+
   const picture = /^\/pictures\/([0-9a-f-]{36})$/.exec(url.pathname)?.[1];
   if (picture && method === 'GET') {
     const found = await db.prepare('SELECT jpeg FROM pictures WHERE id = ?').bind(picture).first();
@@ -61,9 +78,28 @@ async function handle(request, db) {
     }}) : reply(404, {error: 'NOT_FOUND'});
   }
 
-  if (!['/mine', '/me', '/me/picture'].includes(url.pathname)) return reply(404, {error: 'NOT_FOUND'});
+  if (!['/vouches', '/admin', '/mine', '/me', '/me/picture'].includes(url.pathname)) return reply(404, {error: 'NOT_FOUND'});
   const person = await whoIs(request);
   if (!person) return reply(401, {error: 'LOGIN'});
+
+  const isAdmin = async () => !!await db.prepare('SELECT 1 FROM admins WHERE user_id = ?').bind(person.id).first();
+  if (url.pathname === '/vouches') {
+    if (method !== 'DELETE') return reply(405, {error: 'NOT_FOUND'});
+    if (!await isAdmin()) return reply(403, {error: 'ADMIN'});
+    const [app, nickname, created] = ['app', 'nickname', 'created'].map(k => url.searchParams.get(k) ?? '');
+    const done = await db.prepare('DELETE FROM vouches WHERE app = ? AND nickname = ? AND created = ?').bind(app, nickname, created).run();
+    return reply(200, {deleted: done.meta.changes});
+  }
+
+  if (url.pathname === '/admin') {
+    if (method !== 'PUT') return reply(405, {error: 'NOT_FOUND'});
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((await request.text()).slice(0, 200)));
+    const hash = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const used = await db.prepare('DELETE FROM claims WHERE hash = ?').bind(hash).run();
+    if (!used.meta.changes) return reply(403, {error: 'ADMIN'});
+    await db.prepare('INSERT OR IGNORE INTO admins (user_id) VALUES (?)').bind(person.id).run();
+    return reply(200, {admin: true});
+  }
 
   if (url.pathname === '/me/picture') {
     if (method === 'DELETE') {
@@ -83,7 +119,7 @@ async function handle(request, db) {
   if (url.pathname === '/me') {
     // Deletes everything this service keeps about the person.
     if (method === 'DELETE') {
-      await db.batch(['vouches', 'pictures'].map(t => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(person.id)));
+      await db.batch(['vouches', 'pictures', 'admins'].map(t => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(person.id)));
       return reply(200, {});
     }
     // Called after a change of nickname too, so that older vouches show the new one.
@@ -93,7 +129,7 @@ async function handle(request, db) {
     }
     if (method !== 'GET') return reply(405, {error: 'NOT_FOUND'});
     const own = await db.prepare('SELECT id FROM pictures WHERE user_id = ?').bind(person.id).first();
-    return reply(200, {nickname: person.nickname, picture: own?.id ?? null});
+    return reply(200, {nickname: person.nickname, picture: own?.id ?? null, admin: await isAdmin()});
   }
 
   if (method === 'GET') {
@@ -115,6 +151,8 @@ async function handle(request, db) {
     const text = vouch.text.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim();
     if (text.length < 10 || text.length > 500) return reply(400, {error: 'LENGTH'});
     if (LINK.test(text)) return reply(400, {error: 'LINK'});
+    if (hateful(text)) return reply(400, {error: 'HATE'});
+    if (hateful(person.nickname)) return reply(400, {error: 'NICKNAME'});
     const now = new Date().toISOString();
     // One vouch per person and app; writing again changes it.
     await db.prepare(`INSERT INTO vouches (user_id, app, nickname, stars, text, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)

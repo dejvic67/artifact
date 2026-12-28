@@ -54,6 +54,16 @@ const Account = (() => {
     watchers.forEach(f => f());
   };
 
+  // Slurs are listed only in the service. When it doesn't answer, it still refuses vouches under such a name.
+  const refused = async nickname => {
+    try {
+      const answer = await fetch(`${SERVICE}/nickname?name=${encodeURIComponent(nickname)}`);
+      return answer.ok && !(await answer.json()).allowed;
+    } catch {
+      return false;
+    }
+  };
+
   const setName = nickname => {
     now = {...now, nickname};
     (localStorage.getItem(KEY) ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(now));
@@ -61,6 +71,7 @@ const Account = (() => {
   };
 
   const register = async (nickname, password, keep) => {
+    if (await refused(nickname)) return 'This nickname isn’t allowed. Pick another one.';
     const [status, answer] = await send('users', null, {data: {type: 'users', attributes: {email: nickname + '@artifact.invalid', password}}});
     if (status === 201) return logIn(nickname, password, keep);
     if (status === 429) return BUSY;
@@ -78,6 +89,7 @@ const Account = (() => {
 
   // The next three return what went wrong, or nothing. The same account opens the apps.
   const rename = async nickname => {
+    if (await refused(nickname)) return 'This nickname isn’t allowed. Pick another one.';
     const [status, answer] = await send(own(), 'Bearer ' + now.token,
       {data: {type: 'users', attributes: {email: nickname + '@artifact.invalid'}}}, 'PATCH');
     if (status === 401) return forget(), ENDED;
