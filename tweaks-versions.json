@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "name": "Version 0.0.1",
+    "date": "2026-12-28",
+    "size": "67 MB",
+    "notes": [
+      "Clean: finds junk files and your biggest files, and deletes nothing until you confirm",
+      "Startup: turn off programs that start with Windows",
+      "Games: gets Windows ready for Fortnite, Valorant, Rainbow Six Siege and Counter-Strike 2, with one-click undo",
+      "Tweaks: switches for gaming and a faster feel, and each one can be turned back"
+    ]
+  }
+]
