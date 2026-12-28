@@ -1,0 +1,72 @@
+// Parts that the demos of both apps share: the Home page and the Account page.
+const demo = (() => {
+  const card = (art, title, text, button) => `<div class="card">${art}<h3>${title}</h3><p>${text}</p><div class="acts">${button}</div></div>`;
+  const cover = (from, to, body) => `<svg class="cover" viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:linear-gradient(100deg,${from},${to})">${body}</svg>`;
+  // The three pictures under Updates; each app gives its own colors.
+  const covers = ({version, notes, moon, far, near, review}) => ({
+    version: cover(...version,'<path class="ring" d="M150,-10A62,62 0 1 1 90,36M90,36L84,10M90,36L114,26"/><path class="arrow" d="M150,22V76M126,54L150,78L174,54"/>'),
+    notes: cover(...notes,`<circle cx="222" cy="20" r="20" fill="${moon}"/><path fill="${far}" d="M0,84L52,34L98,76L150,20L206,80L250,48L300,84V112H0Z"/><path fill="${near}" d="M0,108L64,68L120,107L184,64L240,102L300,75V112H0Z"/>`),
+    review: cover(...review,'<text x="150" y="70" text-anchor="middle">★★★★★</text>'),
+  });
+  const discord = '<path class="solid" fill-rule="evenodd" d="M20.32 4.37C18.76 3.66 17.12 3.15 15.43 2.85 15.4 2.85 15.37 2.86 15.35 2.89 15.14 3.27 14.91 3.76 14.75 4.14 12.9 3.86 11.07 3.86 9.26 4.14 9.09 3.75 8.85 3.27 8.64 2.89 8.62 2.86 8.59 2.85 8.56 2.85 6.87 3.15 5.23 3.65 3.68 4.37 3.66 4.38 3.65 4.39 3.64 4.4 0.53 9.05-0.32 13.58 0.1 18.06 0.1 18.08 0.11 18.1 0.13 18.11 2.18 19.62 4.17 20.54 6.12 21.14 6.15 21.15 6.19 21.14 6.21 21.12 6.67 20.49 7.08 19.82 7.43 19.12 7.44 19.1 7.44 19.08 7.44 19.06 7.43 19.04 7.41 19.02 7.39 19.02 6.74 18.77 6.12 18.47 5.52 18.12 5.5 18.11 5.48 18.09 5.48 18.06 5.48 18.04 5.49 18.01 5.51 18 5.64 17.9 5.76 17.8 5.88 17.7 5.91 17.69 5.94 17.68 5.96 17.69 9.89 19.49 14.14 19.49 18.02 17.69 18.05 17.68 18.08 17.69 18.1 17.7 18.22 17.8 18.35 17.9 18.47 18 18.49 18.01 18.51 18.04 18.5 18.06 18.5 18.09 18.49 18.11 18.47 18.12 17.87 18.47 17.24 18.77 16.59 19.01 16.57 19.02 16.56 19.04 16.55 19.06 16.54 19.08 16.54 19.1 16.55 19.12 16.91 19.82 17.33 20.48 17.78 21.11 17.8 21.14 17.83 21.15 17.86 21.14 19.82 20.54 21.81 19.62 23.87 18.11 23.88 18.1 23.89 18.08 23.9 18.06 24.4 12.88 23.06 8.38 20.35 4.4 20.34 4.39 20.33 4.38 20.32 4.37ZM8.02 15.33C6.84 15.33 5.86 14.25 5.86 12.91 5.86 11.58 6.82 10.49 8.02 10.49 9.23 10.49 10.2 11.59 10.18 12.91 10.18 14.25 9.22 15.33 8.02 15.33ZM15.99 15.33C14.81 15.33 13.84 14.25 13.84 12.91 13.84 11.58 14.79 10.49 15.99 10.49 17.21 10.49 18.17 11.59 18.15 12.91 18.15 14.25 17.21 15.33 15.99 15.33Z"/>';
+  const signs = {
+    profile: '<path d="M6,3.5H18V20.5L12,16L6,20.5Z"/>',
+    shield: '<path d="M12,2.5L20,5.5V11C20,16 16.5,19.8 12,21.5C7.5,19.8 4,16 4,11V5.5ZM12,8V15M9,12.3L12,15.3L15,12.3"/>',
+    discord,
+    book: '<path d="M12,6C9,4 6,4 2.5,4.5V18.5C6,18 9,18 12,20C15,18 18,18 21.5,18.5V4.5C18,4 15,4 12,6ZM12,6V20"/>',
+  };
+  const sign = (name, type) => `<svg class="${type}" viewBox="0 0 24 24" aria-hidden="true">${signs[name]}</svg>`;
+  const tinted = (color, icon, title, text, links) => `<div class="card tint" style="--t:${color}">${sign(icon,'back')}<div class="top">${sign(icon,'sign')}<div><h3>${title}</h3><p>${text}</p></div></div><div class="foot">${links}</div></div>`;
+  const go = '<svg class="go-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5,7L14.5,12L9.5,17"/></svg>';
+  const link = (href, name) => `<a href="${href}">${name}</a>`;
+  // Made-up numbers for the chart: name, text and one value in % for every two seconds.
+  const wave = (base, swing) => Array.from({length:31}, (_,i) => Math.round(base + swing * (Math.sin(i*.9) + Math.sin(i*.37+1) + Math.sin(i*2.1)*.5) / 2.5));
+  const usage = {
+    CPU:['Processor', wave(24,16), v => `${v} % busy`],
+    GPU:['Graphics card', wave(46,26), v => `${v} % busy`],
+    RAM:['Memory', wave(52,3), v => `${(v*.16).toFixed(1)} of 16.0 GB in use`],
+  };
+  const chart = current => {
+    const [name, values, text] = usage[current], at = (v,i) => `${40 + i*12},${170 - v*1.6}`;
+    return `<div class="card"><div class="use"><div><h3>${name}</h3><p>${text(values[30])}</p></div><div class="cats">${Object.keys(usage).map(u => `<button data-usage="${u}" id="u-${u}" aria-pressed="${u === current}">${u}</button>`).join('')}</div></div>
+      <svg class="chart" viewBox="0 0 410 192" role="img" aria-label="${name}, the last 60 seconds">${[0,25,50,75,100].map(v => `<path class="grid" d="M40,${170-v*1.6}H400"/><text x="34" y="${174-v*1.6}" text-anchor="end">${v}%</text>`).join('')}${['60 s','45 s','30 s','15 s','now'].map((x,i) => `<text x="${40+i*90}" y="188" text-anchor="${i === 4 ? 'end' : 'middle'}">${x}</text>`).join('')}<polyline points="${values.map(at).join(' ')}"/><circle cx="400" cy="${170 - values[30]*1.6}" r="4"/></svg></div>`;
+  };
+  const firstSteps = steps => `<div class="card"><h3>First steps: ${steps.filter(x => x[3]).length} of 5</h3>${steps.map(([to,title,hint,done]) => `<button class="step" data-to="${to}"><i${done ? ' class="on"' : ''}>${done ? '<span class="sr">Done: </span>' : ''}</i><span>${title}<small>${hint}</small></span></button>`).join('')}</div>`;
+  return {card, covers, tinted, go, link, chart, firstSteps};
+})();
+
+// The Account page in the demos of both apps. Nothing here touches a real account.
+const accountDemo = (() => {
+  let nick = 'player';
+  return box => {
+    box.innerHTML = `<div class="hero-card">
+      <svg viewBox="0 0 860 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="634" cy="74" r="56" fill="#ffffff2b"/><circle cx="634" cy="74" r="34" fill="var(--moon)"/><path fill="var(--far)" d="M0,146L90,92L170,140L302,61L430,138L540,84L650,146L752,75L860,124V200H0Z"/><path fill="var(--mid)" d="M0,168L130,120L250,162L378,110L500,162L634,119L742,158L860,115V200H0Z"/><path fill="var(--near)" d="M0,182L160,152L345,184L518,147L690,182L860,150V200H0Z"/></svg>
+      <span class="initial" aria-hidden="true"></span><div><strong></strong><small role="status">Artifact account</small></div><button type="button">Sign out</button></div>
+      <div class="acct"><form><h3>Nickname</h3><p>You log in with it here, in our other app and on the website.</p>
+        <input maxlength="20" aria-label="Nickname" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="main" disabled>Save</button></form>
+      <div><h3>Leave a vouch</h3><p>Do you like the app? Tell others on our website. Log in there with the same account.</p>
+        <span class="gold" role="img" aria-label="5 stars">★★★★★</span><a href="vouches.html">Leave a vouch</a></div></div>`;
+    const form = box.querySelector('form'), [input] = form, save = form.querySelector('button'), line = box.querySelector('small');
+    const show = () => {
+      box.querySelector('strong').textContent = nick;
+      box.querySelector('.initial').textContent = nick[0].toUpperCase();
+      input.value = nick;
+      save.disabled = true;
+    };
+    const typed = () => input.value.trim().toLowerCase();
+    input.oninput = () => { save.disabled = typed() === nick; };
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!/^(?=.{3,20}$)[a-z0-9]+([._-][a-z0-9]+)*$/.test(typed())) {
+        line.textContent = 'A nickname has 3 to 20 letters or numbers.';
+        return;
+      }
+      nick = typed();
+      show();
+      line.textContent = 'Changed in this preview only';
+      input.focus({preventScroll: true});
+    };
+    box.querySelector('.hero-card button').onclick = () => { line.textContent = 'In the app this opens the login'; };
+    show();
+  };
+})();

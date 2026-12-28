@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/control-panel.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <nav aria-label="Main">
@@ -28,15 +28,19 @@
     </div>
   </div>
 
-  <div class="app">
+  <div class="app" id="app" data-tab="home">
     <svg width="0" height="0" class="defs" aria-hidden="true"><filter id="fx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix id="mx" type="matrix"/></filter></svg>
-    <div class="rail">
+    <div class="bar">
       <img src="img/control-panel.svg" width="44" height="44" alt="">
-      <div class="tabs" role="tablist" aria-label="App sections" id="tabs"></div>
+      <div role="tablist" aria-label="App sections" id="tabs"></div>
     </div>
-    <div class="panes">
+    <div>
+      <div class="pane" id="p-home" role="tabpanel" aria-labelledby="t-home">
+        <div class="banner"><h2>Welcome back!</h2><p>Your crosshair, resolution and colors in one place.</p></div>
+        <div id="home"></div>
+      </div>
       <div class="pane" id="p-cross" role="tabpanel" aria-labelledby="t-cross">
-        <header><h2>Crosshair</h2><label class="check"><input type="checkbox" id="cross">Show crosshair</label></header>
+        <div class="banner"><h2>Crosshair</h2><label class="check"><input type="checkbox" id="cross">Show crosshair</label></div>
         <div class="cols">
           <div>
             <div class="box pic"><div class="scene" id="scene1"><svg class="aim" id="aim" viewBox="-100 -75 200 150" aria-hidden="true"></svg></div></div>
@@ -55,24 +59,45 @@
         </div>
       </div>
       <div class="pane" id="p-res" role="tabpanel" aria-labelledby="t-res">
-        <header><h2>Resolution</h2></header>
-        <div class="cols">
+        <div class="banner"><h2>Resolution</h2><p>A new resolution goes back by itself after 15 seconds unless you keep it.</p></div>
+        <div class="cols even">
           <div class="box">
-            <h3>New resolution</h3>
-            <label class="field">Resolution<select id="mode"><option>1920 × 1080</option><option>1600 × 900</option><option>1280 × 960</option></select></label>
-            <label class="field">Refresh rate<select id="rate"><option>60 Hz</option><option>144 Hz</option></select></label>
+            <h3>Choose a resolution</h3>
+            <label class="field">Monitor<select><option>Monitor 1, main</option></select></label>
+            <div class="pair">
+              <label class="field">Resolution<select id="mode"><option>1920 × 1080</option><option>1600 × 900</option><option>1280 × 960</option></select></label>
+              <label class="field">Refresh rate<select id="rate"><option>60 Hz</option><option>144 Hz</option></select></label>
+            </div>
             <button class="main" id="apply">Apply</button>
           </div>
           <div class="box now">
-            <h3>Current</h3>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>
-            <strong id="now"></strong>
-            <p>Confirm a new resolution within 15 seconds, or the previous one comes back.</p>
+            <h3>Now</h3>
+            <strong id="now"></strong><p id="nowMore"></p>
+            <div class="acts"><button id="restore">Restore resolution from app start</button></div>
+          </div>
+        </div>
+        <div class="box own">
+          <form id="own">
+            <h3>Create your own resolution</h3>
+            <p>Makes a resolution your monitor doesn’t offer. After you keep it, most games find it too.</p>
+            <div class="sizes" id="sizes"></div>
+            <div class="trio">
+              <label class="field">Width<input type="number" id="ownW" min="640" max="7680" required></label><span>×</span>
+              <label class="field">Height<input type="number" id="ownH" min="480" max="4320" required></label>
+              <label class="field">Refresh (Hz)<input type="number" id="ownHz" min="30" max="500" required></label>
+            </div>
+            <button class="main">Try it</button>
+            <p>In the app this needs an NVIDIA graphics card. The screen can blink while trying.</p>
+          </form>
+          <div>
+            <div class="screen" aria-hidden="true"><i id="ratio"></i></div>
+            <h4>Your own resolutions</h4>
+            <ul id="owned"></ul>
           </div>
         </div>
       </div>
       <div class="pane" id="p-col" role="tabpanel" aria-labelledby="t-col">
-        <header><h2>Colors</h2><label class="check"><input type="checkbox" id="on">Change screen colors</label></header>
+        <div class="banner"><h2>Colors</h2><label class="check"><input type="checkbox" id="on">Change screen colors</label></div>
         <div class="cols">
           <div>
             <div class="box"><h3>Picture</h3><div id="pictureRows"></div></div>
@@ -85,7 +110,7 @@
         </div>
       </div>
       <div class="pane" id="p-bg" role="tabpanel" aria-labelledby="t-bg">
-        <header><h2>Background</h2></header>
+        <div class="banner"><h2>Background</h2><p>A wallpaper for your desktop. Your own one comes back with one click.</p></div>
         <div class="box pic">
           <div class="scene desk" id="desk"><div class="wall"><img src="img/control-panel.svg" width="120" height="120" alt=""></div></div>
           <div class="acts"><button class="main" id="wall">Set as wallpaper</button><button id="unwall">Restore my wallpaper</button></div>
@@ -93,7 +118,7 @@
         </div>
       </div>
       <div class="pane" id="p-set" role="tabpanel" aria-labelledby="t-set">
-        <header><h2>Settings</h2></header>
+        <div class="banner"><h2>Settings</h2><p>Profiles, shortcuts and how the app behaves.</p></div>
         <div class="cols">
           <div class="box">
             <h3>Profiles</h3>
@@ -109,7 +134,7 @@
         </div>
       </div>
       <div class="pane" id="p-acc" role="tabpanel" aria-labelledby="t-acc">
-        <header><h2>Account</h2></header>
+        <div class="banner"><h2>Account</h2><p>One account for all Artifact apps and the website.</p></div>
         <div id="acct"></div>
       </div>
     </div>
@@ -119,14 +144,15 @@
 </section>
 
 <section class="band feat" id="features">
-  <h2>Six sections, one small app</h2>
-  <dl>
+  <h2>What each section does</h2>
+  <dl class="four">
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5,9.5L10,3L17.5,9.5M4.5,8V17H8V12H12V17H15.5V8"/></svg>Home</dt><dd>First steps, a short guide, help on Discord and a live chart of your processor, graphics card and memory.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19"/></svg>Crosshair</dt><dd>A crosshair in the center of your main monitor. Pick its shape, color, size and outline, save your own, or import one from someone else.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor separately. Without your confirmation, the old mode comes back after 15 seconds.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor. With an NVIDIA graphics card you can also create your own, like 1440 × 1080. The old one comes back after 15 seconds unless you keep the new one.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. One button resets everything.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5"/></svg>Background</dt><dd>Puts the Artifact wallpaper on your Windows desktop. One button brings your own wallpaper back.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</dt><dd>Profiles remember your colors and crosshair, and you can share them as small files. The app can start with Windows and keep running in the tray next to the clock.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3A3.6,3.6 0 1 0 10.01,3M3,18C3,9.5 17,9.5 17,18"/></svg>Account</dt><dd>One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2.5A3.75,3.75 0 1 0 10.01,2.5M3,18C3,14 6,12.3 10,12.3C14,12.3 17,14 17,18"/></svg>Account</dt><dd>One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.</dd></div>
   </dl>
 </section>
 
@@ -156,19 +182,20 @@
 </main>
 <footer><span>Artifact Control Panel for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
 
-<script src="demo-account.js?v=1"></script>
+<script src="demo.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 const sections = [
+  ['home','Home','M2.5,9.5L10,3L17.5,9.5M4.5,8V17H8V12H12V17H15.5V8'],
   ['cross','Crosshair','M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19'],
   ['res','Resolution','M2,3H18V14H2ZM10,14V18M6.5,18H13.5'],
   ['col','Colors','M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5'],
   ['bg','Background','M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5'],
   ['set','Settings','M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5'],
-  ['acc','Account','M10,3A3.6,3.6 0 1 0 10.01,3M3,18C3,9.5 17,9.5 17,18'],
+  ['acc','Account','M10,2.5A3.75,3.75 0 1 0 10.01,2.5M3,18C3,14 6,12.3 10,12.3C14,12.3 17,14 17,18'],
 ];
 const sliders = {
   crossRows: [['len','Size',1,100,' px'],['thi','Thickness',1,20,' px'],['gap','Gap',0,50,' px'],['opa','Opacity',10,100,' %']],
@@ -183,7 +210,7 @@ const plainLook = {shape:0, ink:'#00FF00', len:10, thi:2, gap:4, opa:100, outlin
 const plainColors = {vib:0, con:0, bri:0, red:100, gre:100, blu:100};
 const take = keys => Object.fromEntries(Object.keys(keys).map(k => [k, s[k]]));
 let s = {
-  tab:'cross', on:true, cross:true, wall:false, auto:false, tray:true, mode:0, rate:0, now:[0,0],
+  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[],
   ...plainLook, ...plainColors,
   saved: [
     {name:'Circle', ...plainLook, shape:3, ink:'#00FFFF', len:9},
@@ -222,7 +249,7 @@ function aim({shape,ink,len,thi,gap,opa,outline}) {
 }
 const tile = (look,name,i,on) => `<button type="button" data-i="${i}"${on === undefined ? '' : ` aria-pressed="${on}"`}><svg viewBox="-20 -20 40 40" aria-hidden="true">${aim(look)}</svg><span>${esc(name)}</span></button>`;
 
-$('tabs').innerHTML = sections.map(([id,name,d]) => `<button role="tab" id="t-${id}" aria-controls="p-${id}" aria-label="${name}" title="${name}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg></button>`).join('');
+$('tabs').innerHTML = sections.map(([id,name,d]) => `<button role="tab" id="t-${id}" aria-controls="p-${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>${name}</button>`).join('');
 for (const [box, rows] of Object.entries(sliders))
   $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
 for (const id of ['scene1','scene2','desk'])
@@ -232,6 +259,44 @@ for (const box of document.querySelectorAll('[data-kind]'))
   box.innerHTML = ['Import','Export','Open folder'].map((n,i) => `<button type="button"${i ? '' : ' class="main"'}>${n}</button>`).join('');
 
 const say = text => { $('hint').textContent = text; };
+
+const {card, tinted, go, link, chart, firstSteps} = demo;
+const covers = demo.covers({version:['#082a2e','#12848f'], notes:['#0a2a2b','#1c9c8b'], moon:'#d9fff5', far:'#1c7068', near:'#0f4a49', review:['#0a2f28','#1fa57c']});
+function home() {
+  const n = s.profiles.length;
+  const steps = [
+    ['cross','Turn on your crosshair','Pick a shape and a color.',s.cross],
+    ['res','Set your resolution','Choose one or create your own.',s.tried],
+    ['col','Tune the colors','More vibrance for your games.',s.on && Object.keys(plainColors).some(k => s[k] !== plainColors[k])],
+    ['bg','Change the wallpaper','One click, and one click back.',s.wall],
+    ['set','Save a profile','Keeps your setup and shares it.',n > 0],
+  ];
+  return `<div class="cards">${tinted('#3cd3be','profile',`${n} ${n === 1 ? 'profile' : 'profiles'}`,'Remembers your crosshair and colors.',`<button data-to="set">Open profiles${go}</button>`)}
+    ${tinted('#62c8ec','discord','Need help?','Ask us on our Discord server.',link('https://discord.gg/44qBZnQBjP','Open Discord' + go))}
+    ${tinted('#8be3a0','book','How to use it','Every section explained in a minute.',link('#features','Open guide' + go))}</div>
+    <div class="cards wide">${chart(s.usage)}${firstSteps(steps)}</div>
+    <h3>Updates</h3>
+    <div class="cards">${card(covers.version,'Newest version','New versions install by themselves when the app starts.',link('download.html','Download'))}
+    ${card(covers.notes,'Patch Notes','All versions and what changed in them.',link('download.html','Read'))}
+    ${card(covers.review,'Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div>`;
+}
+
+const start = [1920,1080,60];
+const sizes = [[1720,1080],[1440,1080],[1280,960],[1080,1080]];
+const same = (a,b) => a.join() === b.join();
+// The nearest usual ratio, as 1366 × 768 is 16:9 for everyone.
+function ratio(w, h) {
+  const usual = [[16,9],[16,10],[4,3],[5,4],[21,9],[3,2],[1,1],[32,9]].find(([a,b]) => Math.abs(w/h/(a/b) - 1) < .01);
+  return usual ? usual.join(':') : (w/h).toFixed(2) + ':1';
+}
+function preview() {
+  const w = +$('ownW').value, h = +$('ownH').value, box = $('ratio');
+  if (!w || !h) return;
+  const fit = Math.min(1, 1920/w, 1080/h);
+  box.style.width = Math.max(8, w*fit/1920*100) + '%';
+  box.style.height = Math.max(8, h*fit/1080*100) + '%';
+  box.textContent = ratio(w, h);
+}
 
 const shown = {};
 function draw() {
@@ -247,9 +312,14 @@ function draw() {
   for (const b of $('inks').children) b.setAttribute('aria-pressed', b.dataset.ink === s.ink);
   fill('saved', s.saved.map((c,i) => tile(c, c.name, i)).join(''));
   fill('profiles', s.profiles.map((c,i) => tile(c, c.name, i)).join(''));
-  $('mode').selectedIndex = s.mode;
-  $('rate').selectedIndex = s.rate;
-  $('now').textContent = $('mode').options[s.now[0]].text + ', ' + $('rate').options[s.now[1]].text;
+  $('now').textContent = `${s.now[0]} × ${s.now[1]}`;
+  $('nowMore').textContent = `${s.now[2]} Hz, ${ratio(...s.now)}`;
+  $('restore').disabled = same(s.now, start);
+  fill('owned', s.owned.map((m,i) => `<li><span>${m[0]} × ${m[1]}, ${m[2]} Hz</span><button type="button" data-use="${i}">Use</button><button type="button" data-drop="${i}">Delete</button></li>`).join('') || '<li><span>None yet. The ones you keep show up here.</span></li>');
+  const focus = document.activeElement?.id;
+  fill('home', home());
+  if (focus?.startsWith('u-')) $(focus).focus({preventScroll:true});
+  $('app').dataset.tab = s.tab;
   document.querySelector('.wall').hidden = !s.wall;
   for (const [id] of sections) {
     const on = id === s.tab;
@@ -281,9 +351,37 @@ onTile('shapes', i => set({shape:i}));
 onTile('saved', i => { const {name, ...look} = s.saved[i]; set({...look, cross:true}); });
 onTile('profiles', i => { const {name, ...rest} = s.profiles[i]; set({...rest, on:true, cross:true}); say(`Profile “${name}” is on. Look at Colors and Crosshair.`); });
 $('inks').addEventListener('click', e => { const ink = e.target.dataset.ink; if (ink) set({ink}); });
-$('mode').addEventListener('change', e => { s.mode = e.target.selectedIndex; });
-$('rate').addEventListener('change', e => { s.rate = e.target.selectedIndex; });
-$('apply').addEventListener('click', () => { set({now:[s.mode,s.rate]}); say('Your real resolution stays the same. The app offers the modes your monitor supports.'); });
+const real = 'Your real resolution stays the same. ';
+$('apply').addEventListener('click', () => {
+  set({now:[...$('mode').value.split(' × ').map(Number), parseInt($('rate').value)], tried:true});
+  say(real + 'The app offers the modes your monitor supports.');
+});
+$('restore').addEventListener('click', () => set({now:start}));
+$('sizes').innerHTML = sizes.map(m => `<button type="button">${m.join(' × ')}</button>`).join('');
+$('sizes').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  [$('ownW').value, $('ownH').value] = e.target.textContent.split(' × ');
+  preview();
+});
+[$('ownW').value, $('ownH').value, $('ownHz').value] = [1440,1080,60];
+preview();
+$('own').addEventListener('input', preview);
+$('own').addEventListener('submit', e => {
+  e.preventDefault();
+  const mode = ['ownW','ownH','ownHz'].map(id => +$(id).value);
+  set({now:mode, tried:true, owned:[...s.owned.filter(m => !same(m, mode)), mode].slice(-3)});
+  say(real + 'In the app you have 15 seconds to keep the new one, or the old one comes back.');
+});
+$('owned').addEventListener('click', e => {
+  const {use,drop} = e.target.dataset;
+  if (use) set({now:s.owned[use]});
+  if (drop) set({now:same(s.now, s.owned[drop]) ? start : s.now, owned:s.owned.filter((_,i) => i !== +drop)});
+});
+$('home').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b?.dataset.usage) set({usage:b.dataset.usage});
+  if (b?.dataset.to) { set({tab:b.dataset.to}); $('t-'+s.tab).focus({preventScroll:true}); }
+});
 $('reset').addEventListener('click', () => set(plainColors));
 $('wall').addEventListener('click', () => set({wall:true}));
 $('unwall').addEventListener('click', () => set({wall:false}));
