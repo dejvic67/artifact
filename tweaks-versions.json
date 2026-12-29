@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.0.13",
+    "date": "2026-12-29",
+    "size": "70 MB",
+    "notes": [
+      "Clean: Fast clean and Deep clean, more kinds of junk, and a search for old downloads and duplicate files",
+      "Games: Minecraft, Apex Legends and Roblox added, and Optimize now also changes the settings inside the game",
+      "New look for Clean, Startup, Games and Tweaks, with pictures of the games",
+      "The window can be maximized or full screen (F11), and our Discord is one click away at the top right"
+    ]
+  },
+  {
     "name": "Version 0.0.12",
     "date": "2026-12-28",
     "size": "70 MB",
