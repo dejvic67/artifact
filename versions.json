@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.3.12",
+    "date": "2026-12-28",
+    "size": "82 MB",
+    "notes": [
+      "Crosshair: 10 shapes, 10 ready-made looks and more colors",
+      "Dot size, rotation, outline and position of the crosshair",
+      "The crosshair preview shows the real size, with new backgrounds to choose from",
+      "Scaling next to your own resolutions: Full-screen removes black bars (NVIDIA graphics cards)"
+    ]
+  },
+  {
     "name": "Version 0.3.11",
     "date": "2026-12-28",
     "size": "81 MB",
