@@ -1,5 +1,15 @@
 [
   {
+    "name": "Version 0.3.15",
+    "date": "2026-12-29",
+    "size": "82 MB",
+    "notes": [
+      "Full screen: maximize the window, or press F11 to cover the whole monitor. Wide windows show more side by side",
+      "Discord button at the top right on every page",
+      "New look for Resolution, Colors, Background, Settings, Crosshair and Account"
+    ]
+  },
+  {
     "name": "Version 0.3.14",
     "date": "2026-12-29",
     "size": "82 MB",
