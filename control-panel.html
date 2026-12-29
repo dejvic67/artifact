@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/control-panel.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <nav aria-label="Main">
@@ -43,7 +43,11 @@
         <div class="banner"><h2>Crosshair</h2><label class="check"><input type="checkbox" id="cross">Show crosshair</label></div>
         <div class="cols">
           <div>
-            <div class="box pic"><div class="scene" id="scene1"><svg class="aim" id="aim" viewBox="-100 -75 200 150" aria-hidden="true"></svg></div></div>
+            <div class="box pic"><div class="scene" id="scene1"><svg class="aim" id="aim" viewBox="-230 -230 460 460" aria-hidden="true"></svg></div>
+              <p>Real size, the same as on your monitor.</p>
+              <div class="tiles five" id="scenes" role="group" aria-label="Picture behind the crosshair"></div>
+              <div class="acts"><button type="button" id="mine">Use my screenshot</button></div><input type="file" id="file" accept="image/*" aria-label="My screenshot" hidden></div>
+            <div class="box"><h3>Ready-made</h3><div class="tiles five" id="ready" role="group" aria-label="Ready-made crosshairs"></div></div>
             <div class="box">
               <h3>Saved crosshairs</h3>
               <div class="tiles" id="saved"></div>
@@ -52,9 +56,11 @@
             </div>
           </div>
           <div>
-            <div class="box"><h3>Shape</h3><div class="tiles" id="shapes" role="group" aria-label="Shape"></div></div>
+            <div class="box"><h3>Shape</h3><div class="tiles five" id="shapes" role="group" aria-label="Shape"></div></div>
             <div class="box"><h3>Color</h3><div class="inks" id="inks" role="group" aria-label="Color"></div></div>
-            <div class="box"><h3>Fine tune</h3><div id="crossRows"></div><label class="check"><input type="checkbox" id="outline">Black outline</label></div>
+            <div class="box"><h3>Fine tune</h3><div id="crossRows"></div><label class="check"><input type="checkbox" id="same">Same size in all directions</label><label class="check"><input type="checkbox" id="outline">Outline</label>
+              <div id="lineBox"><div id="lineRows"></div><div class="inks" id="lineInks" role="group" aria-label="Outline color"></div></div></div>
+            <div class="box"><h3>Position</h3><div id="moveRows"></div><div class="acts"><button type="button" id="middle">Back to the middle</button></div></div>
           </div>
         </div>
       </div>
@@ -87,13 +93,19 @@
               <label class="field">Refresh (Hz)<input type="number" id="ownHz" min="30" max="500" required></label>
             </div>
             <button class="main">Try it</button>
-            <p>In the app this needs an NVIDIA graphics card. The screen can blink while trying.</p>
+            <p>In the app this needs an NVIDIA graphics card. The screen can blink while trying. Black bars on the sides? Change the scaling below.</p>
           </form>
           <div>
             <div class="screen" aria-hidden="true"><i id="ratio"></i></div>
             <h4>Your own resolutions</h4>
             <ul id="owned"></ul>
           </div>
+        </div>
+        <div class="box">
+          <h3>Scaling</h3>
+          <p>How a smaller resolution fills your monitor.</p>
+          <div class="tiles modes" id="scalings" role="group" aria-label="Scaling"></div>
+          <p class="bars">Black bars on the sides? Switch to Full-screen. It stretches the picture over the whole monitor.</p>
         </div>
       </div>
       <div class="pane" id="p-col" role="tabpanel" aria-labelledby="t-col">
@@ -147,8 +159,8 @@
   <h2>What each section does</h2>
   <dl class="four">
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5,9.5L10,3L17.5,9.5M4.5,8V17H8V12H12V17H15.5V8"/></svg>Home</dt><dd>First steps, a short guide, help on Discord and a live chart of your processor, graphics card and memory.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19"/></svg>Crosshair</dt><dd>A crosshair in the center of your main monitor. Pick its shape, color, size and outline, save your own, or import one from someone else.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor. With an NVIDIA graphics card you can also create your own, like 1440 × 1080. The old one comes back after 15 seconds unless you keep the new one.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19"/></svg>Crosshair</dt><dd>A crosshair on your main monitor in 10 shapes, with ready-made looks to start from. Set its color, size, outline, rotation and position, save your own, or import one from someone else.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor. With an NVIDIA graphics card you can also create your own, like 1440 × 1080, and stretch it without black bars. The old one comes back after 15 seconds unless you keep the new one.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. One button resets everything.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5"/></svg>Background</dt><dd>Puts the Artifact wallpaper on your Windows desktop. One button brings your own wallpaper back.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</dt><dd>Profiles remember your colors and crosshair, and you can share them as small files. The app can start with Windows and keep running in the tray next to the clock.</dd></div>
@@ -198,22 +210,43 @@ const sections = [
   ['acc','Account','M10,2.5A3.75,3.75 0 1 0 10.01,2.5M3,18C3,14 6,12.3 10,12.3C14,12.3 17,14 17,18'],
 ];
 const sliders = {
-  crossRows: [['len','Size',1,100,' px'],['thi','Thickness',1,20,' px'],['gap','Gap',0,50,' px'],['opa','Opacity',10,100,' %']],
+  crossRows: [['len','Size',1,100,' px'],['hei','Size up and down',1,100,' px'],['thi','Thickness',1,20,' px'],['gap','Gap',0,50,' px'],['dot','Dot size',1,40,' px'],['rot','Rotation',0,180,'°'],['opa','Opacity',10,100,' %']],
+  lineRows: [['line','Outline thickness',1,5,' px']],
+  moveRows: [['moveX','Left or right',-100,100,' px'],['moveY','Up or down',-100,100,' px']],
   pictureRows: [['vib','Vibrance',-100,100,''],['con','Contrast',-100,100,''],['bri','Brightness',-50,50,'']],
   balanceRows: [['red','Red',50,150,' %'],['gre','Green',50,150,' %'],['blu','Blue',50,150,' %']],
 };
-const shapes = ['Cross','+ dot','Dot','Circle'];
-const inks = {Green:'#00FF00', Red:'#FF3030', Cyan:'#00FFFF', Yellow:'#FFFF00', Pink:'#FF40FF', White:'#FFFFFF'};
+const shapes = ['Cross','+ dot','T','X','Arrow','Dot','Round','Circle','○ + dot','Square'];
+const hasArms = shape => ['Cross','+ dot','T','X'].includes(shape);
+const hasDot = shape => ['+ dot','Dot','Round','○ + dot'].includes(shape);
+const hasLines = shape => !['Dot','Round'].includes(shape);
+const inks = {Green:'#00FF00', Lime:'#B7FF2A', Yellow:'#FFFF00', Orange:'#FF8A1F', Red:'#FF3030', Pink:'#FF40FF', Purple:'#A45CFF', Blue:'#3D7BFF', Cyan:'#00FFFF', White:'#FFFFFF', Grey:'#9AA3A6', Black:'#000000'};
+const lineInks = {Black:'#000000', White:'#FFFFFF', Red:'#FF3030', Blue:'#3D7BFF'};
+const scenes = ['Valley','Desert','City','Range','Dark'];
+const scalings = [['Aspect ratio','Keeps the shape, with bars',45,36],['Full-screen','Stretched, no bars',62,36],['No scaling','Real size in the middle',30,21],['Integer scaling','Sharp, whole multiples only',39,27]];
 
 // The same defaults as a fresh start of the app.
-const plainLook = {shape:0, ink:'#00FF00', len:10, thi:2, gap:4, opa:100, outline:true};
+const plainLook = {shape:'Cross', ink:'#00FF00', len:10, same:true, hei:10, thi:2, gap:4, dot:2, rot:0, opa:100, outline:true, line:1, lineInk:'#000000'};
+// The same looks as in the app (ReadyCrosshairs.cs).
+const ready = [
+  {name:'Classic', len:6, gap:3},
+  {name:'Tiny', len:3, gap:2, ink:'#00FFFF'},
+  {name:'Pro dot', shape:'Round', dot:5, ink:'#FFFFFF'},
+  {name:'No gap', len:5, gap:0, ink:'#FFFF00', outline:false},
+  {name:'T', shape:'T', len:8, ink:'#FF40FF'},
+  {name:'Wide', shape:'+ dot', len:14, same:false, hei:6, gap:9, ink:'#FFFFFF'},
+  {name:'Ring', shape:'○ + dot', len:12, dot:4, ink:'#00FFFF'},
+  {name:'Diagonal', shape:'X', len:7, ink:'#FF3030'},
+  {name:'Arrow', shape:'Arrow', len:9, thi:3, ink:'#FF8A1F'},
+  {name:'Box', shape:'Square', len:9, ink:'#B7FF2A'},
+].map(look => ({...plainLook, ...look}));
 const plainColors = {vib:0, con:0, bri:0, red:100, gre:100, blu:100};
 const take = keys => Object.fromEntries(Object.keys(keys).map(k => [k, s[k]]));
 let s = {
-  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[],
+  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[], scaling:0, scene:'Valley', mine:'', moveX:0, moveY:0,
   ...plainLook, ...plainColors,
   saved: [
-    {name:'Circle', ...plainLook, shape:3, ink:'#00FFFF', len:9},
+    {name:'Circle', ...plainLook, shape:'Circle', ink:'#00FFFF', len:9},
     {name:'My green', ...plainLook},
   ],
   profiles: [
@@ -233,28 +266,39 @@ function matrix() {
 }
 
 // Same drawing as in the app (CrosshairView.cs), centered on 0,0.
-function aim({shape,ink,len,thi,gap,opa,outline}) {
-  let body;
-  if (shape === 3) {
-    const ring = (color,width) => `<circle r="${len}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
-    body = (outline ? ring('#000', thi+2) : '') + ring(ink, thi);
-  } else {
-    const a = -Math.floor(thi/2), parts = [];
-    if (shape > 0) parts.push([a,a,thi,thi]);
-    if (shape < 2) parts.push([a-gap-len,a,len,thi],[a+thi+gap,a,len,thi],[a,a-gap-len,thi,len],[a,a+thi+gap,thi,len]);
-    const draw = (color,grow) => parts.map(([x,y,w,h]) => `<rect x="${x-grow}" y="${y-grow}" width="${w+2*grow}" height="${h+2*grow}" fill="${color}"/>`).join('');
-    body = (outline ? draw('#000',1) : '') + draw(ink,0);
+function aim({shape,ink,len,same,hei,thi,gap,dot,rot,opa,outline,line,lineInk}) {
+  const parts = [], box = (x,y,w,h) => `M${x},${y}h${w}v${h}h${-w}Z`;
+  const ring = r => `M${-r},0a${r},${r} 0 1 0 ${2*r},0a${r},${r} 0 1 0 ${-2*r},0Z`;
+  // The inner one cuts a hole.
+  const frame = draw => parts.push(draw(len + thi/2) + (len > thi/2 ? draw(len - thi/2) : ''));
+  if (hasArms(shape)) {
+    const a = -Math.floor(thi/2), high = same ? len : hei;
+    parts.push(box(a-gap-len,a,len,thi), box(a+thi+gap,a,len,thi), box(a,a+thi+gap,thi,high));
+    if (shape !== 'T') parts.push(box(a,a-gap-high,thi,high));
   }
-  return `<g opacity="${opa/100}">${body}</g>`;
+  if (shape === 'Circle' || shape === '○ + dot') frame(ring);
+  if (shape === 'Square') frame(r => box(-r,-r,2*r,2*r));
+  if (shape === 'Arrow') {
+    const tip = thi/Math.SQRT2, end = tip/2;
+    parts.push(`M0,${-tip}L${len+end},${len-end}L${len-end},${len+end}L0,${tip}L${end-len},${len+end}L${-len-end},${len-end}Z`);
+  }
+  if (hasDot(shape)) {
+    const near = -Math.floor(dot/2), middle = near + dot/2;
+    parts.push(shape === 'Round' || shape === '○ + dot' ? `M${near},${middle}a${dot/2},${dot/2} 0 1 0 ${dot},0a${dot/2},${dot/2} 0 1 0 ${-dot},0Z` : box(near,near,dot,dot));
+  }
+  const paths = parts.map(d => `<path fill-rule="evenodd" d="${d}"/>`).join(''), turn = hasLines(shape) && thi%2 ? .5 : 0;
+  return `<g opacity="${opa/100}" transform="rotate(${rot + (shape === 'X' ? 45 : 0)} ${turn} ${turn})">${outline ? `<g fill="${lineInk}" stroke="${lineInk}" stroke-width="${line*2}">${paths}</g>` : ''}<g fill="${ink}">${paths}</g></g>`;
 }
-const tile = (look,name,i,on) => `<button type="button" data-i="${i}"${on === undefined ? '' : ` aria-pressed="${on}"`}><svg viewBox="-20 -20 40 40" aria-hidden="true">${aim(look)}</svg><span>${esc(name)}</span></button>`;
+const tile = (look,name,i,on) => `<button type="button" data-i="${i}"${on === undefined ? '' : ` aria-pressed="${on}"`}><svg viewBox="-26 -26 52 52" aria-hidden="true">${aim(look)}</svg><span>${esc(name)}</span></button>`;
 
 $('tabs').innerHTML = sections.map(([id,name,d]) => `<button role="tab" id="t-${id}" aria-controls="p-${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>${name}</button>`).join('');
 for (const [box, rows] of Object.entries(sliders))
   $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
-for (const id of ['scene1','scene2','desk'])
-  $(id).insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A foggy base at night, like in a game"><image href="img/scene-night.jpg" width="1280" height="960" filter="url(#fx)"/></svg>');
-$('inks').innerHTML = Object.entries(inks).map(([name,hex]) => `<button type="button" style="--c:${hex}" data-ink="${hex}" aria-label="${name}" title="${name}"></button>`).join('');
+for (const [id,name] of [['scene1','valley'],['scene2','valley'],['desk','valley']])
+  $(id).insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 1400 980" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A scene like in a game"><image href="img/scene-${name}.jpg" width="1400" height="980" preserveAspectRatio="xMidYMid slice" filter="url(#fx)"/></svg>`);
+const swatches = colors => Object.entries(colors).map(([name,hex]) => `<button type="button" style="--c:${hex}" data-ink="${hex}" aria-label="${name}" title="${name}"></button>`).join('');
+$('inks').innerHTML = swatches(inks);
+$('lineInks').innerHTML = swatches(lineInks);
 for (const box of document.querySelectorAll('[data-kind]'))
   box.innerHTML = ['Import','Export','Open folder'].map((n,i) => `<button type="button"${i ? '' : ' class="main"'}>${n}</button>`).join('');
 
@@ -301,15 +345,26 @@ function preview() {
 const shown = {};
 function draw() {
   $('mx').setAttribute('values', matrix());
-  $('aim').innerHTML = s.cross ? aim(s) : '';
+  $('aim').innerHTML = s.cross ? `<g transform="translate(${s.moveX} ${s.moveY})">${aim(s)}</g>` : '';
+  const seen = {hei:hasArms(s.shape) && !s.same, len:hasLines(s.shape), thi:hasLines(s.shape), gap:hasArms(s.shape), dot:hasDot(s.shape)};
+  for (const id in seen) $(id).parentElement.hidden = !seen[id];
+  $('same').parentElement.hidden = !hasArms(s.shape);
+  $('lineBox').hidden = !s.outline;
+  const picture = document.querySelector('#scene1 image'), src = s.scene === 'mine' ? s.mine : s.scene === 'Dark' ? '' : `img/scene-${s.scene.toLowerCase()}.jpg`;
+  picture.style.display = src ? '' : 'none';
+  if (src && picture.getAttribute('href') !== src) picture.setAttribute('href', src);
+  fill('scenes', scenes.map((n,i) => `<button type="button" data-i="${i}" aria-pressed="${n === s.scene}">${n === 'Dark' ? '<i></i>' : `<img src="img/scene-${n.toLowerCase()}-small.jpg" alt="">`}<span>${n}</span></button>`).join(''));
+  fill('ready', ready.map((c,i) => tile(c, c.name, i)).join(''));
+  fill('scalings', scalings.map(([n,text,w,h],i) => `<button type="button" data-i="${i}" aria-pressed="${i === s.scaling}"><i><b style="width:${w}px;height:${h}px"></b></i><strong>${n}</strong><small>${text}</small></button>`).join(''));
   for (const [id,,min,max,unit] of Object.values(sliders).flat()) {
     $(id).value = s[id];
     $(id).style.setProperty('--p', (s[id]-min)/(max-min)*100 + '%');
     $(id+'-out').textContent = s[id] + unit;
   }
-  for (const id of ['on','cross','outline','auto','tray']) $(id).checked = s[id];
-  fill('shapes', shapes.map((n,i) => tile({shape:i, ink:'#3CCBB8', len:i === 3 ? 11 : 9, thi:i === 2 ? 6 : 2, gap:4, opa:100, outline:false}, n, i, i === s.shape)).join(''));
-  for (const b of $('inks').children) b.setAttribute('aria-pressed', b.dataset.ink === s.ink);
+  for (const id of ['on','cross','same','outline','auto','tray']) $(id).checked = s[id];
+  fill('shapes', shapes.map((n,i) => tile({...plainLook, shape:n, ink:'#3CCBB8', len:['Circle','○ + dot','Square'].includes(n) ? 11 : 9, dot:hasLines(n) ? 4 : 8, outline:false}, n, i, n === s.shape)).join(''));
+  for (const [box,ink] of [['inks',s.ink],['lineInks',s.lineInk]])
+    for (const b of $(box).children) b.setAttribute('aria-pressed', b.dataset.ink === ink);
   fill('saved', s.saved.map((c,i) => tile(c, c.name, i)).join(''));
   fill('profiles', s.profiles.map((c,i) => tile(c, c.name, i)).join(''));
   $('now').textContent = `${s.now[0]} × ${s.now[1]}`;
@@ -347,10 +402,23 @@ function onTile(box, use) {
     $(box).children[b.dataset.i]?.focus({preventScroll:true});
   });
 }
-onTile('shapes', i => set({shape:i}));
+onTile('shapes', i => set({shape:shapes[i]}));
+onTile('scenes', i => set({scene:scenes[i]}));
+onTile('scalings', i => set({scaling:i}));
+onTile('ready', i => { const {name, ...look} = ready[i]; set({...look, cross:true}); });
+$('middle').addEventListener('click', () => set({moveX:0, moveY:0}));
+$('mine').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', e => {
+  const [file] = e.target.files;
+  if (!file) return;
+  URL.revokeObjectURL(s.mine);
+  set({mine:URL.createObjectURL(file), scene:'mine'});
+  say('Your picture stays in this browser. It is not sent anywhere.');
+});
 onTile('saved', i => { const {name, ...look} = s.saved[i]; set({...look, cross:true}); });
 onTile('profiles', i => { const {name, ...rest} = s.profiles[i]; set({...rest, on:true, cross:true}); say(`Profile “${name}” is on. Look at Colors and Crosshair.`); });
 $('inks').addEventListener('click', e => { const ink = e.target.dataset.ink; if (ink) set({ink}); });
+$('lineInks').addEventListener('click', e => { const lineInk = e.target.dataset.ink; if (lineInk) set({lineInk}); });
 const real = 'Your real resolution stays the same. ';
 $('apply').addEventListener('click', () => {
   set({now:[...$('mode').value.split(' × ').map(Number), parseInt($('rate').value)], tried:true});
