@@ -14,6 +14,22 @@ const demo = (() => {
     shield: '<path d="M12,2.5L20,5.5V11C20,16 16.5,19.8 12,21.5C7.5,19.8 4,16 4,11V5.5ZM12,8V15M9,12.3L12,15.3L15,12.3"/>',
     discord,
     book: '<path d="M12,6C9,4 6,4 2.5,4.5V18.5C6,18 9,18 12,20C15,18 18,18 21.5,18.5V4.5C18,4 15,4 12,6ZM12,6V20"/>',
+    monitor: '<path d="M3,4H21V16H3ZM12,16V20M8,20H16"/>',
+    ownSize: '<path d="M4,9V4H9M15,4H20V9M20,15V20H15M9,20H4V15M12,8.5V15.5M8.5,12H15.5"/>',
+    scaling: '<path d="M14,4H20V10M20,4L13.5,10.5M10,20H4V14M4,20L10.5,13.5"/>',
+    sliders: '<path d="M4,7H12M17,7H20M14.5,4.5A2.5,2.5 0 1 0 14.51,4.5M4,17H7M12,17H20M9.5,14.5A2.5,2.5 0 1 0 9.51,14.5"/>',
+    balance: '<path d="M12,3A5,5 0 1 0 12.01,3M8,10A5,5 0 1 0 8.01,10M16,10A5,5 0 1 0 16.01,10"/>',
+    picture: '<path d="M3,4H21V20H3ZM3,16.5L9,10.5L14,15.5L16.5,13L21,17.5M16,7A1.3,1.3 0 1 0 16.01,7"/>',
+    keyboard: '<path d="M3,6H21V18H3ZM7,10H7.01M12,10H12.01M17,10H17.01M8,14.5H16"/>',
+    power: '<path d="M12,3V11M7,5.8A8,8 0 1 0 17,5.8"/>',
+    info: '<path d="M12,3.5A8.5,8.5 0 1 0 12.01,3.5M12,11V16.5M12,7.7V7.71"/>',
+    person: '<path d="M12,3.5A4.2,4.2 0 1 0 12.01,3.5M4,20.5C4,16 7.5,14.2 12,14.2C16.5,14.2 20,16 20,20.5"/>',
+    tiles: '<path d="M4,4H10V10H4ZM14,4H20V10H14ZM4,14H10V20H4ZM14,14H20V20H14Z"/>',
+    shape: '<path d="M12,4.5A7.5,7.5 0 1 0 12.01,4.5M12,2V7M12,17V22M2,12H7M17,12H22"/>',
+    drop: '<path d="M12,3C12,3 5.5,10 5.5,14.5A6.5,6.5 0 0 0 18.5,14.5C18.5,10 12,3 12,3Z"/>',
+    outline: '<path d="M3,3H21V21H3ZM8.5,8.5H15.5V15.5H8.5Z"/>',
+    move: '<path d="M12,3V21M3,12H21M9.5,5.5L12,3L14.5,5.5M9.5,18.5L12,21L14.5,18.5M5.5,9.5L3,12L5.5,14.5M18.5,9.5L21,12L18.5,14.5"/>',
+    star: '<path class="solid" d="M12,3L14.7,9L21,9.6L16.2,13.9L17.6,20.3L12,17L6.4,20.3L7.8,13.9L3,9.6L9.3,9Z"/>',
   };
   const sign = (name, type) => `<svg class="${type}" viewBox="0 0 24 24" aria-hidden="true">${signs[name]}</svg>`;
   const tinted = (color, icon, title, text, links) => `<div class="card tint" style="--t:${color}">${sign(icon,'back')}<div class="top">${sign(icon,'sign')}<div><h3>${title}</h3><p>${text}</p></div></div><div class="foot">${links}</div></div>`;
@@ -32,7 +48,19 @@ const demo = (() => {
       <svg class="chart" viewBox="0 0 410 192" role="img" aria-label="${name}, the last 60 seconds">${[0,25,50,75,100].map(v => `<path class="grid" d="M40,${170-v*1.6}H400"/><text x="34" y="${174-v*1.6}" text-anchor="end">${v}%</text>`).join('')}${['60 s','45 s','30 s','15 s','now'].map((x,i) => `<text x="${40+i*90}" y="188" text-anchor="${i === 4 ? 'end' : 'middle'}">${x}</text>`).join('')}<polyline points="${values.map(at).join(' ')}"/><circle cx="400" cy="${170 - values[30]*1.6}" r="4"/></svg></div>`;
   };
   const firstSteps = steps => `<div class="card"><h3>First steps: ${steps.filter(x => x[3]).length} of 5</h3>${steps.map(([to,title,hint,done]) => `<button class="step" data-to="${to}"><i${done ? ' class="on"' : ''}>${done ? '<span class="sr">Done: </span>' : ''}</i><span>${title}<small>${hint}</small></span></button>`).join('')}</div>`;
-  return {card, covers, tinted, go, link, chart, firstSteps};
+  // A card with a round icon, a title, an optional line right under it and a faint big icon in the corner.
+  const dress = (box, icon, color) => {
+    const title = box.querySelector('h3'), text = title.nextElementSibling, head = document.createElement('div');
+    head.className = 'head';
+    head.innerHTML = sign(icon, 'sign') + '<div></div>';
+    title.before(head);
+    head.lastChild.append(title, ...(text?.tagName === 'P' ? [text] : []));
+    box.classList.add('section');
+    box.style.setProperty('--t', color);
+    box.insertAdjacentHTML('afterbegin', sign(icon, 'back'));
+  };
+
+  return {sign, dress, card, covers, tinted, go, link, chart, firstSteps};
 })();
 
 // The Account page in the demos of both apps. Nothing here touches a real account.
