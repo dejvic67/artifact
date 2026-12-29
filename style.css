@@ -69,6 +69,12 @@ nav .home-link{margin-right:auto}
 .modes b{border-radius:2px;background:var(--mint)}
 .modes strong{font-size:14px;font-weight:500}
 .modes small{font-size:13px;color:var(--soft)}
+.key-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:14px}
+.key-row button{flex:0 0 170px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.key-row .waits{border-color:var(--mint)}
+.box .wrong{color:#ff9a8f}
+.wrong:empty{display:none}
+.under{margin:20px 0 0;color:var(--soft)}
 .own+.box h3{font-size:19px;margin-bottom:4px}
 .box .bars{margin:14px 0 0;color:var(--ink)}
 .tiles button:hover,.tiles [aria-pressed=true]{border-color:var(--mint);color:var(--ink)}

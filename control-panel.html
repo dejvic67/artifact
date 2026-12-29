@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/control-panel.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <nav aria-label="Main">
@@ -141,7 +141,9 @@
           </div>
           <div>
             <div class="box"><h3>Behavior</h3><label class="check"><input type="checkbox" id="auto">Start with Windows</label><label class="check"><input type="checkbox" id="tray">Keep running in the tray when closed</label></div>
-            <div class="box"><h3>Shortcuts</h3><p><b>Ctrl + Alt + V</b><br>Turn colors on or off</p><p><b>Ctrl + Alt + C</b><br>Turn crosshair on or off</p><p><b>Ctrl + Alt + F12</b><br>Turn off both</p></div>
+            <div class="box"><h3>Shortcuts</h3><div id="keys"></div><p class="wrong" id="keyProblem" role="status"></p>
+              <p>Click a shortcut and press the new keys. Backspace removes it, Esc keeps the old one. In the app they work in games too.</p>
+              <div class="acts"><button type="button" id="resetKeys">Reset shortcuts</button></div></div>
           </div>
         </div>
       </div>
@@ -163,7 +165,7 @@
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor. With an NVIDIA graphics card you can also create your own, like 1440 × 1080, and stretch it without black bars. The old one comes back after 15 seconds unless you keep the new one.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. One button resets everything.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5"/></svg>Background</dt><dd>Puts the Artifact wallpaper on your Windows desktop. One button brings your own wallpaper back.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</dt><dd>Profiles remember your colors and crosshair, and you can share them as small files. The app can start with Windows and keep running in the tray next to the clock.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</dt><dd>Profiles remember your colors and crosshair, and you can share them as small files. Choose your own keyboard shortcuts. The app can start with Windows and keep running in the tray next to the clock.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2.5A3.75,3.75 0 1 0 10.01,2.5M3,18C3,14 6,12.3 10,12.3C14,12.3 17,14 17,18"/></svg>Account</dt><dd>One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.</dd></div>
   </dl>
 </section>
@@ -175,6 +177,7 @@
     <li><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>C</kbd></div>Turns the crosshair on or off</li>
     <li><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>F12</kbd></div>Turns off both colors and crosshair</li>
   </ul>
+  <p class="under">These are the shortcuts from the start. You can choose your own in Settings.</p>
 </section>
 
 <section class="band ask two" id="questions">
@@ -241,9 +244,11 @@ const ready = [
   {name:'Box', shape:'Square', len:9, ink:'#B7FF2A'},
 ].map(look => ({...plainLook, ...look}));
 const plainColors = {vib:0, con:0, bri:0, red:100, gre:100, blu:100};
+const plainKeys = {cross:'Ctrl + Alt + C', on:'Ctrl + Alt + V', both:'Ctrl + Alt + F12'};
+const keyRows = {cross:'Crosshair on or off', on:'Colors on or off', both:'Turn off both'};
 const take = keys => Object.fromEntries(Object.keys(keys).map(k => [k, s[k]]));
 let s = {
-  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[], scaling:0, scene:'Valley', mine:'', moveX:0, moveY:0,
+  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[], scaling:0, scene:'Valley', mine:'', moveX:0, moveY:0, keys:plainKeys, waiting:'',
   ...plainLook, ...plainColors,
   saved: [
     {name:'Circle', ...plainLook, shape:'Circle', ink:'#00FFFF', len:9},
@@ -375,6 +380,7 @@ function draw() {
   fill('home', home());
   if (focus?.startsWith('u-')) $(focus).focus({preventScroll:true});
   $('app').dataset.tab = s.tab;
+  fill('keys', Object.entries(keyRows).map(([id,name]) => `<div class="key-row"><span id="k-${id}-name">${name}</span><button type="button" id="k-${id}" data-key="${id}" aria-describedby="k-${id}-name"${id === s.waiting ? ' class="waits"' : ''}>${id === s.waiting ? 'Press the keys' : esc(s.keys[id]) || 'None'}</button></div>`).join(''));
   document.querySelector('.wall').hidden = !s.wall;
   for (const [id] of sections) {
     const on = id === s.tab;
@@ -463,6 +469,47 @@ for (const [form,field,list,keys] of [['saveCross','crossName','saved',plainLook
   });
 for (const box of document.querySelectorAll('[data-kind]'))
   box.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') say(`${e.target.textContent} works in the app. ${box.dataset.kind} are small files you can share with others.`); });
+
+// The same rules as in the app (Shortcut.cs).
+const alone = /^(F\d+|Insert|Home|End|Page Up|Page Down|Pause|Scroll Lock)$/;
+const taken = /^(Ctrl \+ [ACVXZYS]|Alt \+ (F4|Tab|Space|Escape)|Ctrl \+ Alt \+ Delete)$/;
+function keyName({key,code}) {
+  if (/^Numpad\d$/.test(code)) return 'Num ' + code.slice(6);
+  if (/^Digit\d$/.test(code)) return code.slice(5);
+  if (/^[a-z]$/i.test(key)) return key.toUpperCase();
+  if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+  return {PageUp:'Page Up', PageDown:'Page Down', ScrollLock:'Scroll Lock', ' ':'Space'}[key] ?? (key.length === 1 ? key.toUpperCase() : key);
+}
+const wait = id => { set({waiting:id}); if (id) $('k-'+id).focus({preventScroll:true}); };
+$('keys').addEventListener('click', e => {
+  const id = e.target.dataset.key;
+  if (!id) return;
+  $('keyProblem').textContent = '';
+  wait(s.waiting === id ? '' : id);
+});
+$('keys').addEventListener('keydown', e => {
+  const id = s.waiting;
+  if (!id || e.key === 'Tab') return;
+  e.preventDefault();
+  if (['Control','Alt','AltGraph','Shift','Meta'].includes(e.key)) return;
+  const held = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift'].filter(Boolean), name = keyName(e);
+  const wanted = [...held, name].join(' + ');
+  let problem = '', keys = s.keys;
+  if (!held.length && ['Backspace','Delete'].includes(name)) keys = {...keys, [id]:''};
+  else if (wanted !== 'Escape') {
+    if (e.metaKey) problem = 'Windows keeps shortcuts with the Windows key for itself.';
+    else if (!e.ctrlKey && !e.altKey && !alone.test(name)) problem = 'This key is needed for typing. Hold Ctrl or Alt with it, or use a key such as F8 or Insert.';
+    else if (taken.test(wanted)) problem = `${wanted} is needed in Windows and other programs. Choose another one.`;
+    else if (Object.entries(keys).some(([k,v]) => k !== id && v === wanted)) problem = `${wanted} already does something else here.`;
+    else keys = {...keys, [id]:wanted};
+  }
+  $('keyProblem').textContent = problem;
+  set({keys, waiting:''});
+  $('k-'+id).focus({preventScroll:true});
+});
+// Going elsewhere keeps the old one. Redrawing takes the focus for a moment too, so look a little later.
+$('keys').addEventListener('focusout', () => setTimeout(() => { if (s.waiting && document.activeElement?.id !== 'k-'+s.waiting) set({waiting:''}); }));
+$('resetKeys').addEventListener('click', () => { $('keyProblem').textContent = ''; set({keys:plainKeys}); });
 
 accountDemo($('acct'));
 const tabs = [...document.querySelectorAll('[role=tab]')];
