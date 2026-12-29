@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/tweaks.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <nav aria-label="Main">
@@ -29,7 +29,8 @@
   </div>
 
   <div class="tw" id="tw">
-    <div class="bar"><img src="img/tweaks.svg" width="44" height="44" alt=""><div role="tablist" aria-label="App sections" id="tabs"></div></div>
+    <div class="bar"><img src="img/tweaks.svg" width="44" height="44" alt=""><div role="tablist" aria-label="App sections" id="tabs"></div>
+      <span class="win"><a href="https://discord.gg/44qBZnQBjP" id="discord" aria-label="Join our Discord"></a><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5,6H10.5"/></svg><button type="button" id="max" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5,1.5H10.5V10.5H1.5Z"/></svg></button><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5,1.5L10.5,10.5M10.5,1.5L1.5,10.5"/></svg></span></div>
     <div role="tabpanel" id="panel"></div>
   </div>
   <p class="more"><b>This is only a preview, not the full version.</b> The files, sizes and programs in it are made up, and nothing changes on your PC. It has 55 of the app’s about 150 tweaks.</p>
@@ -45,48 +46,78 @@
   <div>
     <details open><summary>Can I undo the changes?</summary><p>Yes, tweaks and game settings switch back. Tweaks marked Careful can stop something from working, and their description says what. Deleted junk files don’t come back, so look at Show files first. Big files go to the Recycle Bin.</p></details>
     <details><summary>Does it turn off Windows protection?</summary><p>No. Windows protection and updates stay on.</p></details>
-    <details><summary>Does it change my games?</summary><p>No. Optimize only changes Windows. The app shows which settings to choose inside the game, and you set them yourself.</p></details>
-    <details><summary>Which games does it know?</summary><p>Fortnite, Valorant, Rainbow Six Siege and Counter-Strike 2. This is an early version and the Games section hasn’t been tested with real games yet.</p></details>
+    <details><summary>Does it change my games?</summary><p>Only its settings, and only when you press Optimize. The app changes values that are already in the game’s own settings file, while the game is closed. Undo puts them back. What it can’t change is marked By hand, and you set it in the game’s menu.</p></details>
+    <details><summary>Which games does it know?</summary><p>Fortnite, Valorant, Rainbow Six Siege, Counter-Strike 2, Minecraft, Apex Legends and Roblox. This is an early version and the Games section hasn’t been tested with every real game yet.</p></details>
   </div>
 </section>
 </main>
 <footer><span>Artifact Tweaks for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
-<script src="demo.js?v=2"></script>
+<script src="demo.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const icon = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
 const tabs = [
   ['home','Home','M3,9.5L10,3L17,9.5M5,8V17H8.5V12H11.5V17H15V8','Shows how busy your PC is and what to do first. Backups save the settings that tweaks change and bring them back later.'],
-  ['clean','Clean','M11.5,2L8.5,9M5,9H13L15,18H3ZM7,18V14M11,18V14','Finds temporary files, browser cache and other leftovers, and shows them before it deletes anything. It also finds your biggest files.'],
+  ['clean','Clean','M11.5,2L8.5,9M5,9H13L15,18H3ZM7,18V14M11,18V14','Fast clean removes temporary files and caches, Deep clean adds the Recycle Bin, old updates and logs. It also finds big files, old downloads and duplicates.'],
   ['startup','Startup','M10,2V9M5.5,5A7,7 0 1 0 14.5,5','Lists the programs that start with Windows. Turn off what you don’t need. The programs stay installed.'],
-  ['games','Games','M6,5.5H14C17.5,5.5 18.5,14.5 16.5,15.5C14.8,16.3 13.6,12.8 12.5,12.8H7.5C6.4,12.8 5.2,16.3 3.5,15.5C1.5,14.5 2.5,5.5 6,5.5ZM6.8,7.7V10.7M5.3,9.2H8.3M13,8.2V8.3M14.6,10V10.1','Pick a game and press Optimize. Windows gets ready for it, and next to it you see what to set in the game. Undo puts it back.'],
+  ['games','Games','M6,5.5H14C17.5,5.5 18.5,14.5 16.5,15.5C14.8,16.3 13.6,12.8 12.5,12.8H7.5C6.4,12.8 5.2,16.3 3.5,15.5C1.5,14.5 2.5,5.5 6,5.5ZM6.8,7.7V10.7M5.3,9.2H8.3M13,8.2V8.3M14.6,10V10.1','Pick one of seven games and press Optimize. It gets Windows ready and changes the settings inside the game too. Undo puts everything back.'],
   ['tweaks','Tweaks','M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5','About 150 switches in eight categories, from performance to privacy. Search finds any of them, and every switch works both ways.'],
   ['account','Account','M10,3A3.6,3.6 0 1 0 10.01,3M3,18C3,9.5 17,9.5 17,18','One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.'],
 ];
 // Made-up sizes in MB for the demo.
 const junk = [
   ['Temporary files','Left behind by apps, older than a day',1240],
-  ['Recycle Bin','Everything you deleted before',860],
   ['Browser cache','Passwords, history and logins stay',512],
+  ['App cache','Discord, Spotify, Teams, Slack and VS Code',386],
+  ['Game launcher cache','Steam, Epic Games, EA and Battle.net',274],
+  ['Windows web cache','Pages that apps loaded inside themselves',95],
+  ['Game logs','Notes that games write for their makers',61],
   ['Error reports','Records of crashed apps',38],
-  ['Windows leftovers','Old update files, system temporary files and error reports',690],
+  ['Recycle Bin','Everything you deleted before',860],
   ['Shader cache','Games build it again, so their next start is slower',420],
+  ['Windows leftovers','Old update files, system temporary files and error reports',690],
+  ['Windows logs','Records of updates and repairs, older than a week',67],
+  ['Memory dumps','Saved when Windows crashed. Keep them while someone looks into it',310],
+  ['Driver installers','Unpacked by NVIDIA and AMD setup, the drivers stay',740],
 ];
-const big = [['Old recording.mp4','4.2 GB'],['backup.zip','1.8 GB']];
-const programs = [['Music player',''],['Chat app',''],['Game launcher',''],['Windows Security notification icon','Protects this PC, keep it on']];
+const fast = 7;
+const kinds = {
+  big: ['Big files','Your largest files over 100 MB. Windows, programs and games are left out.'],
+  old: ['Old downloads','Files in Downloads that nobody has touched for three months.'],
+  same: ['Duplicates','The same file saved more than once in Downloads, Desktop, Documents, Pictures, Videos or Music. One of each always stays.'],
+};
+// Kind, name, folder, MB; the last value marks the copy that stays.
+const files = [
+  ['big','Old recording.mp4','C:\\Users\\player\\Videos',4200],
+  ['big','backup.zip','C:\\Users\\player\\Documents',1800],
+  ['old','setup-2024.exe','C:\\Users\\player\\Downloads',240],
+  ['old','wallpapers.zip','C:\\Users\\player\\Downloads',95],
+  ['same','Holiday.mp4','C:\\Users\\player\\Videos',620,1],
+  ['same','Holiday - Copy.mp4','C:\\Users\\player\\Desktop',620],
+];
+const programs = [['Music player','','note'],['Chat app','','chat'],['Game launcher','','play'],['Windows Security notification icon','Protects this PC, keep it on','shield']];
 const prepare = [
   ['Performance power plan','While the game runs, then your plan comes back.'],
   ['Game Mode','Windows puts the game first and holds back updates while you play.'],
   ['No game recording','Turns off clips and recording in Xbox Game Bar.'],
   ['Smoother windowed games','Less delay in DirectX 10 and 11 games that run in a window or borderless.'],
+  ['No notifications','No pop-ups and no notification center.'],
+  ['Calls don’t lower the sound','Game and music stay as loud during a call.'],
+  ['No key shortcuts for accessibility','Pressing Shift five times in a game doesn’t open a window.'],
+  ['No transparency','Solid taskbar and menus. Helps on slower graphics cards.'],
 ];
+// Picture, name and settings; the ones in the last object can only be set in the game's menu.
 const games = [
-  ['Fortnite','F','#3f6fd8,#8a4fd0',{'Window mode':'Fullscreen','Rendering mode':'Performance','V-Sync':'Off','3D resolution':'100 %','View distance':'Near','Textures and meshes':'Low','NVIDIA Reflex':'On + Boost'}],
-  ['Valorant','V','#5a2745,#c04a72',{'Display mode':'Fullscreen','Material, texture, detail':'Low','UI quality':'Low','VSync':'Off','Anti-aliasing':'None','Bloom, distortion, shadows':'Off','NVIDIA Reflex':'On + Boost'}],
-  ['Rainbow Six Siege','R6','#1f4a62,#3b8fb5',{'Texture quality':'Medium','LOD quality':'Very High','Shading quality':'Low','Shadow quality':'Medium','Reflections and VFX':'Low','Ambient occlusion':'Off','Lens effects, depth of field':'Off'}],
-  ['Counter-Strike 2','CS','#5c4320,#c98a38',{'Display mode':'Fullscreen','Boost player contrast':'Enabled','V-Sync':'Disabled','Global shadow quality':'High','Model / texture detail':'Low','Shader and particle detail':'Low','Ambient occlusion':'Disabled'}],
+  ['fortnite','Fortnite',{'Window mode':'Fullscreen','Rendering mode':'Performance','V-Sync':'Off','3D resolution':'100 %','View distance':'Near','Shadows':'Off','Textures':'Low','Effects, post processing':'Low','Meshes':'Low','Motion blur':'Off','NVIDIA Reflex':'On + Boost'},{}],
+  ['valorant','Valorant',{'Display mode':'Fullscreen','VSync':'Off','Material quality':'Low','Texture quality':'Low','Detail quality':'Low','UI quality':'Low','Bloom':'Off','Distortion':'Off','Cast shadows':'Off'},{'Anti-aliasing':'None','NVIDIA Reflex':'On + Boost'}],
+  ['siege','Rainbow Six Siege',{'Display mode':'Fullscreen','VSync':'Off','Shading quality':'Low','Reflection quality':'Low','Ambient occlusion':'Off','Lens effects':'Off','Depth of field':'Off'},{'Texture quality':'Medium','LOD quality':'Very High','Shadow quality':'Medium'}],
+  ['cs2','Counter-Strike 2',{'Display mode':'Fullscreen','V-Sync':'Disabled','NVIDIA Reflex':'On + Boost','Global shadow quality':'High','Model / texture detail':'Low','Shader detail':'Low','Particle detail':'Low','Ambient occlusion':'Disabled'},{'Boost player contrast':'Enabled'}],
+  ['minecraft','Minecraft',{'Render distance':'8 chunks','Simulation distance':'6 chunks','VSync':'Off','Max framerate':'Unlimited','Clouds':'Off','Particles':'Decreased','Entity shadows':'Off','Biome blend':'3 x 3','See-through leaves':'Off'},{}],
+  ['apex','Apex Legends',{'Display mode':'Fullscreen','V-Sync':'Disabled','Adaptive resolution':'Off','Ambient occlusion':'Disabled','Volumetric lighting':'Disabled','Dynamic spot shadows':'Disabled','Model detail':'Low','Impact marks':'Disabled','Ragdolls':'Low'},{'Texture streaming budget':'Medium','NVIDIA Reflex':'On + Boost'}],
+  ['roblox','Roblox',{'Graphics quality':'4 of 10','Maximum frame rate':'240'},{}],
 ];
+const looks = {Performance:['gauge','#8fa0ff'],Look:['palette','#d09bff'],Everyday:['sun','#7fc4ff'],Privacy:['eye','#b59bff'],System:['monitor','#7fd8ff'],Network:['globe','#8fb4ff'],Security:['lock','#a3b8ff'],Advanced:['code','#e0a0f0']};
 // Some of the tweaks: category, then name, what it does, remark.
 const tweaks = {
   Performance: [
@@ -163,8 +194,10 @@ const tweaks = {
 };
 const allTweaks = Object.entries(tweaks).flatMap(([category,list]) => list.map(t => [category,...t]));
 
-const s = {tab:'home', backup:null, usage:'CPU', seen:0, junk:[1,1,1,1,1,0], cleaned:[0,0,0,0,0,0], big:[0,0], gone:[0,0],
-  start:[1,1,1,1], game:0, prep:[1,1,1,1], done:[0,0,0,0], tweak:allTweaks.map((t,i) => i ? 0 : 1), category:'Performance', find:''};
+const s = {tab:'home', backup:null, usage:'CPU', seen:0, junk:junk.map((_,i) => +(i < fast)), cleaned:junk.map(() => 0),
+  kind:'big', searched:{big:1}, file:files.map(() => 0), gone:files.map(() => 0),
+  start:[1,1,1,1], game:0, prep:[1,1,1,1,0,1,0,0], ingame:games.map(g => Object.keys(g[2]).map(() => 1)), done:games.map(() => 0),
+  tweak:allTweaks.map((t,i) => i ? 0 : 1), category:'Performance', find:''};
 const size = mb => mb >= 1000 ? (mb/1000).toFixed(1) + ' GB' : mb + ' MB';
 const total = (list, on) => list.reduce((sum, v, i) => sum + (on[i] ? v : 0), 0);
 
@@ -173,7 +206,7 @@ const line = (group, i, [name, text], on, type, end = '', locked = false) =>
 const act = (id, name, main, off) => `<button id="${id}"${main ? ' class="main"' : ''}${off ? ' disabled' : ''}>${name}</button>`;
 const top = (title, text, buttons) => `<div class="banner"><h2>${title}</h2><p>${text}</p><div class="acts">${buttons}</div></div>`;
 
-const {card, tinted, go, link, chart, firstSteps} = demo;
+const {sign, card, tinted, go, link, chart, firstSteps} = demo;
 const covers = demo.covers({version:['#152052','#3f63d8'], notes:['#2f2a68','#5a46a8'], moon:'#f1e8ff', far:'#50479e', near:'#2c3076', review:['#2a1b5e','#a15bc9']});
 
 const pages = {
@@ -183,7 +216,7 @@ const pages = {
       ['home','Create a backup','Saves your settings for a rainy day.',s.backup],
       ['clean','Clean junk files','Frees space on your drive.',s.cleaned.some(Boolean)],
       ['startup','Check startup programs','See what opens with Windows.',s.seen],
-      ['games','Optimize a game','One click sets Windows for it.',s.done.some(Boolean)],
+      ['games','Optimize a game','Sets Windows and the game itself.',s.done.some(Boolean)],
       ['tweaks','Turn on a tweak','Pick what suits you.',s.tweak.some(Boolean)],
     ];
     return `<div class="banner"><h2>Welcome back!</h2><p>Here is how your PC is doing and what to do next.</p></div>
@@ -197,22 +230,39 @@ const pages = {
       ${card(covers.review,'Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div>`;
   },
   clean() {
-    const left = junk.map(([,,mb], i) => s.cleaned[i] ? 0 : mb), sum = total(left, s.junk);
-    return top(sum ? `${size(sum)} to clean` : 'Nothing to clean', 'Tick what you want to delete.', act('doClean','Clean',true,!sum)) +
-      `<div class="halves"><div><h3>Junk files</h3>${junk.map((j,i) => line('junk',i,j,s.junk[i],'tick',size(left[i]))).join('')}</div>
-      <div><h3>Big files</h3><p>Tick only what you know you don’t need.</p>${big.map(([n,mb],i) => s.gone[i] ? '' : line('big',i,[n,''],s.big[i],'tick',mb)).join('')}<div class="acts">${act('doBin','Move to Recycle Bin',false,!s.big.some(Boolean))}</div></div></div>`;
+    const left = junk.map(([,,mb], i) => s.cleaned[i] ? 0 : mb), all = left.reduce((a,b) => a + b), quick = total(left, junk.map((_,i) => i < fast)), sum = total(left, s.junk);
+    const rows = (from, to) => junk.slice(from, to).map((j,i) => line('junk',from+i,j,s.junk[from+i],'tick',size(left[from+i]))).join('');
+    const found = files.map((f,i) => [f,i]).filter(([f,i]) => f[0] === s.kind && !s.gone[i]), free = found.filter(([f]) => !f[4]);
+    const sumFound = size(free.reduce((n,[f]) => n + f[3], 0));
+    return `<div class="banner"><h2>${all ? size(all) + ' to clean' : 'Nothing to clean'}</h2><p>Files that Windows and apps no longer need.</p></div>
+      <div class="cards">${tinted('#7fc4ff','fast','Fast clean',`${size(quick)} of temporary files and caches. Safe any time.`,`<button id="fastClean"${quick ? '' : ' disabled'}>Fast clean${go}</button>`)}
+      ${tinted('#8fa0ff','deep','Deep clean',`${size(all)} with the Recycle Bin, shader cache, old updates and logs.`,`<button id="deepClean"${all ? '' : ' disabled'}>Deep clean${go}</button>`)}
+      ${tinted('#d09bff','drive',`${(118 + (total(junk.map(j => j[2]), s.cleaned))/1000).toFixed(1)} GB free`,'Drive C: is 75 % full of 476 GB.','<span class="fake">Windows storage settings</span>')}</div>
+      <div class="halves"><div class="card"><h3>Or choose yourself</h3><p>${size(sum)} ticked.</p><div class="acts">${act('doClean','Clean selected',true,!sum)}</div>
+        <h4>In a fast clean</h4>${rows(0,fast)}<h4>A deep clean adds</h4>${rows(fast)}</div>
+      <div class="card"><h3>Your files</h3><div class="cats">${Object.entries(kinds).map(([k,[name]]) => `<button data-kind="${k}" id="k-${k}" aria-pressed="${k === s.kind}">${name}</button>`).join('')}</div>
+        <p>${kinds[s.kind][1]}</p><div class="acts"><button id="search">Search</button></div>
+        ${!s.searched[s.kind] ? '' : !free.length ? '<p role="status">Nothing found.</p>' : `<p role="status">${s.kind === 'same' ? `${sumFound} in copies you don’t need twice.` : `${sumFound} found. Tick only what you know you don’t need.`}</p>
+        ${found.map(([[,name,folder,mb,stays],i]) => line('file',i,[name,(stays ? 'Stays · ' : '') + folder],s.file[i],'tick',size(mb),stays)).join('')}
+        <div class="acts">${act('doBin','Move to Recycle Bin',true,!found.some(([,i]) => s.file[i]))}${s.kind === 'big' ? '' : '<button id="tickAll">Tick all</button>'}</div>`}</div></div>`;
   },
   startup() {
     const n = s.start.filter(Boolean).length;
-    return top(`${n} ${n === 1 ? 'program starts' : 'programs start'} with Windows`, 'Turn off what you don’t need right after start. The programs stay installed.', '') +
-      programs.map((p,i) => line('start',i,p,s.start[i],'switch','',i === 3)).join('');
+    return `<div class="banner"><h2>${n} ${n === 1 ? 'program starts' : 'programs start'} with Windows</h2><p>Turn off what you don’t need right after start. The programs stay installed.</p></div>
+      <div class="cards pair">${tinted('#8fa0ff','power',`${n} on, ${programs.length - n} off`,'Fewer programs here mean a faster start.','<span class="fake">Look again</span>')}
+      ${tinted('#7fc4ff','store','Store apps','Apps from Microsoft Store have their switches in Windows.','<span class="fake">Open Windows settings</span>')}</div>
+      <div class="list">${programs.map((p,i) => line('start',i,p,s.start[i],'switch','',i === 3).replace('<span>',sign(p[2],'tile') + '<span>')).join('')}</div>`;
   },
   games() {
-    const [name,,,settings] = games[s.game], done = s.done[s.game];
-    return top(name, done ? 'Windows is ready for this game.' : 'Get Windows ready for this game.', act('doGame','Optimize',true,done || !s.prep.some(Boolean)) + act('undoGame','Undo',false,!done)) +
-      `<div class="games">${games.map(([n,short,colors],i) => `<button data-game="${i}" aria-pressed="${i === s.game}"><i style="background:linear-gradient(100deg,${colors})" aria-hidden="true">${short}</i>${n}</button>`).join('')}</div>
-      <div class="halves"><div><h3>What Windows will change</h3>${prepare.map((p,i) => line('prep',i,p,s.prep[i],'switch')).join('')}</div>
-      <div><h3>Set this in the game</h3><dl>${Object.entries(settings).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>`;
+    const [picture,name,auto,hand] = games[s.game], done = s.done[s.game];
+    return `<div class="scenery" style="background-image:url(img/game-${picture}.jpg)"></div>` +
+      top(name, done ? 'Ready to play. If it runs worse, press Undo and restart the PC.' : 'Not optimized yet.', act('doGame',sign('fast','bolt') + 'Optimize',true,done || !(s.prep.some(Boolean) || s.ingame[s.game].some(Boolean))) + act('undoGame','Undo',false,!done)) +
+      `<div class="games">${games.map(([p,n],i) => `<button data-game="${i}" aria-pressed="${i === s.game}" style="background-image:url(img/game-${p}.jpg)">${s.done[i] ? '<i aria-hidden="true"></i>' : ''}<span>${n}<small>${s.done[i] ? 'Optimized' : 'Installed'}</small></span></button>`).join('')}</div>
+      <div class="halves"><div class="card"><h3>In Windows</h3><p>Turn on what you want, then press Optimize.</p>${prepare.map((p,i) => line('prep',i,p,s.prep[i],'switch','',done)).join('')}</div>
+      <div class="card"><h3>In ${name}</h3><p>Optimize changes these in the game’s own file.${s.game < 2 ? ' The game can load others from your account again.' : ''}</p>
+        ${Object.entries(auto).map(([k,v],i) => line('ingame',i,[k,''],s.ingame[s.game][i],'switch',v,done)).join('')}
+        ${Object.entries(hand).map(([k,v]) => `<div class="line"><span>${k}</span><b>${v}</b><u>By hand</u></div>`).join('')}
+        <p>These values put smooth play first. If the game runs well, raise them one by one. After a change of graphics, the first loading can take longer.</p></div></div>`;
   },
   tweaks() {
     const n = s.tweak.filter(Boolean).length, words = s.find.toLowerCase().split(' ').filter(Boolean);
@@ -221,13 +271,21 @@ const pages = {
       ? words.every(w => t.slice(0,3).join(' ').toLowerCase().includes(w)) : t[0] === s.category);
     return `<div class="banner"><h2>${n} of ${allTweaks.length} tweaks on</h2><p>Every switch works both ways. Windows protection and updates stay on.</p>
       <div class="acts">${act('undoAll','Undo all changes',false,!n)}<input type="search" id="find" placeholder="Search tweaks" aria-label="Search tweaks" autocomplete="off"></div>
-      <div class="cats">${Object.keys(tweaks).map(c => `<button data-category="${c}" id="c-${c}" aria-pressed="${!words.length && c === s.category}">${c}</button>`).join('')}</div></div>
+      </div>
+      <div class="kinds">${Object.keys(tweaks).map(c => {
+        const own = allTweaks.map((t,i) => [t,i]).filter(([t]) => t[0] === c);
+        return `<button data-category="${c}" id="c-${c}" style="--t:${looks[c][1]}" aria-pressed="${!words.length && c === s.category}">${sign(looks[c][0],'sign')}<span>${c}<small>${own.filter(([,i]) => s.tweak[i]).length} of ${own.length} on</small></span></button>`;
+      }).join('')}</div>
       <div class="list">${found.map(([[,name,text,remark],i]) => line('tweak',i,[name,text + (remark ? `<em>${remark}</em>` : '')],s.tweak[i],'switch')).join('') || '<p>No tweak has this in its name or description.</p>'}</div>`;
   },
 };
 
 $('tabs').innerHTML = tabs.map(([id,name,d]) => `<button role="tab" id="t-${id}" aria-controls="panel">${icon(d)}${name}</button>`).join('');
 $('feat').innerHTML = tabs.map(([,name,d,text]) => `<div><dt>${icon(d)}${name}</dt><dd>${text}</dd></div>`).join('');
+
+$('discord').innerHTML = sign('discord', '');
+$('max').hidden = !document.fullscreenEnabled;
+$('max').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : $('tw').requestFullscreen());
 
 function open(tab) {
   s.tab = tab;
@@ -250,7 +308,15 @@ const actions = {
   doBackup() { s.backup = [...s.tweak]; },
   restore() { s.tweak = [...s.backup]; },
   doClean() { s.junk.forEach((on,i) => { if (on) s.cleaned[i] = 1; }); },
-  doBin() { s.big.forEach((on,i) => { if (on) { s.gone[i] = 1; s.big[i] = 0; } }); },
+  fastClean() { s.cleaned.fill(1, 0, fast); },
+  deepClean() { s.cleaned.fill(1); },
+  search() {
+    s.searched[s.kind] = 1;
+    // As in the app, the spare copies are ticked right away.
+    if (s.kind === 'same') files.forEach((f,i) => { if (f[0] === 'same' && !f[4]) s.file[i] = 1; });
+  },
+  tickAll() { files.forEach((f,i) => { if (f[0] === s.kind && !f[4]) s.file[i] = 1; }); },
+  doBin() { files.forEach((f,i) => { if (f[0] === s.kind && s.file[i]) { s.gone[i] = 1; s.file[i] = 0; } }); },
   doGame() { s.done[s.game] = 1; },
   undoGame() { s.done[s.game] = 0; },
   undoAll() { s.tweak.fill(0); },
@@ -258,7 +324,7 @@ const actions = {
 $('panel').addEventListener('change', e => {
   const {group,i} = e.target.dataset;
   if (!group) return;
-  s[group][i] = +e.target.checked;
+  (group === 'ingame' ? s.ingame[s.game] : s[group])[i] = +e.target.checked;
   draw();
 });
 $('panel').addEventListener('input', e => {
@@ -273,6 +339,7 @@ $('panel').addEventListener('click', e => {
   if (!b || s.tab === 'account') return;
   if (b.dataset.game) s.game = +b.dataset.game;
   if (b.dataset.category) { s.category = b.dataset.category; s.find = ''; }
+  if (b.dataset.kind) s.kind = b.dataset.kind;
   if (b.dataset.usage) s.usage = b.dataset.usage;
   if (b.dataset.to) open(b.dataset.to);
   actions[b.id]?.();
