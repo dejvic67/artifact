@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Version 0.1.0",
+    "date": "2026-12-30",
+    "size": "0.6 MB",
+    "notes": [
+      "One installer for both apps",
+      "Log in once, then open Artifact Tweaks or Artifact Control Panel",
+      "Downloads both apps and updates itself"
+    ]
+  }
+]

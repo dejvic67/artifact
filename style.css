@@ -225,6 +225,11 @@ form#remove{margin-top:24px}
 .card .key{color:var(--ink);font-weight:500;margin:16px 0}
 .text h2{font-size:22px;margin:32px 0 8px}
 .text p{max-width:68ch;color:var(--gray)}
+.steps{margin:28px 0 0;padding-left:1.3em;color:var(--gray)}.steps li{padding:4px 0}.steps li::marker{color:var(--mint);font-weight:700}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pick button{min-height:44px;padding:8px 16px;border:1px solid var(--edge);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.pick button:hover{border-color:var(--mint)}
+.pick [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--deep);font-weight:700}
 .log h2{font-size:24px;margin-bottom:8px}
 .log article{padding:18px 0;border-bottom:1px solid var(--line)}
 .log article:last-child{border:0}
