@@ -324,6 +324,21 @@ body.home{--glow:calc(50% + min(25vw,340px)) 330px}
 .halves h4{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--mint)}
 .acts+[role=status]{padding-top:8px}
 .halves .cats{margin:10px 0 12px}
+.tw .card>.cats{margin:0 0 10px}
+.tw .halves .card>.cats{margin:10px 0}
+.halves h3 b{float:right;font-size:14px;color:var(--mint)}
+.line span u{margin-left:4px}
+.tw .card .acts .fake{--t:var(--mint);margin-right:14px}
+.list .fake{flex:none;order:2;--t:var(--mint)}
+.pickrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 14px}
+.pickrow h3{font-size:16px}
+.pickrow p{font-size:14px;color:var(--soft)}
+.pickrow .main{min-height:44px;padding:8px 18px;border:0;border-radius:13px;background:var(--mint);color:var(--deep);font-weight:700}
+.line select{flex:0 0 164px;min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--field);font:inherit;font-size:14px;color:var(--ink)}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tw .map button{flex:1 1 150px;display:flex;flex-direction:column;align-items:flex-start;min-height:120px;padding:12px;border:1px solid var(--t);border-radius:12px;background:linear-gradient(150deg,color-mix(in srgb,var(--t) 62%,transparent),color-mix(in srgb,var(--t) 22%,transparent));color:var(--ink);font-weight:700;text-align:left}
+.tw .map button:disabled{opacity:.8}
+.map small{font-weight:400;font-size:13px}
 .tw .card .acts .main{border-color:var(--mint);background:var(--mint);color:var(--deep)}
 .line u{flex:none;padding:3px 9px;border-radius:9px;background:var(--field);font-size:12px;text-decoration:none;color:var(--soft)}
 .line>b{order:1}.line>u{order:2}
