@@ -1,0 +1,9 @@
+{
+  "name": "artifact",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {"command": "node cloudflare/build.mjs"},
+  "assets": {"directory": "dist", "binding": "ASSETS", "html_handling": "none"}
+}
