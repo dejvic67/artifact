@@ -1,5 +1,13 @@
 [
   {
+    "name": "Version 0.4.1",
+    "date": "2026-12-30",
+    "size": "83 MB",
+    "notes": [
+      "Our website has a new address, and updates come from there now"
+    ]
+  },
+  {
     "name": "Version 0.4.0",
     "date": "2026-12-30",
     "size": "83 MB",
