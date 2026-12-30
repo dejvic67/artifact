@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.2.0",
+    "date": "2026-12-30",
+    "size": "1 MB",
+    "notes": [
+      "New look: plain black with matte gold",
+      "See what each app does before you open it"
+    ]
+  },
+  {
     "name": "Version 0.1.0",
     "date": "2026-12-30",
     "size": "0.6 MB",

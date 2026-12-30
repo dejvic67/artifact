@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.1.0",
+    "date": "2026-12-30",
+    "size": "70 MB",
+    "notes": [
+      "New look: plain black with matte gold",
+      "Clean: your junk as a map of blocks, the bigger the block, the more space it takes. Click a block to clean it or keep it"
+    ]
+  },
+  {
     "name": "Version 0.0.14",
     "date": "2026-12-30",
     "size": "70 MB",
