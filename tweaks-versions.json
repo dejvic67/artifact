@@ -1,5 +1,16 @@
 [
   {
+    "name": "Version 0.0.14",
+    "date": "2026-12-30",
+    "size": "70 MB",
+    "notes": [
+      "Games: finds games and their settings in more places, can search the whole PC, or you choose the file",
+      "Games: pick Smooth, Balanced or Best look, or choose the value of each setting yourself",
+      "Clean: each browser and app on its own, and a search for installers, archives, videos and old screenshots",
+      "Clean: a map of what takes space on your drive, and a list of programs to uninstall"
+    ]
+  },
+  {
     "name": "Version 0.0.13",
     "date": "2026-12-29",
     "size": "70 MB",
