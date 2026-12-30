@@ -2,7 +2,8 @@
 // People log in with their Artifact account at Keygen; this service never sees a password, only a
 // token, and asks Keygen whose it is.
 const KEYGEN = 'https://api.keygen.sh/v1/accounts/44ac0de7-42af-4b14-9ce9-8bb62f657517';
-const SITE = 'https://dejvic67.github.io';
+// The second one is the old address; remove it once nobody opens the site there.
+const SITES = ['https://artifact.artifact-apps.workers.dev', 'https://dejvic67.github.io'];
 const APPS = ['control-panel', 'tweaks'];
 const PAGE = 20;
 const NICKNAME = /^(?=.{3,20}@)([a-z0-9]+(?:[._-][a-z0-9]+)*)@artifact\.invalid$/;
@@ -31,7 +32,8 @@ const hateful = text => {
 const reply = (status, body) => new Response(JSON.stringify(body), {status, headers: {
   'Content-Type': 'application/json',
   'Cache-Control': 'no-store',
-  'Access-Control-Allow-Origin': SITE,
+  'Access-Control-Allow-Origin': SITES[0],
+  'Vary': 'Origin',
   'Access-Control-Allow-Methods': 'GET, PUT, DELETE',
   'Access-Control-Allow-Headers': 'Authorization, Content-Type',
   'Access-Control-Max-Age': '86400',
@@ -166,11 +168,15 @@ async function handle(request, db) {
 
 export default {
   async fetch(request, env) {
+    let answer;
     try {
-      return await handle(request, env.DB);
+      answer = await handle(request, env.DB);
     } catch (e) {
       console.error(e);
-      return reply(503, {error: 'UNAVAILABLE'});
+      answer = reply(503, {error: 'UNAVAILABLE'});
     }
+    const origin = request.headers.get('Origin');
+    if (SITES.includes(origin) && answer.headers.has('Access-Control-Allow-Origin')) answer.headers.set('Access-Control-Allow-Origin', origin);
+    return answer;
   },
 };
