@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Version 0.2.1",
+    "date": "2026-12-30",
+    "size": "82 MB",
+    "notes": [
+      "First public version",
+      "Keyboard lighting with effects and, on some keyboards, a color for each key",
+      "Macros with delays and mouse clicks",
+      "Mouse settings, game profiles, game mode and a key test",
+      "Shows every connected keyboard and mouse. What it can change depends on the model"
+    ]
+  }
+]

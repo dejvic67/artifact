@@ -173,3 +173,8 @@ nav{gap:0 16px}
 nav a:not(.logo):not(.keep){display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.picture{display:block;width:100%;height:auto;border:1px solid var(--edge);border-radius:22px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.pair figure{margin:0}
+.pair figcaption{margin-top:12px;color:var(--soft)}
+@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}.picture{border-radius:12px}}

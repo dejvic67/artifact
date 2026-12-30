@@ -1,5 +1,15 @@
 [
   {
+    "name": "Version 0.3.0",
+    "date": "2026-12-30",
+    "size": "1 MB",
+    "notes": [
+      "New app: Artifact Gaming",
+      "The links in the top right corner react everywhere, not only below their text",
+      "Downloads from the website's new address"
+    ]
+  },
+  {
     "name": "Version 0.2.0",
     "date": "2026-12-30",
     "size": "1 MB",
