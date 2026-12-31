@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.4.0",
+    "date": "2026-12-31",
+    "size": "1 MB",
+    "notes": [
+      "Nothing downloads by itself any more: press Download at the app you want",
+      "If you close the loader during a download, it goes on the next time you open it"
+    ]
+  },
+  {
     "name": "Version 0.3.0",
     "date": "2026-12-30",
     "size": "1 MB",
