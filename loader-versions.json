@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.5.0",
+    "date": "2027-01-01",
+    "size": "1 MB",
+    "notes": [
+      "New look: dark graphite, and each app in its own color",
+      "The previous version is removed more reliably after an update"
+    ]
+  },
+  {
     "name": "Version 0.4.0",
     "date": "2026-12-31",
     "size": "1 MB",

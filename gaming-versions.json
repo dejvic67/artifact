@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.3.0",
+    "date": "2027-01-01",
+    "size": "82 MB",
+    "notes": [
+      "New look: dark graphite with red, rounded panels and a new font",
+      "Lighting: the keyboard and all effects side by side with colors and dials"
+    ]
+  },
+  {
     "name": "Version 0.2.1",
     "date": "2026-12-30",
     "size": "82 MB",

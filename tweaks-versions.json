@@ -1,5 +1,14 @@
 [
   {
+    "name": "Version 0.2.0",
+    "date": "2027-01-01",
+    "size": "70 MB",
+    "notes": [
+      "New look: dark graphite with blue-violet, rounded panels and a new font",
+      "Clean, Games and Tweaks are clearer, everything in separate cards"
+    ]
+  },
+  {
     "name": "Version 0.1.1",
     "date": "2026-12-30",
     "size": "70 MB",

@@ -1,5 +1,15 @@
 [
   {
+    "name": "Version 0.5.0",
+    "date": "2027-01-01",
+    "size": "83 MB",
+    "notes": [
+      "New look: dark graphite with turquoise, rounded panels and a new font",
+      "Home: your picture, crosshair, colors and resolution in one place, with switches",
+      "Colors: a line you drag between before and after, and round dials"
+    ]
+  },
+  {
     "name": "Version 0.4.1",
     "date": "2026-12-30",
     "size": "83 MB",
