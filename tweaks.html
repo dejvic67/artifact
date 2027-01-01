@@ -6,9 +6,9 @@
 <meta name="description" content="Artifact Tweaks cleans up your PC, manages startup programs and gets Windows ready for games. For Windows 10 and 11.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/tweaks.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Lexend:wght@400;500;700&family=Sora:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Lexend:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css?v=26">
-<link rel="stylesheet" href="demo.css?v=1">
+<link rel="stylesheet" href="demo.css?v=2">
 </head>
 <body>
 <nav aria-label="Main">
@@ -55,7 +55,7 @@
 </section>
 </main>
 <footer><span>Artifact Tweaks for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
-<script src="demo.js?v=4"></script>
+<script src="demo.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -91,7 +91,7 @@ const junk = [
 ];
 // Places in the list above.
 const groups = {Windows:[0,1,2,10,11,12,13,14,15], Apps:[3,4,5,6,7,8,16], Games:[9,17]};
-const shades = {Windows:'#e6bf74', Apps:'#b08d54', Games:'#74603d'};
+const shades = {Windows:'#8583ff', Apps:'#5a58c2', Games:'#3e3d80'};
 const groupOf = i => Object.keys(groups).find(g => groups[g].includes(i));
 const fast = 10;
 const kinds = {
@@ -279,7 +279,7 @@ function cleanJunk() {
   const share = g => size(picked.reduce((n,[mb,i]) => n + (groupOf(i) === g ? mb : 0), 0));
   return `<div class="clean">${left.length ? map(left.map(([mb]) => Math.max(mb, all/(phone.matches ? 22 : 40))), (n, tight) => {
     const [mb,i] = left[n], g = groupOf(i);
-    return `<label${tight ? ' class="tight"' : ''} title="${junk[i][1]}" style="--c:${shades[g]}${g === 'Games' ? ';--t:var(--ink)' : ''}">${junk[i][0]}<small>${size(mb)}</small><input type="checkbox" class="tick" id="junk-${i}" data-group="junk" data-i="${i}"${s.junk[i] ? ' checked' : ''}></label>`;
+    return `<label${tight ? ' class="tight"' : ''} title="${junk[i][1]}" style="--c:${shades[g]}${g === 'Windows' ? '' : ';--t:var(--ink)'}">${junk[i][0]}<small>${size(mb)}</small><input type="checkbox" class="tick" id="junk-${i}" data-group="junk" data-i="${i}"${s.junk[i] ? ' checked' : ''}></label>`;
   }) : '<div class="map none"><h3>Nothing to clean</h3><p>This PC is tidy.</p></div>'}
     <div class="sum-up"><div class="big">${size(sum)}</div><p>will be cleaned, ${picked.length} of ${left.length} picked</p>
       <div class="seg">${['Fast','Deep','My pick'].map(m => `<button type="button" data-mode="${m}" id="m-${m[0]}" aria-pressed="${m === s.mode}">${m}</button>`).join('')}</div>
@@ -294,10 +294,10 @@ function cleanFiles() {
   const sum = looked.reduce((n,k) => n + of(k).reduce((m,[f]) => m + (f[4] ? 0 : f[3]), 0), 0);
   return parted(sum ? size(sum) + ' to look through' : 'Your own files', 'Nothing is deleted for good. What you pick goes to the Recycle Bin.') + `
     <div class="seg named-too">${Object.entries(kinds).map(([k,[name]]) => `<button type="button" data-kind="${k}" id="k-${k}" aria-pressed="${k === s.kind}">${name}<small>${s.searched[k] ? spare(k) : 'Not searched yet'}</small></button>`).join('')}</div>
-    <h3>${kinds[s.kind][0]}</h3><p>${kinds[s.kind][1]}</p><div class="acts below">${act('search','Search')}</div>
+    <div class="box"><h3>${kinds[s.kind][0]}</h3><p>${kinds[s.kind][1]}</p><div class="acts below">${act('search','Search')}</div>
     ${!s.searched[s.kind] ? '' : !free.length ? '<p class="below" role="status">Nothing found.</p>' : `<p class="below" role="status">${s.kind === 'same' ? `${spare('same')} in copies you don’t need twice.` : `${spare(s.kind)} found. Tick only what you know you don’t need.`}</p>
     <div class="list below">${found.map(([[,name,folder,mb,stays],i]) => line('file',i,[name,(stays ? 'Stays · ' : '') + folder],s.file[i],'tick',size(mb),stays)).join('')}</div>
-    <div class="acts below">${act('doBin','Move to Recycle Bin',true,!found.some(([,i]) => s.file[i]))}${['big','pack','film'].includes(s.kind) ? '' : act('tickAll','Tick all')}</div>`}`;
+    <div class="acts below">${act('doBin','Move to Recycle Bin',true,!found.some(([,i]) => s.file[i]))}${['big','pack','film'].includes(s.kind) ? '' : act('tickAll','Tick all')}</div>`}</div>`;
 }
 function cleanSpace() {
   const here = s.way.reduce((folder,i) => folder[2][i], drive);
@@ -305,7 +305,7 @@ function cleanSpace() {
     <div class="acts">${act('back','Back',false,!s.way.length)}</div>
     ${map(here[2].map(([,amount]) => amount), (i, tight) => {
       const [name,amount,inner] = here[2][i];
-      return `<button type="button" data-into="${i}"${tight ? ' class="tight"' : ''} style="--c:${i ? '#57504a' : 'var(--mint)'}${i ? ';--t:var(--ink)' : ''}"${inner ? '' : ' disabled'}>${name}<small>${amount} GB</small></button>`;
+      return `<button type="button" data-into="${i}"${tight ? ' class="tight"' : ''} style="--c:${i ? '#4c4b8f' : 'var(--mint)'}${i ? ';--t:var(--ink)' : ''}"${inner ? '' : ' disabled'}>${name}<small>${amount} GB</small></button>`;
     })}
     <p class="below">Click a part to look inside. This only shows what is where, nothing can be deleted here.</p>`;
 }

@@ -26,7 +26,17 @@ const demo = (() => {
     ${part('Newest version','New versions install by themselves when the app starts.',link(news,'Read'))}
     ${part('Patch Notes','All versions and what changed in them.',link(news,'Read'))}
     ${part('Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div>`;
-  return {discord, go, part, home};
+  /** Three small live charts, as Control Panel has them. */
+  const charts = () => `<div class="cols thirds">${Object.values(usage).map(([name, values, text]) => {
+    const points = values.map((v,i) => `${(i*10/3).toFixed(1)},${100 - v}`).join(' '), [big, ...more] = text(values[30]).split(' ');
+    return `<div class="box live"><p>${name}</p><div class="big">${big} <small>${more.join(' ').replace(' in use','')}</small></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 ${points} 100,100"/><polyline points="${points}"/></svg></div>`;
+  }).join('')}</div>`;
+  const rest = ({steps, guide, news}) => `<div class="cols thirds">${firstSteps(steps)}<div>
+    ${part('Newest version','New versions install by themselves when the app starts.',link(news,'Read'))}
+    ${part('Need help?','Ask us on our Discord server.',link('https://discord.gg/44qBZnQBjP','Open Discord'))}</div><div>
+    ${part('How to use it','Every section explained in a minute.',link(guide,'Open guide'))}
+    ${part('Write a Review','Tell others how the app works for you.',link('vouches.html','Write'))}</div></div>`;
+  return {discord, go, part, home, charts, rest};
 })();
 
 // The Account page in the demos of both apps. Nothing here touches a real account.

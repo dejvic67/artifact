@@ -6,9 +6,9 @@
 <meta name="description" content="Artifact Control Panel changes the colors of your whole screen, draws a crosshair and switches resolution. For Windows 10 and 11.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/control-panel.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Lexend:wght@400;500;700&family=Sora:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Lexend:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css?v=26">
-<link rel="stylesheet" href="demo.css?v=1">
+<link rel="stylesheet" href="demo.css?v=2">
 </head>
 <body>
 <nav aria-label="Main">
@@ -39,19 +39,18 @@
     </div>
     <div>
       <div id="p-home" role="tabpanel" aria-labelledby="t-home">
-        <div class="banner"><h2>Welcome back!</h2><p>Your crosshair, resolution and colors in one place.</p></div>
         <div id="home"></div>
       </div>
       <div id="p-cross" role="tabpanel" aria-labelledby="t-cross">
         <div class="cols shown">
           <div class="stay">
-            <div class="scene" id="scene1"><svg class="aim" id="aim" viewBox="-230 -230 460 460" aria-hidden="true"></svg><p>Real size, the same as on your monitor</p></div>
-            <div class="thumbs" id="scenes" role="group" aria-label="Picture behind the crosshair"></div>
-            <div class="acts"><button type="button" id="mine">Use my screenshot</button></div><input type="file" id="file" accept="image/*" aria-label="My screenshot" hidden>
-          </div>
-          <div>
-            <div class="titled"><h2>Crosshair</h2><input type="checkbox" class="switch" id="cross" aria-label="Show crosshair"></div>
+            <div class="scene" id="scene1"><svg class="aim" id="aim" viewBox="-230 -230 460 460" aria-hidden="true"></svg><p>Real size, the same as on your monitor</p>
+              <div class="over"><div class="thumbs" id="scenes" role="group" aria-label="Picture behind the crosshair"></div><button type="button" id="mine">Use my screenshot</button></div></div>
             <div class="shapes" id="shapes" role="group" aria-label="Shape"></div>
+            <input type="file" id="file" accept="image/*" aria-label="My screenshot" hidden>
+          </div>
+          <div class="side">
+            <div class="titled"><h2>Crosshair</h2><input type="checkbox" class="switch" id="cross" aria-label="Show crosshair"></div>
             <div class="colors" data-color="ink"><div class="inks" id="inks" role="group" aria-label="Color"></div><button type="button" class="any" aria-expanded="false">Any color</button></div>
             <div id="crossRows"></div>
             <label class="check"><span>Same size in all directions</span><input type="checkbox" class="switch" id="same"></label>
@@ -112,19 +111,17 @@
         </div>
       </div>
       <div id="p-col" role="tabpanel" aria-labelledby="t-col">
-        <div class="cols shown">
-          <div class="stay"><div class="scene" id="scene2"></div><p class="below">A test picture. In the app the colors change the whole screen, on all your monitors. Here they only change the pictures on this page.</p></div>
-          <div>
-            <div class="titled"><h2>Colors</h2><input type="checkbox" class="switch" id="on" aria-label="Change screen colors"></div>
-            <div class="box"><h3>Picture</h3><p>How strong and how bright everything looks.</p><div id="pictureRows"></div></div>
-            <div class="box"><h3>Color balance</h3><p>More or less of each color.</p><div id="balanceRows"></div><div class="acts"><button type="button" id="reset">Reset values</button></div></div>
-          </div>
+        <div class="scene parted" id="scene2"><div class="before" id="before"></div><b style="left:12px">Before</b><b style="right:12px">After</b><input type="range" id="part" min="2" max="98" value="50" aria-label="Line between before and after"><i></i></div>
+        <div class="cols thirds">
+          <div class="box"><div class="titled"><h2>Colors</h2><input type="checkbox" class="switch" id="on" aria-label="Change screen colors"></div><p>In the app this changes the whole screen, on all your monitors. Here it only changes the pictures on this page.</p><div class="acts below"><button type="button" class="main" id="keep">Save profile</button><button type="button" id="reset">Reset values</button></div></div>
+          <div class="box" id="pictureRows"></div>
+          <div class="box" id="balanceRows"></div>
         </div>
       </div>
       <div id="p-bg" role="tabpanel" aria-labelledby="t-bg">
         <div class="cols shown">
           <div class="scene stay" id="desk"><div class="wall"><img src="img/control-panel.svg" width="110" height="110" alt=""></div></div>
-          <div>
+          <div class="side">
             <h2>Background</h2><p class="below">A wallpaper for your desktop, on all your monitors. Your own one comes back with one click.</p>
             <div class="acts below"><button class="main full" id="wall">Set as wallpaper</button><button class="full" id="unwall">Restore my wallpaper</button></div>
             <div class="box below"><h3>Good to know</h3><p>The wallpaper stays after you quit the app. If you use a slideshow or Windows Spotlight, only the current picture is restored. Turn the slideshow back on in Windows settings.</p></div>
@@ -166,7 +163,7 @@
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5,9.5L10,3L17.5,9.5M4.5,8V17H8V12H12V17H15.5V8"/></svg>Home</dt><dd>First steps, a short guide, help on Discord and a live chart of your processor, graphics card and memory. Press F11 and the app covers the whole monitor.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,3.5A6.5,6.5 0 1 0 10.01,3.5M10,1V6M10,14V19M1,10H6M14,10H19"/></svg>Crosshair</dt><dd>A crosshair on your main monitor in 10 shapes, with ready-made looks to start from. Choose any color, set its size, outline, rotation and position, save your own, or import one from someone else.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V14H2ZM10,14V18M6.5,18H13.5"/></svg>Resolution</dt><dd>Resolution and refresh rate for each monitor. With an NVIDIA graphics card you can also create your own, like 1440 × 1080, and stretch it without black bars. The old one comes back after 15 seconds unless you keep the new one.</dd></div>
-    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. One button resets everything.</dd></div>
+    <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2C10,2 4,8.5 4,12.5A6,6 0 0 0 16,12.5C16,8.5 10,2 10,2ZM7,12.5A3,3 0 0 0 10,15.5"/></svg>Colors</dt><dd>Vibrance, contrast, brightness and the strength of red, green and blue. A line in the picture shows before and after.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,3H18V17H2ZM2,14L7,9L11,13L13.5,10.5L18,15M13.5,5.5A1,1 0 1 0 13.51,5.5"/></svg>Background</dt><dd>Puts the Artifact wallpaper on your Windows desktop. One button brings your own wallpaper back.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2,4.5H9M13,4.5H18M11,2.5A2,2 0 1 0 11.01,2.5M2,10H5M9,10H18M7,8A2,2 0 1 0 7.01,8M2,15.5H11M15,15.5H18M13,13.5A2,2 0 1 0 13.01,13.5"/></svg>Settings</dt><dd>Profiles remember your colors and crosshair, and you can share them as small files. Choose your own keyboard shortcuts. The app can start with Windows and keep running in the tray next to the clock.</dd></div>
     <div><dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10,2.5A3.75,3.75 0 1 0 10.01,2.5M3,18C3,14 6,12.3 10,12.3C14,12.3 17,14 17,18"/></svg>Account</dt><dd>One account opens all Artifact apps and this website. Change your nickname, sign out or leave a vouch.</dd></div>
@@ -200,7 +197,7 @@
 </main>
 <footer><span>Artifact Control Panel for Windows 10 and 11</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
 
-<script src="demo.js?v=4"></script>
+<script src="demo.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -223,7 +220,7 @@ const sliders = {
   balanceRows: [['red','Red',50,150,' %'],['gre','Green',50,150,' %'],['blu','Blue',50,150,' %']],
 };
 const shapes = ['Cross','+ dot','T','X','Arrow','Dot','Round','Circle','○ + dot','Square'];
-// These start in the middle, so the gold part goes from there.
+// These start in the middle, so the colored part goes from there.
 const fromMiddle = ['moveX','moveY','vib','con','bri','red','gre','blu'];
 const hasArms = shape => ['Cross','+ dot','T','X'].includes(shape);
 const hasDot = shape => ['+ dot','Dot','Round','○ + dot'].includes(shape);
@@ -253,7 +250,7 @@ const plainKeys = {cross:'Ctrl + Alt + C', on:'Ctrl + Alt + V', both:'Ctrl + Alt
 const keyRows = {cross:'Crosshair on or off', on:'Colors on or off', both:'Turn off both'};
 const take = keys => Object.fromEntries(Object.keys(keys).map(k => [k, s[k]]));
 let s = {
-  tab:'home', usage:'CPU', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[], scaling:0, scene:'Valley', mine:'', moveX:0, moveY:0, keys:plainKeys, waiting:'',
+  tab:'home', on:true, cross:true, wall:false, auto:false, tray:true, tried:false, now:[1920,1080,60], owned:[], scaling:0, scene:'Valley', mine:'', moveX:0, moveY:0, keys:plainKeys, waiting:'',
   ...plainLook, ...plainColors,
   saved: [
     {name:'Circle', ...plainLook, shape:'Circle', ink:'#00FFFF', len:9},
@@ -302,19 +299,39 @@ function aim({shape,ink,len,same,hei,thi,gap,dot,rot,opa,outline,line,lineInk}) 
 const tile = (look,name,i,on) => `<button type="button" data-i="${i}"${on === undefined ? '' : ` aria-pressed="${on}"`}><svg viewBox="-26 -26 52 52" aria-hidden="true">${aim(look)}</svg><span>${esc(name)}</span></button>`;
 
 $('tabs').innerHTML = sections.map(([id,name]) => `<button role="tab" id="t-${id}" aria-controls="p-${id}">${name}</button>`).join('');
-for (const [box, rows] of Object.entries(sliders))
+for (const [box, rows] of Object.entries(sliders).filter(([box]) => box !== 'pictureRows'))
   $(box).innerHTML = rows.map(([id,name,min,max]) => `<div class="row"><label for="${id}">${name}</label><output id="${id}-out" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
-for (const [id,name] of [['scene1','valley'],['scene2','valley'],['desk','valley']])
-  $(id).insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 1400 980" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A scene like in a game"><image href="img/scene-${name}.jpg" width="1400" height="980" preserveAspectRatio="xMidYMid slice" filter="url(#fx)"/></svg>`);
+const landscape = filter => `<svg viewBox="0 0 1400 980" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A scene like in a game"><image href="img/scene-valley.jpg" width="1400" height="980" preserveAspectRatio="xMidYMid slice"${filter ? ' filter="url(#fx)"' : ''}/></svg>`;
+for (const id of ['scene1','scene2','desk']) $(id).insertAdjacentHTML('afterbegin', landscape(true));
+$('before').innerHTML = landscape(false);
+$('part').addEventListener('input', e => $('scene2').style.setProperty('--at', e.target.value + '%'));
+// The dials turn with a pull to the side or up; the arrow keys work too. Under each is a usual slider.
+$('pictureRows').innerHTML = sliders.pictureRows.map(([id,name,min,max]) => `<div class="dial"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${arc(0,1)}"/><path class="lit"/><circle r="7"/></svg><output id="${id}-out" for="${id}"></output><label for="${id}">${name}</label><input type="range" id="${id}" min="${min}" max="${max}"></div>`).join('');
+for (const input of $('pictureRows').querySelectorAll('input')) {
+  const turn = e => {
+    const box = input.getBoundingClientRect(), angle = Math.atan2(e.clientX - box.left - box.width/2, box.top + box.height/2 - e.clientY) * 180 / Math.PI;
+    let at = Math.max(0, Math.min(1, .5 + angle/270));
+    const now = (input.value - input.min) / (input.max - input.min);
+    if (now > .9 && at < .3) at = 1; else if (now < .1 && at > .7) at = 0;
+    set({[input.id]: Math.round(+input.min + at * (input.max - input.min))});
+  };
+  input.addEventListener('pointerdown', e => { e.preventDefault(); input.focus({preventScroll:true}); input.setPointerCapture(e.pointerId); turn(e); });
+  input.addEventListener('pointermove', e => { if (input.hasPointerCapture(e.pointerId)) turn(e); });
+  input.addEventListener('dblclick', () => set({[input.id]: 0}));
+}
+['#22c7c7,#ff5050','#d858e0,#3fce6c','#e8d23c,#4a7dff'].forEach((c,i) => { const [from,to] = c.split(','); $('balanceRows').querySelectorAll('input')[i].style.cssText = `--from:${from};--to:${to}`; });
 const swatches = colors => Object.entries(colors).map(([name,hex]) => `<button type="button" style="--c:${hex}" data-ink="${hex}" aria-label="${name}" title="${name}"></button>`).join('');
 $('inks').innerHTML = swatches(inks);
 $('lineInks').innerHTML = swatches(lineInks);
 for (const box of document.querySelectorAll('[data-kind]'))
   box.innerHTML = ['Import','Export','Open folder'].map(n => `<button type="button">${n}</button>`).join('');
 
+// A part of the ring of a dial, from 0 to 1. It is open at the bottom.
+function spot(at) { const a = (at - .5) * 1.5 * Math.PI; return [Math.sin(a)*43, -Math.cos(a)*43].map(n => n.toFixed(2)); }
+function arc(from, to) { return `M${spot(from)}A43,43 0 ${(to - from) * 270 > 180 ? 1 : 0} 1 ${spot(to)}`; }
 const say = text => { $('hint').textContent = text; };
 
-const {discord, go, part} = demo;
+const {discord, go} = demo;
 function home() {
   const n = s.profiles.length;
   const steps = [
@@ -324,8 +341,16 @@ function home() {
     ['bg','Change the wallpaper','One click, and one click back.',s.wall],
     ['set','Save a profile','Keeps your setup and shares it.',n > 0],
   ];
-  const own = part(`${n} ${n === 1 ? 'profile' : 'profiles'}`, 'Remembers your crosshair and colors.', go('data-to="set"', 'Open profiles'));
-  return demo.home({current:s.usage, steps, own, guide:'#features', news:'download.html#control-panel'});
+  const tuned = Object.keys(plainColors).some(k => s[k] !== plainColors[k]);
+  const toggle = (id, label) => `<input type="checkbox" class="switch" data-toggle="${id}" aria-label="${label}"${s[id] ? ' checked' : ''}>`;
+  const hero = `<div class="now-on">${landscape(true)}${s.cross ? `<svg class="aim" viewBox="-230 -230 460 460" aria-hidden="true">${aim(s)}</svg>` : ''}<div>
+    <h2>Welcome back!</h2><p>Your crosshair, resolution and colors in one place.</p>
+    <dl><dt>Crosshair</dt><dd>${esc(s.shape)}${hasLines(s.shape) ? `, ${s.len} px` : ''}</dd><dd>${toggle('cross','Show crosshair')}</dd>
+    <dt>Colors</dt><dd>${tuned ? 'Changed' : 'No change'}</dd><dd>${toggle('on','Change screen colors')}</dd>
+    <dt>Resolution</dt><dd>${s.now[0]} × ${s.now[1]}, ${s.now[2]} Hz</dd></dl>
+    <div class="acts"><button type="button" class="main" data-to="cross">Edit crosshair</button><button type="button" class="glass" data-to="col">Edit colors</button></div></div></div>`;
+  const list = `<div class="box"><div class="use"><h3>${n} ${n === 1 ? 'profile' : 'profiles'}</h3>${go('data-to="set"', 'Open all')}</div>${s.profiles.slice(0,4).map((p,i) => `<button type="button" class="mine-too" data-use="${i}"><svg viewBox="-27 -22 54 44" aria-hidden="true">${aim(p)}</svg><span>${esc(p.name)}<small>${Object.keys(plainColors).some(k => p[k] !== plainColors[k]) ? 'Own colors' : 'No change'}</small></span></button>`).join('')}</div>`;
+  return `<div class="cols wide">${hero}${list}</div>${demo.charts()}${demo.rest({steps, guide:'#features', news:'download.html#control-panel'})}`;
 }
 
 const start = [1920,1080,60];
@@ -366,6 +391,13 @@ function draw() {
     $(id).style.setProperty('--a', from ? at(Math.min(from, now)) : '0px');
     $(id).style.setProperty('--b', at(Math.max(from, now)));
     $(id+'-out').textContent = s[id] + unit;
+    if (id in {vib:1,con:1,bri:1}) {
+      const [, lit, dot] = $(id).parentElement.firstChild.children, [x,y] = spot(now);
+      lit.setAttribute('d', now === .5 ? '' : arc(Math.min(.5, now), Math.max(.5, now)));
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      if (s[id] > 0) $(id+'-out').textContent = '+' + s[id];
+    }
   }
   for (const id of ['on','cross','same','outline','auto','tray']) $(id).checked = s[id];
   fill('shapes', shapes.map((n,i) => tile({...plainLook, shape:n, ink:'currentColor', len:['Circle','○ + dot','Square'].includes(n) ? 11 : 9, dot:hasLines(n) ? 4 : 8, outline:false}, n, i, n === s.shape)).join(''));
@@ -377,9 +409,7 @@ function draw() {
   $('nowMore').textContent = `${s.now[2]} Hz, ${ratio(...s.now)}`;
   $('restore').disabled = same(s.now, start);
   fill('owned', s.owned.map((m,i) => `<li><span>${m[0]} × ${m[1]}, ${m[2]} Hz</span><button type="button" data-use="${i}">Use</button><button type="button" data-drop="${i}">Delete</button></li>`).join('') || '<li><span>None yet. The ones you keep show up here.</span></li>');
-  const focus = document.activeElement?.id;
   fill('home', home());
-  if (focus?.startsWith('u-')) $(focus).focus({preventScroll:true});
   $('app').dataset.tab = s.tab;
   fill('keys', Object.entries(keyRows).map(([id,name]) => `<div class="key-row"><span id="k-${id}-name">${name}</span><button type="button" id="k-${id}" data-key="${id}" aria-describedby="k-${id}-name"${id === s.waiting ? ' class="waits"' : ''}>${id === s.waiting ? 'Press the keys' : esc(s.keys[id]) || 'None'}</button></div>`).join(''));
   document.querySelector('.wall').hidden = !s.wall;
@@ -512,9 +542,11 @@ $('owned').addEventListener('click', e => {
 });
 $('home').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (b?.dataset.usage) set({usage:b.dataset.usage});
+  if (b?.dataset.use) { const {name, ...rest} = s.profiles[b.dataset.use]; set({...rest, on:true, cross:true}); }
   if (b?.dataset.to) { set({tab:b.dataset.to}); $('t-'+s.tab).focus({preventScroll:true}); }
 });
+$('home').addEventListener('change', e => { const id = e.target.dataset.toggle; if (id) { set({[id]:e.target.checked}); document.querySelector(`[data-toggle=${id}]`).focus({preventScroll:true}); } });
+$('keep').addEventListener('click', () => { set({tab:'set'}); $('profileName').focus(); });
 $('reset').addEventListener('click', () => set(plainColors));
 $('wall').addEventListener('click', () => set({wall:true}));
 $('unwall').addEventListener('click', () => set({wall:false}));
